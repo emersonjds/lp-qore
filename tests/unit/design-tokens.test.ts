@@ -36,7 +36,7 @@ describe("globals.css", () => {
 
   it("draws the dual focus ring outside any cascade layer", () => {
     expect(stylesheet).toContain(
-      ":focus-visible {\n  outline: 2px solid transparent;\n  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-ring);\n}"
+      ":focus-visible {\n  outline: 2px solid transparent;\n  box-shadow:\n    0 0 0 2px #ffffff,\n    0 0 0 4px var(--color-ring);\n}"
     );
   });
 });

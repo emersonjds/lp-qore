@@ -13,7 +13,7 @@
     "brand:assets": "node scripts/generate-brand-assets.mjs",
     "test:export": "vitest run --config vitest.export.config.ts",
     "lhci": "lhci autorun --config=./lighthouserc.mobile.json && lhci autorun --config=./lighthouserc.desktop.json",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm test:export && pnpm lhci",
+    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm test:export && pnpm lhci",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "git config --local core.hooksPath .githooks || true"
