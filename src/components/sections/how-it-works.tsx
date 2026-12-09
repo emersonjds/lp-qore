@@ -8,7 +8,9 @@ export const HowItWorks = () => (
   <SectionWrapper id="como-funciona" aria-labelledby="how-it-works-title" className="relative">
     <HowItWorksLineAnimator sectionId="como-funciona" />
     <div className="max-w-2xl">
-      <p className="text-label-sm uppercase tracking-wider text-primary">{howItWorksContent.eyebrow}</p>
+      <p className="text-label-sm tracking-wider text-primary uppercase">
+        {howItWorksContent.eyebrow}
+      </p>
       <h2 id="how-it-works-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
         {howItWorksContent.title}
       </h2>
@@ -39,7 +41,7 @@ export const HowItWorks = () => (
                 "mb-6 flex size-14 items-center justify-center rounded-full font-display text-headline-sm font-bold tabular-nums",
                 index === 0
                   ? "bg-primary text-primary-foreground shadow-md"
-                  : "bg-surface-container-high text-primary shadow-sm data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:shadow-md",
+                  : "bg-surface-container-high text-primary shadow-sm data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:shadow-md"
               )}
             >
               {step.number}

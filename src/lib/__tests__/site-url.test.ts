@@ -12,7 +12,7 @@ describe("resolveSiteUrl", () => {
 
   it("keeps only the origin of the configured URL", () => {
     expect(resolveSiteUrl("https://preview.qore.com.br/some/path/")).toBe(
-      "https://preview.qore.com.br",
+      "https://preview.qore.com.br"
     );
   });
 
@@ -22,13 +22,13 @@ describe("resolveSiteUrl", () => {
 
   it("rejects plain http on a public host", () => {
     expect(() => resolveSiteUrl("http://qore.com.br")).toThrow(
-      "NEXT_PUBLIC_SITE_URL must use https",
+      "NEXT_PUBLIC_SITE_URL must use https"
     );
   });
 
   it("rejects a value that is not an absolute URL", () => {
     expect(() => resolveSiteUrl("qore.com.br")).toThrow(
-      "NEXT_PUBLIC_SITE_URL must be an absolute URL",
+      "NEXT_PUBLIC_SITE_URL must be an absolute URL"
     );
   });
 });
@@ -36,7 +36,7 @@ describe("resolveSiteUrl", () => {
 describe("absoluteUrl", () => {
   it("joins the site origin and a path", () => {
     expect(absoluteUrl("https://qore.com.br", "/privacidade")).toBe(
-      "https://qore.com.br/privacidade",
+      "https://qore.com.br/privacidade"
     );
   });
 

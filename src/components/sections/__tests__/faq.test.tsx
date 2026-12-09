@@ -8,7 +8,7 @@ describe("Faq", () => {
     render(<Faq />);
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Perguntas frequentes");
     expect(
-      screen.getByText("O que a Qore faz, o que ela não faz e como começar."),
+      screen.getByText("O que a Qore faz, o que ela não faz e como começar.")
     ).toBeInTheDocument();
   });
 
@@ -16,9 +16,9 @@ describe("Faq", () => {
     const { container } = render(<Faq />);
     const disclosures = container.querySelectorAll("details");
     expect(disclosures).toHaveLength(5);
-    expect([...container.querySelectorAll("summary")].map((summary) => summary.textContent)).toEqual(
-      faqItems.map((item) => item.question),
-    );
+    expect(
+      [...container.querySelectorAll("summary")].map((summary) => summary.textContent)
+    ).toEqual(faqItems.map((item) => item.question));
   });
 
   it("opens with the Stitch eyebrow and answers whether a MEI can use the Qore", () => {
@@ -26,8 +26,12 @@ describe("Faq", () => {
     expect(screen.getByText("Tire suas dúvidas")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Perguntas frequentes");
     expect(screen.getByText("Sou MEI, posso usar a Qore?")).toBeInTheDocument();
-    expect(screen.getByText(/itens de até R\$ 80 mil são exclusivos para ME, EPP e MEI/)).toBeInTheDocument();
-    expect(screen.getByText(/limite de faturamento do MEI, de R\$ 81 mil por ano/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/itens de até R\$ 80 mil são exclusivos para ME, EPP e MEI/)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/limite de faturamento do MEI, de R\$ 81 mil por ano/)
+    ).toBeInTheDocument();
     expect(screen.queryByText("Quanto custa?")).not.toBeInTheDocument();
   });
 

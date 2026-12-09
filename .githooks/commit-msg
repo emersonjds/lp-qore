@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Rejects AI attribution in commit messages. Mentions of files such as CLAUDE.md are allowed.
+set -e
+
+message="$(cat "$1")"
+
+deny_patterns=(
+  'co-authored-by:[[:space:]]*[^<]*<?(noreply@anthropic|claude|gpt|openai|cursor|copilot)'
+  'generated[[:space:]]+(with|by)[[:space:]]+\[?claude'
+  'generated[[:space:]]+(with|by)[[:space:]]+(anthropic|chatgpt|gpt-[0-9]|copilot|cursor)'
+  'powered[[:space:]]+by[[:space:]]+claude'
+  'assisted[[:space:]]+by[[:space:]]+(claude|chatgpt|copilot|cursor)'
+  '🤖'
+  'claude\.ai/code'
+  'anthropic\.com'
+)
+
+for pattern in "${deny_patterns[@]}"; do
+  if echo "$message" | grep -qiE "$pattern"; then
+    echo "commit-msg: AI attribution found ('$pattern'). Remove it and commit again." >&2
+    exit 1
+  fi
+done

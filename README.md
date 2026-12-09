@@ -28,16 +28,16 @@ Site institucional da **Qore**, plataforma de licitações públicas com IA para
 
 ## Stack
 
-| Camada | Escolha |
-| --- | --- |
-| Framework | Next.js 15 (App Router) com `output: "export"`: o build gera um site 100% estático em `out/` |
-| UI | React 19, Tailwind CSS 4 (tokens em `src/app/globals.css`), primitivos shadcn/ui sobre Radix, ícones `lucide-react` |
-| Animação | Web Animations API nativa (zero biblioteca), disparada por `IntersectionObserver`, mais animações em CSS. Só `transform` e `opacity`, respeitando `prefers-reduced-motion` |
-| Fontes | Inter e Hanken Grotesk servidas pelo próprio site (`next/font/local`), em subconjunto para português |
-| Linguagem | TypeScript em modo estrito |
-| Testes | Vitest + Testing Library (unidade e componentes), Playwright (checagens do HTML exportado), Lighthouse CI |
-| Hospedagem | Netlify (site estático + Netlify Forms) |
-| Gerenciador | pnpm 10 |
+| Camada      | Escolha                                                                                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework   | Next.js 15 (App Router) com `output: "export"`: o build gera um site 100% estático em `out/`                                                                               |
+| UI          | React 19, Tailwind CSS 4 (tokens em `src/app/globals.css`), primitivos shadcn/ui sobre Radix, ícones `lucide-react`                                                        |
+| Animação    | Web Animations API nativa (zero biblioteca), disparada por `IntersectionObserver`, mais animações em CSS. Só `transform` e `opacity`, respeitando `prefers-reduced-motion` |
+| Fontes      | Inter e Hanken Grotesk servidas pelo próprio site (`next/font/local`), em subconjunto para português                                                                       |
+| Linguagem   | TypeScript em modo estrito                                                                                                                                                 |
+| Testes      | Vitest + Testing Library (unidade e componentes), Playwright (checagens do HTML exportado), Lighthouse CI                                                                  |
+| Hospedagem  | Netlify (site estático + Netlify Forms)                                                                                                                                    |
+| Gerenciador | pnpm 10                                                                                                                                                                    |
 
 A página é composta por **Server Components**. JavaScript no navegador só existe nas ilhas interativas: menu mobile, abas da plataforma, troca entre as visões de gestor e analista, formulário e animações. Todo o conteúdo continua legível com JavaScript desligado.
 
@@ -71,18 +71,18 @@ Todas as execuções de navegador rodam em modo headless.
 
 ## Comandos
 
-| Comando | O que faz |
-| --- | --- |
-| `pnpm dev` | Servidor de desenvolvimento com recarga automática |
-| `pnpm build` | Gera o site estático em `out/` |
-| `pnpm lint` | ESLint |
-| `pnpm typecheck` | Checagem de tipos (`tsc --noEmit`) |
-| `pnpm test` | Testes de unidade e de componentes (Vitest) |
-| `pnpm test:coverage` | Os mesmos testes, exigindo **91% de cobertura** em statements, branches, functions e lines |
-| `pnpm test:export` | Checagens sobre o HTML de `out/` (rode depois do `build`), descritas na seção de qualidade |
-| `pnpm lhci` | Lighthouse CI em mobile e desktop, com as notas mínimas da seção de qualidade |
-| `pnpm verify` | Roda tudo em ordem: lint, typecheck, cobertura, build, `test:export` e `lhci`. **Deve passar antes de publicar** |
-| `pnpm brand:assets` | Regera a imagem de compartilhamento e o ícone da Apple |
+| Comando              | O que faz                                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`           | Servidor de desenvolvimento com recarga automática                                                               |
+| `pnpm build`         | Gera o site estático em `out/`                                                                                   |
+| `pnpm lint`          | ESLint                                                                                                           |
+| `pnpm typecheck`     | Checagem de tipos (`tsc --noEmit`)                                                                               |
+| `pnpm test`          | Testes de unidade e de componentes (Vitest)                                                                      |
+| `pnpm test:coverage` | Os mesmos testes, exigindo **91% de cobertura** em statements, branches, functions e lines                       |
+| `pnpm test:export`   | Checagens sobre o HTML de `out/` (rode depois do `build`), descritas na seção de qualidade                       |
+| `pnpm lhci`          | Lighthouse CI em mobile e desktop, com as notas mínimas da seção de qualidade                                    |
+| `pnpm verify`        | Roda tudo em ordem: lint, typecheck, cobertura, build, `test:export` e `lhci`. **Deve passar antes de publicar** |
+| `pnpm brand:assets`  | Regera a imagem de compartilhamento e o ícone da Apple                                                           |
 
 ---
 
@@ -127,17 +127,17 @@ Cada pasta com código testado tem uma subpasta `__tests__/` com os testes daque
 
 Nenhum texto fica escrito dentro dos componentes: **toda a copy vive em `src/config/`**. Para mudar o que aparece na página, edite o arquivo correspondente:
 
-| Arquivo | Conteúdo |
-| --- | --- |
-| `home-content.ts` | Hero, como funciona, abas da plataforma, para quem é, seção de contato |
-| `cnpj-radar.ts` | Textos do radar grátis por CNPJ (consulta Receita + PNCP e captura o lead no formulário `radar`) |
-| `simulated-screens.ts` | Dados exibidos nas telas simuladas (hero, abas da plataforma, visões de gestor e analista) |
-| `faq.ts` | Perguntas frequentes (alimenta também o JSON-LD `FAQPage`) |
-| `contact-form.ts` | Rótulos, opções (cargo, porte, licitações por mês) e mensagens do formulário |
-| `privacy.ts` | Texto da política de privacidade |
-| `navigation.ts` | Menu, rodapé e rótulo dos CTAs |
-| `site.ts` | Nome, URL, descrição e **dados legais** da empresa |
-| `accessible-labels.ts` | Textos lidos por leitores de tela |
+| Arquivo                | Conteúdo                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| `home-content.ts`      | Hero, como funciona, abas da plataforma, para quem é, seção de contato                           |
+| `cnpj-radar.ts`        | Textos do radar grátis por CNPJ (consulta Receita + PNCP e captura o lead no formulário `radar`) |
+| `simulated-screens.ts` | Dados exibidos nas telas simuladas (hero, abas da plataforma, visões de gestor e analista)       |
+| `faq.ts`               | Perguntas frequentes (alimenta também o JSON-LD `FAQPage`)                                       |
+| `contact-form.ts`      | Rótulos, opções (cargo, porte, licitações por mês) e mensagens do formulário                     |
+| `privacy.ts`           | Texto da política de privacidade                                                                 |
+| `navigation.ts`        | Menu, rodapé e rótulo dos CTAs                                                                   |
+| `site.ts`              | Nome, URL, descrição e **dados legais** da empresa                                               |
+| `accessible-labels.ts` | Textos lidos por leitores de tela                                                                |
 
 Regras de conteúdo, verificadas por teste:
 
@@ -158,6 +158,7 @@ O formulário `contato` coleta:
 Os campos de porte e volume de licitações existem para a equipe comercial priorizar os leads mais qualificados.
 
 **Como funciona:**
+
 - **Detecção:** o formulário está no HTML estático com `data-netlify="true"` e um campo antispam oculto (`bot-field`). O Netlify o detecta no deploy.
 - **Envio:** com JavaScript, vai por `fetch` (POST `application/x-www-form-urlencoded` para `/`) e mostra a confirmação sem recarregar a página. Sem JavaScript, funciona como POST nativo do navegador.
 - **Erros:** as mensagens são sempre textos nossos, fixos, em português. A resposta do servidor nunca aparece na tela.
@@ -173,19 +174,19 @@ Os campos de porte e volume de licitações existem para a equipe comercial prio
 
 ## Qualidade: testes, cobertura e Lighthouse
 
-| Camada | O que garante |
-| --- | --- |
-| **Vitest** (`pnpm test`) | Lógica do formulário, máscaras, SEO, comportamento das ilhas (abas, toggle, menu), estados com movimento reduzido e ausência de termos proibidos |
-| **Cobertura** (`pnpm test:coverage`) | Mínimo de 91% nas quatro métricas, travado em `vitest.config.ts`. Hoje está em ~96% |
-| **Export** (`pnpm test:export`) | Sobre o `out/` real: termos proibidos no HTML, formulário detectável pelo Netlify, orçamento de JavaScript inicial, zero rolagem horizontal em 375px, alvos de toque de 44px, conteúdo legível sem JavaScript e página 404 |
-| **Lighthouse CI** (`pnpm lhci`) | Três execuções por página, em mobile e desktop |
+| Camada                               | O que garante                                                                                                                                                                                                              |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Vitest** (`pnpm test`)             | Lógica do formulário, máscaras, SEO, comportamento das ilhas (abas, toggle, menu), estados com movimento reduzido e ausência de termos proibidos                                                                           |
+| **Cobertura** (`pnpm test:coverage`) | Mínimo de 91% nas quatro métricas, travado em `vitest.config.ts`. Hoje está em ~96%                                                                                                                                        |
+| **Export** (`pnpm test:export`)      | Sobre o `out/` real: termos proibidos no HTML, formulário detectável pelo Netlify, orçamento de JavaScript inicial, zero rolagem horizontal em 375px, alvos de toque de 44px, conteúdo legível sem JavaScript e página 404 |
+| **Lighthouse CI** (`pnpm lhci`)      | Três execuções por página, em mobile e desktop                                                                                                                                                                             |
 
 Notas mínimas do Lighthouse:
 
-| | Performance | Acessibilidade | Boas práticas | SEO |
-| --- | --- | --- | --- | --- |
-| Desktop | 1,00 | 1,00 | 1,00 | 1,00 |
-| Mobile | **0,96** | 1,00 | 1,00 | 1,00 |
+|         | Performance | Acessibilidade | Boas práticas | SEO  |
+| ------- | ----------- | -------------- | ------------- | ---- |
+| Desktop | 1,00        | 1,00           | 1,00          | 1,00 |
+| Mobile  | **0,96**    | 1,00           | 1,00          | 1,00 |
 
 O piso de 0,96 em performance mobile foi medido e aceito. A simulação de mobile do Lighthouse contabiliza todo o runtime do React/Next no LCP. A análise completa, incluindo as alternativas testadas e descartadas, está em [`docs/specs/2026-09-25-landing-relaunch/performance.md`](docs/specs/2026-09-25-landing-relaunch/performance.md).
 
@@ -193,8 +194,8 @@ O piso de 0,96 em performance mobile foi medido e aceito. A simulação de mobil
 
 ## Variáveis de ambiente
 
-| Variável | Padrão | Para que serve |
-| --- | --- | --- |
+| Variável               | Padrão                | Para que serve                                                                                                                                     |
+| ---------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL` | `https://qore.com.br` | URL canônica, sitemap, robots, Open Graph e JSON-LD. O `netlify.toml` fixa `https://qorelicitacoes.netlify.app` até o domínio próprio entrar no ar |
 
 Não há segredos no projeto: o site é estático e o formulário é tratado pelo Netlify.

@@ -1,7 +1,11 @@
 import { act, render, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { REDUCED_MOTION_QUERY } from "@/lib/motion-preferences";
-import { IntersectionObserverMock, installAnimateMock, installMatchMediaMock } from "@/test-utils/browser-mocks";
+import {
+  IntersectionObserverMock,
+  installAnimateMock,
+  installMatchMediaMock,
+} from "@/test-utils/browser-mocks";
 import { HowItWorks } from "../how-it-works";
 
 const enterSection = (container: HTMLElement) => {
@@ -11,7 +15,9 @@ const enterSection = (container: HTMLElement) => {
 };
 
 const activeBadges = (container: HTMLElement) =>
-  [...container.querySelectorAll("[data-step-badge]")].map((badge) => badge.getAttribute("data-active"));
+  [...container.querySelectorAll("[data-step-badge]")].map((badge) =>
+    badge.getAttribute("data-active")
+  );
 
 describe("HowItWorks step animation", () => {
   it("fills the progress line with a native transform animation and lights each badge in turn", async () => {
@@ -23,7 +29,9 @@ describe("HowItWorks step animation", () => {
 
     await waitFor(() => expect(activeBadges(container)).toEqual(["true", "true", "true"]));
     expect(animate).toHaveBeenCalledTimes(2);
-    const keyframeProperties = animate.mock.calls.flatMap(([keyframes]) => keyframes.flatMap((frame) => Object.keys(frame)));
+    const keyframeProperties = animate.mock.calls.flatMap(([keyframes]) =>
+      keyframes.flatMap((frame) => Object.keys(frame))
+    );
     expect(new Set(keyframeProperties)).toEqual(new Set(["transform"]));
   });
 

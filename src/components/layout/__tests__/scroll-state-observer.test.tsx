@@ -9,7 +9,7 @@ const renderWithTargets = () =>
       <div id="top-sentinel" />
       <header id="site-header" />
       <ScrollStateObserver targetId="site-header" sentinelId="top-sentinel" />
-    </>,
+    </>
   );
 
 describe("ScrollStateObserver", () => {

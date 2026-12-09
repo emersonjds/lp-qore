@@ -7,23 +7,41 @@ describe("Header", () => {
   it("links to every section anchor and to the contact form", () => {
     render(<Header />);
     const navigation = screen.getByRole("navigation", { name: "Principal" });
-    expect(within(navigation).getByRole("link", { name: "Como funciona" })).toHaveAttribute("href", "/#como-funciona");
-    expect(within(navigation).getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+    expect(within(navigation).getByRole("link", { name: "Como funciona" })).toHaveAttribute(
+      "href",
+      "/#como-funciona"
+    );
+    expect(
+      within(navigation)
+        .getAllByRole("link")
+        .map((link) => [link.textContent, link.getAttribute("href")])
+    ).toEqual([
       ["Radar grátis", "/#radar"],
       ["Como funciona", "/#como-funciona"],
       ["Plataforma", "/#plataforma"],
       ["Para quem é", "/#para-quem-e"],
       ["FAQ", "/#faq"],
     ]);
-    expect(screen.getByRole("link", { name: "Fale com um especialista" })).toHaveAttribute("href", "/#contato");
-    expect(screen.getByRole("link", { name: "Fale com um especialista" })).toHaveAttribute("data-cta", "header");
+    expect(screen.getByRole("link", { name: "Fale com um especialista" })).toHaveAttribute(
+      "href",
+      "/#contato"
+    );
+    expect(screen.getByRole("link", { name: "Fale com um especialista" })).toHaveAttribute(
+      "data-cta",
+      "header"
+    );
   });
 
   it("switches between the desktop nav with CTA and the mobile menu at the same breakpoint", () => {
     render(<Header />);
     expect(screen.getByRole("navigation", { name: "Principal" })).toHaveClass("hidden", "lg:block");
-    expect(screen.getByRole("link", { name: "Fale com um especialista" })).toHaveClass("hidden", "lg:inline-flex");
-    expect(screen.getByRole("link", { name: "Fale com um especialista" })).not.toHaveClass("md:inline-flex");
+    expect(screen.getByRole("link", { name: "Fale com um especialista" })).toHaveClass(
+      "hidden",
+      "lg:inline-flex"
+    );
+    expect(screen.getByRole("link", { name: "Fale com um especialista" })).not.toHaveClass(
+      "md:inline-flex"
+    );
     expect(screen.getByRole("button", { name: "Abrir menu" })).toHaveClass("lg:hidden");
   });
 
@@ -60,7 +78,9 @@ describe("Header specialist call to action", () => {
     const user = userEvent.setup();
     render(<Header />);
     await user.click(screen.getByRole("button", { name: "Abrir menu" }));
-    const link = within(await screen.findByRole("dialog")).getByRole("link", { name: "Fale com um especialista" });
+    const link = within(await screen.findByRole("dialog")).getByRole("link", {
+      name: "Fale com um especialista",
+    });
     expect(link).toHaveAttribute("href", "/#contato");
     expect(link).toHaveAttribute("data-cta", "mobile-menu");
   });

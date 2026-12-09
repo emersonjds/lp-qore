@@ -18,7 +18,15 @@ interface ScreenProps {
   label: string;
 }
 
-const ScreenHeading = ({ title, description, aside }: { title: string; description?: string; aside?: ReactNode }) => (
+const ScreenHeading = ({
+  title,
+  description,
+  aside,
+}: {
+  title: string;
+  description?: string;
+  aside?: ReactNode;
+}) => (
   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
     <div>
       <h3 className="text-headline-sm text-foreground">{title}</h3>
@@ -43,12 +51,18 @@ const ManagerOverviewScreen = ({ label }: ScreenProps) => (
       />
       <ul className="grid gap-4 sm:grid-cols-3">
         {managerOverviewScreen.kpis.map((kpi) => (
-          <li key={kpi.label} className="flex flex-col justify-between rounded-md bg-surface-low p-5">
+          <li
+            key={kpi.label}
+            className="flex flex-col justify-between rounded-md bg-surface-low p-5"
+          >
             <span className="text-label-sm text-muted-foreground">{kpi.label}</span>
             <span className="mt-2 flex items-baseline gap-2">
               <CountUp
                 value={kpi.value}
-                className={cn("font-display text-headline-xl", kpi.isHighlighted ? "text-primary" : "text-foreground")}
+                className={cn(
+                  "font-display text-headline-xl",
+                  kpi.isHighlighted ? "text-primary" : "text-foreground"
+                )}
               />
               <span className="text-caption text-muted-foreground">{kpi.note}</span>
             </span>
@@ -57,7 +71,9 @@ const ManagerOverviewScreen = ({ label }: ScreenProps) => (
       </ul>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-md bg-surface-low/60 p-4">
-          <p className="mb-3 font-display text-title-md text-foreground">{managerOverviewScreen.modalitiesTitle}</p>
+          <p className="mb-3 font-display text-title-md text-foreground">
+            {managerOverviewScreen.modalitiesTitle}
+          </p>
           <ul className="flex flex-col gap-3">
             {managerOverviewScreen.modalities.map((modality, index) => (
               <li key={modality.name}>
@@ -65,10 +81,18 @@ const ManagerOverviewScreen = ({ label }: ScreenProps) => (
                   {modality.name}
                   <span className="font-bold">{modality.share}%</span>
                 </span>
-                <span aria-hidden="true" className="block h-2 overflow-hidden rounded-full bg-surface-container">
+                <span
+                  aria-hidden="true"
+                  className="block h-2 overflow-hidden rounded-full bg-surface-container"
+                >
                   <span
                     data-bar
-                    style={{ ...staggerStyle(index), width: `${modality.share}%` } satisfies CSSProperties}
+                    style={
+                      {
+                        ...staggerStyle(index),
+                        width: `${modality.share}%`,
+                      } satisfies CSSProperties
+                    }
                     className={cn("block h-full origin-left rounded-full", modality.tone)}
                   />
                 </span>
@@ -77,7 +101,9 @@ const ManagerOverviewScreen = ({ label }: ScreenProps) => (
           </ul>
         </div>
         <div className="rounded-md bg-surface-low/60 p-4">
-          <p className="mb-3 font-display text-title-md text-foreground">{managerOverviewScreen.sessionsTitle}</p>
+          <p className="mb-3 font-display text-title-md text-foreground">
+            {managerOverviewScreen.sessionsTitle}
+          </p>
           <div className="grid grid-cols-7 gap-1.5 text-center text-caption sm:gap-2">
             {managerOverviewScreen.weekDays.map((weekDay) => (
               <span key={weekDay} className="font-semibold text-muted-foreground">
@@ -94,14 +120,22 @@ const ManagerOverviewScreen = ({ label }: ScreenProps) => (
                   sessions === 2 && "bg-primary font-bold text-primary-foreground",
                   sessions === 1 && "bg-primary-fixed/50 font-bold text-foreground",
                   sessions === 0 && "bg-card text-foreground",
-                  sessions < 0 && "bg-surface-container/50 text-muted-foreground",
+                  sessions < 0 && "bg-surface-container/50 text-muted-foreground"
                 )}
               >
                 {day}
-                {sessions === 1 && <span aria-hidden="true" className="mx-auto mt-0.5 block size-1.5 rounded-full bg-primary" />}
+                {sessions === 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-auto mt-0.5 block size-1.5 rounded-full bg-primary"
+                  />
+                )}
                 {sessions === 2 && (
                   <>
-                    <span aria-hidden="true" className="mx-auto mt-0.5 block size-1.5 rounded-full bg-primary-foreground sm:hidden" />
+                    <span
+                      aria-hidden="true"
+                      className="mx-auto mt-0.5 block size-1.5 rounded-full bg-primary-foreground sm:hidden"
+                    />
                     <span className="hidden text-[10px] leading-tight sm:block">2 sessões</span>
                   </>
                 )}
@@ -119,7 +153,11 @@ const RadarScreen = ({ label }: ScreenProps) => (
     <div className="flex flex-col gap-4 p-4 md:p-8">
       <ScreenHeading
         title={radarScreen.title}
-        aside={<span className="shrink-0 text-caption text-muted-foreground">{radarScreen.updatedAt}</span>}
+        aside={
+          <span className="shrink-0 text-caption text-muted-foreground">
+            {radarScreen.updatedAt}
+          </span>
+        }
       />
       <ul className="flex flex-col gap-3 @3xl:hidden">
         {radarScreen.rows.map((row) => (
@@ -139,12 +177,16 @@ const RadarScreen = ({ label }: ScreenProps) => (
         ))}
       </ul>
       <table className="hidden w-full text-left text-body-md @3xl:table">
-        <thead className="bg-surface-low text-label-sm uppercase text-muted-foreground">
+        <thead className="bg-surface-low text-label-sm text-muted-foreground uppercase">
           <tr>
             {radarScreen.columns.map((column, index) => (
               <th
                 key={column}
-                className={cn("p-3", index === 0 && "rounded-l-md", index === radarScreen.columns.length - 1 && "rounded-r-md text-right")}
+                className={cn(
+                  "p-3",
+                  index === 0 && "rounded-l-md",
+                  index === radarScreen.columns.length - 1 && "rounded-r-md text-right"
+                )}
               >
                 {column}
               </th>
@@ -155,7 +197,9 @@ const RadarScreen = ({ label }: ScreenProps) => (
           {radarScreen.rows.map((row) => (
             <tr key={row.agency}>
               <td className="p-3 font-medium text-foreground">{row.agency}</td>
-              <td className="max-w-xs truncate p-3 text-caption text-muted-foreground">{row.object}</td>
+              <td className="max-w-xs truncate p-3 text-caption text-muted-foreground">
+                {row.object}
+              </td>
               <td className="p-3 font-semibold whitespace-nowrap text-foreground">{row.value}</td>
               <td className="p-3 text-caption text-muted-foreground">{row.session}</td>
               <td className="p-3 text-right">
@@ -177,10 +221,17 @@ const SummaryScreen = ({ label }: ScreenProps) => (
       <ScreenHeading title={summaryScreen.title} description={summaryScreen.description} />
       <ul className="grid gap-4 md:grid-cols-3">
         {summaryScreen.clauses.map((clause, index) => (
-          <li key={clause.label} data-day-lit style={staggerStyle(index)} className="rounded-md bg-surface-low p-4">
+          <li
+            key={clause.label}
+            data-day-lit
+            style={staggerStyle(index)}
+            className="rounded-md bg-surface-low p-4"
+          >
             <p className="mb-2 flex items-center justify-between gap-2">
               <span className="text-label-sm text-primary">{clause.label}</span>
-              <span className="rounded-sm bg-card px-2 py-0.5 font-mono text-caption text-primary">{clause.page}</span>
+              <span className="rounded-sm bg-card px-2 py-0.5 font-mono text-caption text-primary">
+                {clause.page}
+              </span>
             </p>
             <p className="text-caption leading-relaxed text-muted-foreground">{clause.text}</p>
           </li>
@@ -197,12 +248,15 @@ export const PricingScreen = ({ label }: ScreenProps) => (
       <div className="grid items-center gap-6 md:grid-cols-2">
         <ul className="flex flex-col gap-3">
           {pricingScreen.lines.map((line) => (
-            <li key={line.label} className="flex items-center justify-between gap-3 rounded-md bg-surface-low p-3">
+            <li
+              key={line.label}
+              className="flex items-center justify-between gap-3 rounded-md bg-surface-low p-3"
+            >
               <span className="text-body-md text-muted-foreground">{line.label}</span>
               <span
                 className={cn(
                   "shrink-0 font-display text-title-md",
-                  line.isHighlighted ? "font-bold text-primary" : "text-foreground",
+                  line.isHighlighted ? "font-bold text-primary" : "text-foreground"
                 )}
               >
                 {line.value}
@@ -215,7 +269,9 @@ export const PricingScreen = ({ label }: ScreenProps) => (
             <CircleCheck aria-hidden="true" className="size-5" />
             {pricingScreen.verdictTitle}
           </p>
-          <p className="text-caption leading-relaxed text-muted-foreground">{pricingScreen.verdict}</p>
+          <p className="text-caption leading-relaxed text-muted-foreground">
+            {pricingScreen.verdict}
+          </p>
         </div>
       </div>
     </div>
@@ -244,7 +300,9 @@ const CalendarScreen = ({ label }: ScreenProps) => (
               className={cn("flex flex-col justify-between rounded-md p-4", tone.card)}
             >
               <span className={cn("text-label-sm", tone.step)}>{milestone.step}</span>
-              <span className={cn("my-2 font-display text-headline-sm", tone.date)}>{milestone.date}</span>
+              <span className={cn("my-2 font-display text-headline-sm", tone.date)}>
+                {milestone.date}
+              </span>
               <span className="text-caption text-muted-foreground">{milestone.note}</span>
             </li>
           );

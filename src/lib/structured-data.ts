@@ -8,7 +8,12 @@ interface StructuredDataInput {
   faqItems: readonly FAQItem[];
 }
 
-export const buildStructuredData = ({ siteName, siteUrl, description, faqItems }: StructuredDataInput) => ({
+export const buildStructuredData = ({
+  siteName,
+  siteUrl,
+  description,
+  faqItems,
+}: StructuredDataInput) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -35,4 +40,5 @@ export const buildStructuredData = ({ siteName, siteUrl, description, faqItems }
   ],
 });
 
-export const serializeJsonLd = (data: unknown): string => JSON.stringify(data).replace(/</g, "\\u003c");
+export const serializeJsonLd = (data: unknown): string =>
+  JSON.stringify(data).replace(/</g, "\\u003c");

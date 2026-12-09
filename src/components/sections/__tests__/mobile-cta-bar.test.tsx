@@ -10,7 +10,7 @@ const renderWithSections = () =>
       <section id="inicio" />
       <section id="contato" />
       <MobileCtaBar />
-    </>,
+    </>
   );
 
 const trigger = (id: string, isIntersecting: boolean) => {
@@ -19,7 +19,8 @@ const trigger = (id: string, isIntersecting: boolean) => {
   act(() => IntersectionObserverMock.trigger(target, isIntersecting));
 };
 
-const bar = () => screen.getByRole("complementary", { name: "Fale com um especialista", hidden: true });
+const bar = () =>
+  screen.getByRole("complementary", { name: "Fale com um especialista", hidden: true });
 
 describe("MobileCtaBar", () => {
   it("starts hidden and out of the tab order", () => {

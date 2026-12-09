@@ -25,7 +25,7 @@ export const measureInitialJavaScript = (outDirectory, htmlFile = "index.html") 
   const files = listInitialScripts(html);
   const gzipBytes = files.reduce(
     (total, source) => total + gzipSync(readFileSync(join(outDirectory, source))).length,
-    0,
+    0
   );
   return { files, gzipBytes };
 };

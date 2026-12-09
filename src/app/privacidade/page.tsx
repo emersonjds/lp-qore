@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 const SECTION_TITLE_CLASS = "mt-10 text-headline-sm";
-const { purpose, collectedData, legalBasis, retention, rights, controller } = privacyContent.sections;
+const { purpose, collectedData, legalBasis, retention, rights, controller } =
+  privacyContent.sections;
 
 const PrivacyPage = () => (
   <main id="conteudo" tabIndex={-1} className="pt-28 pb-16">

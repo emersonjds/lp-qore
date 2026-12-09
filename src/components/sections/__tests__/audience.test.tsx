@@ -6,22 +6,26 @@ describe("Audience", () => {
   it("anchors the section at #para-quem-e with the approved heading and lead", () => {
     const { container } = render(<Audience />);
     expect(container.querySelector("section#para-quem-e")).not.toBeNull();
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Para quem vende a órgãos de São Paulo");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Para quem vende a órgãos de São Paulo"
+    );
     expect(
       screen.getByText(
-        "Fornecedoras, consultorias e equipes de licitação trabalham na mesma base de editais, preços e prazos.",
-      ),
+        "Fornecedoras, consultorias e equipes de licitação trabalham na mesma base de editais, preços e prazos."
+      )
     ).toBeInTheDocument();
   });
 
   it("describes the three supplier audiences in the decided order", () => {
     render(<Audience />);
-    const cards = within(screen.getByRole("list", { name: "Para quem é a Qore" })).getAllByRole("listitem");
+    const cards = within(screen.getByRole("list", { name: "Para quem é a Qore" })).getAllByRole(
+      "listitem"
+    );
     expect(
       cards.map((card) => [
         within(card).getByRole("heading", { level: 3 }).textContent,
         card.querySelector("p")?.textContent,
-      ]),
+      ])
     ).toEqual([
       [
         "Empresas fornecedoras",

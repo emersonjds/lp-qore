@@ -16,7 +16,7 @@ export const RevealObserver = () => {
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -10% 0px" }
     );
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();

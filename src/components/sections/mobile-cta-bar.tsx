@@ -17,7 +17,8 @@ export const MobileCtaBar = () => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.target === hero) setIsHeroVisible(entry.isIntersecting);
-        if (entry.target === contact) setIsContactReached(entry.isIntersecting || entry.boundingClientRect.top < 0);
+        if (entry.target === contact)
+          setIsContactReached(entry.isIntersecting || entry.boundingClientRect.top < 0);
       });
     });
     observer.observe(hero);
@@ -35,7 +36,7 @@ export const MobileCtaBar = () => {
       inert={!isVisible}
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg backdrop-blur after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-card md:hidden",
-        isVisible ? "translate-y-0" : "translate-y-full",
+        isVisible ? "translate-y-0" : "translate-y-full"
       )}
     >
       <Button asChild size="lg" className="w-full">

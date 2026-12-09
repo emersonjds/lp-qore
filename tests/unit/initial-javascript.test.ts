@@ -7,7 +7,10 @@ describe("listInitialScripts", () => {
     const html =
       '<script src="/_next/static/chunks/a.js?v=1" async=""></script><script id="x" src="/_next/static/chunks/b.js"></script>' +
       '<script src="https://cdn.example.com/c.js"></script><script>self.__next_f=[]</script><link src="/_next/d.js">';
-    expect(listInitialScripts(html)).toEqual(["/_next/static/chunks/a.js", "/_next/static/chunks/b.js"]);
+    expect(listInitialScripts(html)).toEqual([
+      "/_next/static/chunks/a.js",
+      "/_next/static/chunks/b.js",
+    ]);
   });
 
   it("scans hostile markup in linear time", () => {

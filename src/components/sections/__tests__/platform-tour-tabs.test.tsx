@@ -19,17 +19,27 @@ describe("PlatformTourTabs", () => {
 
   it("shows the first screen and hides the others after hydration", () => {
     render(<PlatformTourTabs tabs={platformTabs} />);
-    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
     expect(screen.getByRole("tabpanel", { name: "Painel do gestor" })).not.toHaveAttribute("inert");
-    expect(screen.getByRole("tabpanel", { name: "Radar de oportunidades", hidden: true })).toHaveAttribute("inert");
+    expect(
+      screen.getByRole("tabpanel", { name: "Radar de oportunidades", hidden: true })
+    ).toHaveAttribute("inert");
   });
 
   it("switches screens on click", async () => {
     const user = userEvent.setup();
     render(<PlatformTourTabs tabs={platformTabs} />);
     await user.click(screen.getByRole("tab", { name: "Precificação inteligente" }));
-    expect(screen.getByRole("tab", { name: "Precificação inteligente" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel", { name: "Precificação inteligente" })).not.toHaveClass("invisible");
+    expect(screen.getByRole("tab", { name: "Precificação inteligente" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+    expect(screen.getByRole("tabpanel", { name: "Precificação inteligente" })).not.toHaveClass(
+      "invisible"
+    );
   });
 
   it("moves between tabs with the arrow, Home and End keys", async () => {
@@ -43,7 +53,10 @@ describe("PlatformTourTabs", () => {
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveFocus();
     await user.keyboard("{ArrowLeft}{Home}");
-    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
   });
 
   it.each([
@@ -56,19 +69,23 @@ describe("PlatformTourTabs", () => {
     render(<PlatformTourTabs tabs={platformTabs} />);
     const panel = screen.getByRole("tabpanel", { name: label, hidden: true });
     const window = within(panel).getByRole("figure", { hidden: true });
-    expect(within(window).getByRole("heading", { name: heading, hidden: true })).toBeInTheDocument();
+    expect(
+      within(window).getByRole("heading", { name: heading, hidden: true })
+    ).toBeInTheDocument();
   });
 
   it("counts the manager KPIs up and grows the modality bars", () => {
     render(<PlatformTourTabs tabs={platformTabs} />);
     const panel = screen.getByRole("tabpanel", { name: "Painel do gestor" });
-    expect([...panel.querySelectorAll("[data-count-up]")].map((counter) => counter.textContent)).toEqual(["42", "8", "14"]);
+    expect(
+      [...panel.querySelectorAll("[data-count-up]")].map((counter) => counter.textContent)
+    ).toEqual(["42", "8", "14"]);
     expect(panel.querySelectorAll("[data-bar]")).toHaveLength(3);
     expect(panel.querySelectorAll("[data-day-lit]").length).toBeGreaterThan(0);
     expect(panel).toHaveAttribute("data-screen-active");
-    expect(screen.getByRole("tabpanel", { name: "Radar de oportunidades", hidden: true })).not.toHaveAttribute(
-      "data-screen-active",
-    );
+    expect(
+      screen.getByRole("tabpanel", { name: "Radar de oportunidades", hidden: true })
+    ).not.toHaveAttribute("data-screen-active");
   });
 
   it("renders every screen visibly before JavaScript runs, without screenshots", () => {

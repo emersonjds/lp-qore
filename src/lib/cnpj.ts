@@ -2,11 +2,18 @@ const CNPJ_LENGTH = 14;
 const FIRST_CHECK_WEIGHTS = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 const SECOND_CHECK_WEIGHTS = [6, ...FIRST_CHECK_WEIGHTS];
 
-export const extractCnpjDigits = (value: string): string => value.replace(/\D/g, "").slice(0, CNPJ_LENGTH);
+export const extractCnpjDigits = (value: string): string =>
+  value.replace(/\D/g, "").slice(0, CNPJ_LENGTH);
 
 export const formatCnpj = (value: string): string => {
   const digits = extractCnpjDigits(value);
-  const parts = [digits.slice(0, 2), digits.slice(2, 5), digits.slice(5, 8), digits.slice(8, 12), digits.slice(12)];
+  const parts = [
+    digits.slice(0, 2),
+    digits.slice(2, 5),
+    digits.slice(5, 8),
+    digits.slice(8, 12),
+    digits.slice(12),
+  ];
   const [root, first, second, branch, check] = parts;
   let formatted = root;
   if (first) formatted += `.${first}`;

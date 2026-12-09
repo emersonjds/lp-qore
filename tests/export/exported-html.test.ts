@@ -7,7 +7,8 @@ import baseline from "./initial-js-baseline.json";
 
 const OUT_DIRECTORY = join(process.cwd(), "out");
 const APP_JAVASCRIPT_BUDGET_BYTES = 90 * 1024;
-const SUBSET_FONT_CHARACTERS = /^[\u0020-\u007e\u00a0-\u00ff\u2013\u2014\u2018-\u201a\u201c-\u201e\u2022\u2026\s]*$/;
+const SUBSET_FONT_CHARACTERS =
+  /^[\u0020-\u007e\u00a0-\u00ff\u2013\u2014\u2018-\u201a\u201c-\u201e\u2022\u2026\s]*$/;
 
 const readVisibleText = (html: string) =>
   html
@@ -23,7 +24,8 @@ const listHtmlFiles = (): string[] =>
 const readOut = (file: string) => readFileSync(join(OUT_DIRECTORY, file), "utf8");
 
 beforeAll(() => {
-  if (!existsSync(join(OUT_DIRECTORY, "index.html"))) throw new Error("Run pnpm build before pnpm test:export");
+  if (!existsSync(join(OUT_DIRECTORY, "index.html")))
+    throw new Error("Run pnpm build before pnpm test:export");
 });
 
 describe("exported HTML", () => {
@@ -41,28 +43,37 @@ describe("exported HTML", () => {
     const chunkDirectory = join(OUT_DIRECTORY, "_next", "static", "chunks");
     const polyfilled = readdirSync(chunkDirectory, { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
-      .filter((entry) => readFileSync(join(entry.parentPath, entry.name), "utf8").includes("String.prototype.trimStart=String.prototype.trimLeft"))
+      .filter((entry) =>
+        readFileSync(join(entry.parentPath, entry.name), "utf8").includes(
+          "String.prototype.trimStart=String.prototype.trimLeft"
+        )
+      )
       .map((entry) => entry.name);
     expect(polyfilled).toEqual([]);
   });
 
   it.each(FORBIDDEN_TERMS)("never mentions %s", (term) => {
     const offenders = listHtmlFiles().filter((file) =>
-      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase()),
+      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase())
     );
     expect(offenders).toEqual([]);
   });
 
   it("only uses characters the subset fonts cover", () => {
     const uncovered = listHtmlFiles().flatMap((file) =>
-      [...new Set(readVisibleText(readFileSync(file, "utf8")))].filter((character) => !SUBSET_FONT_CHARACTERS.test(character)),
+      [...new Set(readVisibleText(readFileSync(file, "utf8")))].filter(
+        (character) => !SUBSET_FONT_CHARACTERS.test(character)
+      )
     );
     expect(uncovered).toEqual([]);
   });
 
-  it.each(["index.html", "privacidade.html"])("calls the brand \"a Qore\" in %s, metadata included", (file) => {
-    expect(readOut(file)).not.toMatch(/\b(o|ao|do|no|pelo) Qore\b/i);
-  });
+  it.each(["index.html", "privacidade.html"])(
+    'calls the brand "a Qore" in %s, metadata included',
+    (file) => {
+      expect(readOut(file)).not.toMatch(/\b(o|ao|do|no|pelo) Qore\b/i);
+    }
+  );
 
   it("ships the Netlify form in static HTML", () => {
     const home = readOut("index.html");
@@ -93,14 +104,18 @@ describe("exported HTML", () => {
 
   it("keeps GSAP out of the initial chunks", () => {
     const { files } = measureInitialJavaScript(OUT_DIRECTORY);
-    const initialCode = files.map((file) => readFileSync(join(OUT_DIRECTORY, file), "utf8")).join("\n");
+    const initialCode = files
+      .map((file) => readFileSync(join(OUT_DIRECTORY, file), "utf8"))
+      .join("\n");
     expect(initialCode).not.toContain("GreenSock");
     expect(initialCode).not.toContain("scrollerProxy");
   });
 
   it("loads the mobile menu dialog only when it is opened", () => {
     const { files } = measureInitialJavaScript(OUT_DIRECTORY);
-    const initialCode = files.map((file) => readFileSync(join(OUT_DIRECTORY, file), "utf8")).join("\n");
+    const initialCode = files
+      .map((file) => readFileSync(join(OUT_DIRECTORY, file), "utf8"))
+      .join("\n");
     expect(initialCode).not.toContain("FocusScope");
     expect(initialCode).not.toContain("RemoveScroll");
   });

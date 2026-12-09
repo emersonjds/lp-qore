@@ -24,10 +24,14 @@ const pointOf = (frame: HTMLElement, element: Element, side: "start" | "end") =>
   const frameBox = frame.getBoundingClientRect();
   const box = element.getBoundingClientRect();
   const x = side === "end" ? box.right - 24 : box.left;
-  return { x: x - frameBox.left - TRAVELER_RADIUS, y: box.top + box.height / 2 - frameBox.top - TRAVELER_RADIUS };
+  return {
+    x: x - frameBox.left - TRAVELER_RADIUS,
+    y: box.top + box.height / 2 - frameBox.top - TRAVELER_RADIUS,
+  };
 };
 
-const translate = ({ x, y }: { x: number; y: number }, scale: number) => `translate(${x}px, ${y}px) scale(${scale})`;
+const translate = ({ x, y }: { x: number; y: number }, scale: number) =>
+  `translate(${x}px, ${y}px) scale(${scale})`;
 
 interface CycleParts {
   frame: HTMLElement;
@@ -38,11 +42,19 @@ interface CycleParts {
   alert: Element;
 }
 
-const startLoop = ({ frame, traveler, clause, firstCard, chips, alert }: CycleParts): Animation[] => {
+const startLoop = ({
+  frame,
+  traveler,
+  clause,
+  firstCard,
+  chips,
+  alert,
+}: CycleParts): Animation[] => {
   const travelStart = CLAUSE_PULSE_START + CLAUSE_PULSE_MS * CLAUSE_PULSES;
   const travelEnd = travelStart + TRAVEL_MS;
   const chipsStart = travelEnd + TRAVELER_FADE_MS / 2;
-  const alertStart = chipsStart + Math.max(chips.length - 1, 0) * CHIP_STAGGER_MS + CHIP_MS + ALERT_DELAY_MS;
+  const alertStart =
+    chipsStart + Math.max(chips.length - 1, 0) * CHIP_STAGGER_MS + CHIP_MS + ALERT_DELAY_MS;
   const fadeOutStart = alertStart + ALERT_MS + HOLD_MS;
   const loopMs = fadeOutStart + FADE_OUT_MS + CYCLE_GAP_MS;
   const at = (ms: number) => ms / loopMs;
@@ -56,7 +68,13 @@ const startLoop = ({ frame, traveler, clause, firstCard, chips, alert }: CyclePa
     easing: EASE_OUT,
   }));
 
-  const revealLoop = (start: number, duration: number, hidden: string, shown: string, easing: string): Keyframe[] => [
+  const revealLoop = (
+    start: number,
+    duration: number,
+    hidden: string,
+    shown: string,
+    easing: string
+  ): Keyframe[] => [
     { transform: hidden, offset: 0 },
     { transform: hidden, offset: at(start), easing },
     { transform: shown, offset: at(start + duration) },
@@ -66,27 +84,41 @@ const startLoop = ({ frame, traveler, clause, firstCard, chips, alert }: CyclePa
   ];
 
   return [
-    clause.animate([{ transform: "scale(1)", offset: 0 }, ...pulses, { transform: "scale(1)", offset: 1 }], loop),
+    clause.animate(
+      [{ transform: "scale(1)", offset: 0 }, ...pulses, { transform: "scale(1)", offset: 1 }],
+      loop
+    ),
     traveler.animate(
       [
         { opacity: 0, transform: translate(from, 1), offset: 0 },
         { opacity: 0, transform: translate(from, 1), offset: at(travelStart) },
-        { opacity: 1, transform: translate(from, 1), offset: at(travelStart + 10), easing: EASE_IN_OUT },
+        {
+          opacity: 1,
+          transform: translate(from, 1),
+          offset: at(travelStart + 10),
+          easing: EASE_IN_OUT,
+        },
         { opacity: 1, transform: translate(to, 1), offset: at(travelEnd) },
         { opacity: 0, transform: translate(to, 0.4), offset: at(travelEnd + TRAVELER_FADE_MS) },
         { opacity: 0, transform: translate(to, 0.4), offset: 1 },
       ],
-      loop,
+      loop
     ),
     ...chips.map((chip, index) =>
       chip.animate(
-        revealLoop(chipsStart + index * CHIP_STAGGER_MS, CHIP_MS, "scale(0)", "scale(1)", EASE_BACK_OUT),
-        loop,
-      ),
+        revealLoop(
+          chipsStart + index * CHIP_STAGGER_MS,
+          CHIP_MS,
+          "scale(0)",
+          "scale(1)",
+          EASE_BACK_OUT
+        ),
+        loop
+      )
     ),
     alert.animate(
       revealLoop(alertStart, ALERT_MS, "translateX(24px) scaleY(0)", "none", EASE_OUT),
-      loop,
+      loop
     ),
   ];
 };
@@ -105,7 +137,14 @@ export const HeroSplitViewAnimator = () => {
     const firstCard = frame.querySelector("[data-summary-card]");
     const alert = frame.querySelector("[data-risk-alert]");
     if (!clause || !firstCard || !alert) return;
-    const parts: CycleParts = { frame, traveler, clause, firstCard, chips: [...frame.querySelectorAll("[data-page-chip]")], alert };
+    const parts: CycleParts = {
+      frame,
+      traveler,
+      clause,
+      firstCard,
+      chips: [...frame.querySelectorAll("[data-page-chip]")],
+      alert,
+    };
 
     let animations: Animation[] = [];
     let isOnScreen = false;
@@ -132,7 +171,12 @@ export const HeroSplitViewAnimator = () => {
 
   return (
     <>
-      <span ref={markerRef} data-animation-marker aria-hidden="true" className="pointer-events-none absolute inset-0" />
+      <span
+        ref={markerRef}
+        data-animation-marker
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+      />
       <span
         ref={travelerRef}
         aria-hidden="true"

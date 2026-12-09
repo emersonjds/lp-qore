@@ -21,7 +21,7 @@ const HomePage = () => (
             siteUrl: siteConfig.url,
             description: siteConfig.description,
             faqItems,
-          }),
+          })
         ),
       }}
     />

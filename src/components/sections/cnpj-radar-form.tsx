@@ -21,7 +21,15 @@ type FoundResult = Extract<RadarResult, { status: "found" }>;
 type LeadStatus = "idle" | "submitting" | "success" | "error";
 
 const PREVIEW_LIMIT = 3;
-const LEAD_FIELDS = ["name", "email", "cnpj", "activity", "matchCount", "consent", "bot-field"] as const;
+const LEAD_FIELDS = [
+  "name",
+  "email",
+  "cnpj",
+  "activity",
+  "matchCount",
+  "consent",
+  "bot-field",
+] as const;
 const INITIAL_LEAD: RadarLeadValues = { name: "", email: "", consent: false };
 const closingDateFormat = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" });
 const totalFormat = new Intl.NumberFormat("pt-BR");
@@ -64,16 +72,21 @@ const LeadGate = ({ cnpj, result }: LeadGateProps) => {
         cnpj,
         activity: result.company.activity,
         matchCount: result.matches.length,
-      }),
+      })
     );
     setStatus(isSent ? "success" : "error");
     setFeedback(isSent ? cnpjRadarCopy.success(values.name) : cnpjRadarCopy.submitError);
   };
 
-  const errorId = (field: keyof RadarLeadValues) => (errors[field] ? `radar-${field}-error` : undefined);
+  const errorId = (field: keyof RadarLeadValues) =>
+    errors[field] ? `radar-${field}-error` : undefined;
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-4 border-t border-border pt-6">
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 border-t border-border pt-6"
+    >
       <div>
         <h4 className="text-title-md text-foreground">{cnpjRadarCopy.gateTitle}</h4>
         <p className="mt-1 text-body-md text-muted-foreground">{cnpjRadarCopy.gateDescription}</p>
@@ -118,10 +131,16 @@ const LeadGate = ({ cnpj, result }: LeadGateProps) => {
             aria-describedby={errorId("consent")}
             className="mt-3 size-5 shrink-0 accent-primary"
           />
-          <label htmlFor="radar-consent" className="flex min-h-11 items-center text-label-md text-foreground">
+          <label
+            htmlFor="radar-consent"
+            className="flex min-h-11 items-center text-label-md text-foreground"
+          >
             <span>
               {cnpjRadarCopy.consentLead}{" "}
-              <a href="/privacidade" className="font-medium text-primary underline underline-offset-4">
+              <a
+                href="/privacidade"
+                className="font-medium text-primary underline underline-offset-4"
+              >
                 {cnpjRadarCopy.privacyPolicyLabel}
               </a>
               .
@@ -139,7 +158,7 @@ const LeadGate = ({ cnpj, result }: LeadGateProps) => {
         size="lg"
         data-cta="radar-lead-submit"
         disabled={status === "submitting" || status === "success"}
-        className="h-auto min-h-12 w-full whitespace-normal py-3"
+        className="h-auto min-h-12 w-full py-3 whitespace-normal"
       >
         {status === "submitting" ? cnpjRadarCopy.submit.submitting : cnpjRadarCopy.submit.idle}
       </Button>
@@ -151,7 +170,10 @@ const LeadGate = ({ cnpj, result }: LeadGateProps) => {
 };
 
 const RadarResultPanel = ({ cnpj, result }: LeadGateProps) => (
-  <section aria-labelledby="radar-company" className="flex flex-col gap-5 rounded-xl bg-card p-6 shadow-md sm:p-8">
+  <section
+    aria-labelledby="radar-company"
+    className="flex flex-col gap-5 rounded-xl bg-card p-6 shadow-md sm:p-8"
+  >
     <div>
       <h3 id="radar-company" className="text-headline-sm text-foreground">
         {result.company.name}
@@ -168,11 +190,15 @@ const RadarResultPanel = ({ cnpj, result }: LeadGateProps) => (
         <p className="text-title-md text-primary">{cnpjRadarCopy.matches(result.matches.length)}</p>
         <ul aria-label={accessibleLabels.radarPreview} className="flex flex-col gap-3">
           {result.matches.slice(0, PREVIEW_LIMIT).map((tender) => (
-            <li key={`${tender.agency}-${tender.object}-${tender.closesAt}`} className="rounded-lg bg-surface-low p-4">
+            <li
+              key={`${tender.agency}-${tender.object}-${tender.closesAt}`}
+              className="rounded-lg bg-surface-low p-4"
+            >
               <p className="line-clamp-2 text-body-md text-foreground">{tender.object}</p>
               <p className="mt-1 text-caption text-muted-foreground">
                 {[tender.agency, tender.city].filter(Boolean).join(" · ")}
-                {formatClosingDate(tender.closesAt) && ` · ${cnpjRadarCopy.closesAt} ${formatClosingDate(tender.closesAt)}`}
+                {formatClosingDate(tender.closesAt) &&
+                  ` · ${cnpjRadarCopy.closesAt} ${formatClosingDate(tender.closesAt)}`}
               </p>
             </li>
           ))}
@@ -233,7 +259,11 @@ export const CnpjRadarForm = () => {
             {isSearching ? cnpjRadarCopy.search.searching : cnpjRadarCopy.search.idle}
           </Button>
         </div>
-        <p id="radar-cnpj-error" role="alert" className="min-h-5 text-caption text-destructive-text">
+        <p
+          id="radar-cnpj-error"
+          role="alert"
+          className="min-h-5 text-caption text-destructive-text"
+        >
           {error}
         </p>
       </form>

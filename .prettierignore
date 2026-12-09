@@ -1,0 +1,10 @@
+# Files Prettier must not format
+.next/
+out/
+build/
+coverage/
+public/
+.lighthouseci/
+.lagune/
+pnpm-lock.yaml
+next-env.d.ts

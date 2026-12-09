@@ -3,7 +3,7 @@ import { toSpreadsheetSafe } from "../spreadsheet-safe";
 
 describe("toSpreadsheetSafe", () => {
   it("prefixes an apostrophe to values a spreadsheet would run as a formula", () => {
-    expect(toSpreadsheetSafe("=HYPERLINK(\"x\")")).toBe("'=HYPERLINK(\"x\")");
+    expect(toSpreadsheetSafe('=HYPERLINK("x")')).toBe('\'=HYPERLINK("x")');
     expect(toSpreadsheetSafe("+5511")).toBe("'+5511");
     expect(toSpreadsheetSafe("-1+1")).toBe("'-1+1");
     expect(toSpreadsheetSafe("@SUM(A1)")).toBe("'@SUM(A1)");

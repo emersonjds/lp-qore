@@ -4,7 +4,10 @@ import sitemap from "../sitemap";
 
 describe("sitemap", () => {
   it("lists the home and the privacy page", () => {
-    expect(sitemap().map((entry) => entry.url)).toEqual(["https://qore.com.br/", "https://qore.com.br/privacidade"]);
+    expect(sitemap().map((entry) => entry.url)).toEqual([
+      "https://qore.com.br/",
+      "https://qore.com.br/privacidade",
+    ]);
   });
 });
 

@@ -6,10 +6,11 @@ import { HeroSplitViewAnimator } from "./hero-split-view-animator";
 
 const { document, summary } = editalSplitView;
 
-const pageChipClass = "shrink-0 rounded-sm bg-surface-container px-1.5 py-0.5 text-caption text-muted-foreground";
+const pageChipClass =
+  "shrink-0 rounded-sm bg-surface-container px-1.5 py-0.5 text-caption text-muted-foreground";
 
 export const HeroSplitView = () => (
-  <div data-split-view className="animate-hero-enter relative">
+  <div data-split-view className="relative animate-hero-enter">
     <SimulatedWindow
       title={editalSplitView.windowTitle}
       label={editalSplitView.label}
@@ -37,7 +38,8 @@ export const HeroSplitView = () => (
               data-source-clause
               className="rounded-sm bg-primary-fixed/40 p-2.5 text-[13px] leading-snug font-medium text-foreground"
             >
-              <span className="font-bold text-primary-deep">{document.clauseNumber}</span> {document.clause}
+              <span className="font-bold text-primary-deep">{document.clauseNumber}</span>{" "}
+              {document.clause}
             </p>
             {document.after.map((line) => (
               <p key={line} aria-hidden="true" className="text-muted-foreground/60">
@@ -63,9 +65,15 @@ export const HeroSplitView = () => (
           </div>
           <ul className="flex flex-col gap-3">
             {summary.items.map((item, index) => (
-              <li key={item.label} data-summary-card={index} className="rounded-md bg-card p-3 shadow-sm">
+              <li
+                key={item.label}
+                data-summary-card={index}
+                className="rounded-md bg-card p-3 shadow-sm"
+              >
                 <p className="mb-1 flex items-center justify-between gap-2">
-                  <span className="text-label-sm uppercase tracking-wider text-primary">{item.label}</span>
+                  <span className="text-label-sm tracking-wider text-primary uppercase">
+                    {item.label}
+                  </span>
                   <span data-page-chip className={pageChipClass}>
                     {item.page}
                   </span>
@@ -79,7 +87,10 @@ export const HeroSplitView = () => (
                   <TriangleAlert aria-hidden="true" className="size-3.5" />
                   {summary.alert.label}
                 </span>
-                <span data-page-chip className="shrink-0 rounded-sm bg-rose-100 px-1.5 py-0.5 text-caption text-destructive-text">
+                <span
+                  data-page-chip
+                  className="shrink-0 rounded-sm bg-rose-100 px-1.5 py-0.5 text-caption text-destructive-text"
+                >
                   {summary.alert.page}
                 </span>
               </p>

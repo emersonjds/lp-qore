@@ -77,8 +77,12 @@ describe("CnpjRadarForm", () => {
 
     const result = await screen.findByRole("region", { name: /LIMPA TUDO SERVICOS LTDA/ });
     expect(within(result).getByText("Limpeza em prédios e em domicílios")).toBeInTheDocument();
-    expect(within(result).getByText(/3\.866 pregões eletrônicos com proposta aberta em SP/)).toBeInTheDocument();
-    expect(within(result).getByText("1 pregão aberto combina com a sua atividade")).toBeInTheDocument();
+    expect(
+      within(result).getByText(/3\.866 pregões eletrônicos com proposta aberta em SP/)
+    ).toBeInTheDocument();
+    expect(
+      within(result).getByText("1 pregão aberto combina com a sua atividade")
+    ).toBeInTheDocument();
     expect(within(result).getByText("Serviços de limpeza predial")).toBeInTheDocument();
     expect(within(result).queryByText("Sistema de combate a incêndio")).not.toBeInTheDocument();
     expect(within(result).getByText(/20\/10/)).toBeInTheDocument();
@@ -112,7 +116,9 @@ describe("CnpjRadarForm", () => {
     await user.click(screen.getByRole("checkbox"));
     await user.click(screen.getByRole("button", { name: "Receber a lista completa" }));
 
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Pronto, Maria Souza/));
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(/Pronto, Maria Souza/)
+    );
     const leadCall = fetcher.mock.calls.find(([url]) => url === "/");
     const body = new URLSearchParams(String(leadCall?.[1]?.body));
     expect(body.has("companyName")).toBe(false);

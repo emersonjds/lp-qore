@@ -56,11 +56,17 @@ describe("validateContactForm", () => {
   });
 
   it("rejects a role outside the list", () => {
-    expect(validateContactForm({ ...validValues, role: "Estagiário" }).role).toBe("Escolha o seu cargo.");
+    expect(validateContactForm({ ...validValues, role: "Estagiário" }).role).toBe(
+      "Escolha o seu cargo."
+    );
   });
 
   it("rejects a company size or monthly volume outside the lists", () => {
-    const errors = validateContactForm({ ...validValues, companySize: "Multinacional", monthlyTenders: "100" });
+    const errors = validateContactForm({
+      ...validValues,
+      companySize: "Multinacional",
+      monthlyTenders: "100",
+    });
     expect(errors.companySize).toBe("Escolha o porte da empresa.");
     expect(errors.monthlyTenders).toBe("Escolha quantas licitações a empresa disputa por mês.");
   });
@@ -69,7 +75,9 @@ describe("validateContactForm", () => {
 describe("firstInvalidField", () => {
   it("follows the visual order of the form", () => {
     expect(firstInvalidField({ consent: "x", phone: "y" })).toBe("phone");
-    expect(firstInvalidField({ consent: "x", monthlyTenders: "y", companySize: "z" })).toBe("companySize");
+    expect(firstInvalidField({ consent: "x", monthlyTenders: "y", companySize: "z" })).toBe(
+      "companySize"
+    );
     expect(firstInvalidField({ consent: "x", monthlyTenders: "y" })).toBe("monthlyTenders");
     expect(firstInvalidField({})).toBeUndefined();
   });
@@ -119,7 +127,7 @@ describe("submitContact", () => {
 describe("buildSuccessMessage", () => {
   it("greets by name", () => {
     expect(buildSuccessMessage("  Maria Souza ")).toBe(
-      "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado.",
+      "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado."
     );
   });
 });
@@ -127,7 +135,7 @@ describe("buildSuccessMessage", () => {
 describe("encodeContactSubmission spreadsheet safety", () => {
   it("neutralizes formula-like text before it reaches the Netlify CSV export", () => {
     const body = new URLSearchParams(
-      encodeContactSubmission({ ...validValues, name: "=cmd", company: "@evil", message: "+1" }),
+      encodeContactSubmission({ ...validValues, name: "=cmd", company: "@evil", message: "+1" })
     );
     expect(body.get("name")).toBe("'=cmd");
     expect(body.get("company")).toBe("'@evil");

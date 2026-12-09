@@ -16,8 +16,8 @@ describe("Hero", () => {
     render(<Hero />);
     expect(
       screen.getByText(
-        "A Qore encontra os editais que combinam com o seu CNPJ, resume cada um citando a página, entrega a proposta cerca de 80% pronta e avisa antes de uma certidão vencer.",
-      ),
+        "A Qore encontra os editais que combinam com o seu CNPJ, resume cada um citando a página, entrega a proposta cerca de 80% pronta e avisa antes de uma certidão vencer."
+      )
     ).toBeInTheDocument();
   });
 
@@ -48,7 +48,12 @@ describe("Hero", () => {
       "Proposta cerca de 80% pronta, com sua marca",
       "Certidões com aviso antes de vencer",
     ]);
-    expect(lines.map((line) => line.style.getPropertyValue("--order"))).toEqual(["0", "1", "2", "3"]);
+    expect(lines.map((line) => line.style.getPropertyValue("--order"))).toEqual([
+      "0",
+      "1",
+      "2",
+      "3",
+    ]);
   });
 
   it("gives the sticky mobile bar a hero to watch", () => {
@@ -68,8 +73,15 @@ describe("Hero", () => {
 
   it("cites the page of every summary item", () => {
     const { container } = render(<Hero />);
-    const chips = [...container.querySelectorAll("[data-page-chip]")].map((chip) => chip.textContent);
-    expect(chips).toEqual(["pág. 12, item 4.2", "pág. 18, item 7.1", "pág. 24, item 9.3", "pág. 8"]);
+    const chips = [...container.querySelectorAll("[data-page-chip]")].map(
+      (chip) => chip.textContent
+    );
+    expect(chips).toEqual([
+      "pág. 12, item 4.2",
+      "pág. 18, item 7.1",
+      "pág. 24, item 9.3",
+      "pág. 8",
+    ]);
   });
 
   it("counts the example compatibility up inside the simulated screen", () => {

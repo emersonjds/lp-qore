@@ -9,7 +9,7 @@ describe("RevealObserver", () => {
       <>
         <p data-reveal>Cartão</p>
         <RevealObserver />
-      </>,
+      </>
     );
     expect(document.documentElement).toHaveClass("reveal-enabled");
   });
@@ -19,7 +19,7 @@ describe("RevealObserver", () => {
       <>
         <p data-reveal>Cartão</p>
         <RevealObserver />
-      </>,
+      </>
     );
     const card = screen.getByText("Cartão");
     IntersectionObserverMock.trigger(card, true);
@@ -31,7 +31,7 @@ describe("RevealObserver", () => {
       <>
         <p data-reveal>Cartão</p>
         <RevealObserver />
-      </>,
+      </>
     );
     const card = screen.getByText("Cartão");
     IntersectionObserverMock.trigger(card, false);

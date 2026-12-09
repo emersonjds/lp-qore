@@ -7,9 +7,12 @@ import { Button } from "@/components/ui/button";
 import type { NavLink } from "@/types";
 import { accessibleLabels } from "@/config/accessible-labels";
 
-const HeaderMobileSheet = dynamic(() => import("./header-mobile-sheet").then((module) => module.HeaderMobileSheet), {
-  ssr: false,
-});
+const HeaderMobileSheet = dynamic(
+  () => import("./header-mobile-sheet").then((module) => module.HeaderMobileSheet),
+  {
+    ssr: false,
+  }
+);
 
 interface HeaderMobileMenuProps {
   links: readonly NavLink[];

@@ -24,7 +24,9 @@ describe("rendered landing page", () => {
   it("has no horizontal scroll at 375px", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
     expect(overflow).toBe(0);
     await page.close();
   });
@@ -33,12 +35,14 @@ describe("rendered landing page", () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
     const problems = await page.evaluate(() => {
-      const selector = "button, summary, select, textarea, input:not([type=hidden]):not([type=checkbox]), nav a, [role=tab]";
+      const selector =
+        "button, summary, select, textarea, input:not([type=hidden]):not([type=checkbox]), nav a, [role=tab]";
       return [...document.querySelectorAll<HTMLElement>(selector)]
         .filter((element) => element.offsetParent !== null)
         .flatMap((element) => {
           const issues: string[] = [];
-          if (element.getBoundingClientRect().height < 44) issues.push(`${element.outerHTML.slice(0, 80)} is short`);
+          if (element.getBoundingClientRect().height < 44)
+            issues.push(`${element.outerHTML.slice(0, 80)} is short`);
           const isFormControl = ["INPUT", "SELECT", "TEXTAREA"].includes(element.tagName);
           if (isFormControl && parseFloat(getComputedStyle(element).fontSize) < 16) {
             issues.push(`${element.outerHTML.slice(0, 80)} font < 16px`);
@@ -51,13 +55,20 @@ describe("rendered landing page", () => {
   });
 
   it("shows all content without JavaScript", async () => {
-    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 1280, height: 900 },
+    });
     const page = await context.newPage();
     await page.goto(baseUrl);
     await expect(page.getByText("Resumo Inteligente Qore").first().isVisible()).resolves.toBe(true);
     await expect(page.locator("#plataforma figure").count()).resolves.toBe(5);
-    await expect(page.getByRole("button", { name: "Ver licitações abertas" }).isVisible()).resolves.toBe(true);
-    await expect(page.getByRole("button", { name: "Solicitar demonstração" }).isVisible()).resolves.toBe(true);
+    await expect(
+      page.getByRole("button", { name: "Ver licitações abertas" }).isVisible()
+    ).resolves.toBe(true);
+    await expect(
+      page.getByRole("button", { name: "Solicitar demonstração" }).isVisible()
+    ).resolves.toBe(true);
     await context.close();
   });
 
@@ -79,7 +90,10 @@ describe("rendered landing page", () => {
     await page.goto(baseUrl);
     await page.getByRole("tab").first().waitFor({ state: "attached", timeout: 10_000 });
     await page.getByRole("button", { name: "Abrir menu" }).click();
-    await page.getByRole("dialog").getByRole("link", { name: "Como funciona" }).waitFor({ state: "visible", timeout: 10_000 });
+    await page
+      .getByRole("dialog")
+      .getByRole("link", { name: "Como funciona" })
+      .waitFor({ state: "visible", timeout: 10_000 });
     await page.close();
   });
 

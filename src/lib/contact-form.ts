@@ -14,7 +14,8 @@ export interface ContactFormValues {
   consent: boolean;
 }
 
-type ContactFieldName = "name" | "email" | "phone" | "role" | "companySize" | "monthlyTenders" | "consent";
+type ContactFieldName =
+  "name" | "email" | "phone" | "role" | "companySize" | "monthlyTenders" | "consent";
 
 export type ContactFormErrors = Partial<Record<ContactFieldName, string>>;
 
@@ -43,14 +44,18 @@ export const validateContactForm = (values: ContactFormValues): ContactFormError
 
   if (values.name.trim().length < 2) errors.name = "Informe seu nome.";
   if (!email) errors.email = "Informe seu e-mail.";
-  else if (!isValidEmail(email)) errors.email = "Informe um e-mail válido, como nome@empresa.com.br.";
+  else if (!isValidEmail(email))
+    errors.email = "Informe um e-mail válido, como nome@empresa.com.br.";
   if (!values.phone.trim()) errors.phone = "Informe seu telefone ou WhatsApp.";
-  else if (!isValidBrazilianPhone(values.phone)) errors.phone = "Informe um telefone com DDD, como (11) 98765-4321.";
+  else if (!isValidBrazilianPhone(values.phone))
+    errors.phone = "Informe um telefone com DDD, como (11) 98765-4321.";
   if (!isOneOf(contactRoles, values.role)) errors.role = "Escolha o seu cargo.";
-  if (!isOneOf(companySizes, values.companySize)) errors.companySize = "Escolha o porte da empresa.";
+  if (!isOneOf(companySizes, values.companySize))
+    errors.companySize = "Escolha o porte da empresa.";
   if (!isOneOf(monthlyTenderRanges, values.monthlyTenders))
     errors.monthlyTenders = "Escolha quantas licitações a empresa disputa por mês.";
-  if (!values.consent) errors.consent = "Para enviar, autorize o uso dos seus dados para este contato.";
+  if (!values.consent)
+    errors.consent = "Para enviar, autorize o uso dos seus dados para este contato.";
 
   return errors;
 };
@@ -75,7 +80,10 @@ export const encodeContactSubmission = (values: ContactFormValues): string =>
 
 type SubmitContactResult = { status: "success" } | { status: "error"; message: string };
 
-export const postNetlifyForm = async (body: string, fetcher: typeof fetch = fetch): Promise<boolean> => {
+export const postNetlifyForm = async (
+  body: string,
+  fetcher: typeof fetch = fetch
+): Promise<boolean> => {
   try {
     const response = await fetcher("/", {
       method: "POST",
@@ -90,7 +98,7 @@ export const postNetlifyForm = async (body: string, fetcher: typeof fetch = fetc
 
 export const submitContact = async (
   values: ContactFormValues,
-  fetcher: typeof fetch = fetch,
+  fetcher: typeof fetch = fetch
 ): Promise<SubmitContactResult> =>
   (await postNetlifyForm(encodeContactSubmission(values), fetcher))
     ? { status: "success" }

@@ -8,7 +8,11 @@ import { HeroParallax } from "./hero-parallax";
 import { HeroSplitView } from "./hero-split-view";
 
 export const Hero = () => (
-  <section id="inicio" aria-labelledby="hero-title" className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+  <section
+    id="inicio"
+    aria-labelledby="hero-title"
+    className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24"
+  >
     <div
       aria-hidden="true"
       className="absolute -top-24 left-1/2 -z-10 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-primary-fixed/30 blur-[120px]"
@@ -23,8 +27,7 @@ export const Hero = () => (
           {heroContent.eyebrow}
         </p>
         <h1 id="hero-title" className="text-headline-xl-mobile text-foreground md:text-headline-xl">
-          {heroContent.titleLead}{" "}
-          <br />
+          {heroContent.titleLead} <br />
           <span className="text-primary">{heroContent.titleEmphasis}</span>
         </h1>
         <p className="max-w-xl text-body-lg text-muted-foreground">{heroContent.subtitle}</p>
@@ -40,7 +43,11 @@ export const Hero = () => (
           ))}
         </ul>
         <div className="flex w-full flex-col gap-2 pt-2 sm:w-auto sm:flex-row">
-          <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal py-3 text-center shadow-md">
+          <Button
+            asChild
+            size="lg"
+            className="h-auto min-h-12 py-3 text-center whitespace-normal shadow-md"
+          >
             <a href={CONTACT_HREF} data-cta="hero-primary">
               {heroContent.primaryAction}
             </a>

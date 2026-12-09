@@ -17,6 +17,7 @@ jobs:
         with: { node-version: 22, cache: pnpm } # same Node as netlify.toml
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test:coverage # fails below the 91% thresholds in vitest.config.ts
       - run: pnpm build

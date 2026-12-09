@@ -1,7 +1,11 @@
 import { act, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { REDUCED_MOTION_QUERY } from "@/lib/motion-preferences";
-import { IntersectionObserverMock, installAnimateMock, installMatchMediaMock } from "@/test-utils/browser-mocks";
+import {
+  IntersectionObserverMock,
+  installAnimateMock,
+  installMatchMediaMock,
+} from "@/test-utils/browser-mocks";
 import { Hero } from "../hero";
 
 const markerOf = (container: HTMLElement) => {
@@ -26,10 +30,12 @@ describe("Hero split view animation", () => {
     const chips = [...container.querySelectorAll("[data-page-chip]")];
     const alert = container.querySelector("[data-risk-alert]");
     [clause, alert, ...chips].forEach((element) => expect(targets).toContain(element));
-    const properties = animate.mock.calls.flatMap(([keyframes]) => keyframes.flatMap((frame) => Object.keys(frame)));
-    expect(new Set(properties.filter((property) => property !== "offset" && property !== "easing"))).toEqual(
-      new Set(["transform", "opacity"]),
+    const properties = animate.mock.calls.flatMap(([keyframes]) =>
+      keyframes.flatMap((frame) => Object.keys(frame))
     );
+    expect(
+      new Set(properties.filter((property) => property !== "offset" && property !== "easing"))
+    ).toEqual(new Set(["transform", "opacity"]));
   });
 
   it("never fades text: chips and the risk alert reveal by scale only, so contrast holds on every frame", () => {
@@ -37,7 +43,9 @@ describe("Hero split view animation", () => {
     const { container } = render(<Hero />);
     act(() => IntersectionObserverMock.trigger(markerOf(container), true));
 
-    const textElements = new Set<unknown>(container.querySelectorAll("[data-page-chip], [data-risk-alert]"));
+    const textElements = new Set<unknown>(
+      container.querySelectorAll("[data-page-chip], [data-risk-alert]")
+    );
     const textKeyframes = animate.mock.calls
       .filter((_, index) => textElements.has(animate.mock.contexts[index]))
       .flatMap(([keyframes]) => keyframes);

@@ -15,7 +15,13 @@ interface HeaderMobileSheetProps {
   triggerRef: RefObject<HTMLButtonElement | null>;
 }
 
-export const HeaderMobileSheet = ({ links, contactHref, isOpen, onOpenChange, triggerRef }: HeaderMobileSheetProps) => {
+export const HeaderMobileSheet = ({
+  links,
+  contactHref,
+  isOpen,
+  onOpenChange,
+  triggerRef,
+}: HeaderMobileSheetProps) => {
   const close = () => onOpenChange(false);
 
   return (
@@ -29,7 +35,9 @@ export const HeaderMobileSheet = ({ links, contactHref, isOpen, onOpenChange, tr
         }}
       >
         <SheetTitle className="font-display text-title-md">Menu</SheetTitle>
-        <SheetDescription className="sr-only">{accessibleLabels.mobileNavigationDescription}</SheetDescription>
+        <SheetDescription className="sr-only">
+          {accessibleLabels.mobileNavigationDescription}
+        </SheetDescription>
         <nav aria-label={accessibleLabels.mobileNavigation}>
           <ul className="flex flex-col gap-1">
             {links.map((link) => (

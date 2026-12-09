@@ -14,7 +14,7 @@ const listSourceFiles = (): string[] =>
 describe("source content", () => {
   it.each(FORBIDDEN_TERMS)("never mentions %s", (term) => {
     const offenders = listSourceFiles().filter((file) =>
-      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase()),
+      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase())
     );
     expect(offenders).toEqual([]);
   });
@@ -35,7 +35,7 @@ describe("source content", () => {
         file.endsWith(".tsx") &&
         !file.includes("__tests__") &&
         !file.includes(join("components", "ui")) &&
-        inlineCopy.test(readFileSync(file, "utf8")),
+        inlineCopy.test(readFileSync(file, "utf8"))
     );
     expect(offenders).toEqual([]);
   });
@@ -45,7 +45,10 @@ describe("source content", () => {
   });
 
   it("publishes no software offer in structured data", () => {
-    const structuredData = readFileSync(join(SOURCE_DIRECTORY, "lib", "structured-data.ts"), "utf8");
+    const structuredData = readFileSync(
+      join(SOURCE_DIRECTORY, "lib", "structured-data.ts"),
+      "utf8"
+    );
     expect(structuredData).not.toContain("SoftwareApplication");
     expect(structuredData).not.toContain("Offer");
   });

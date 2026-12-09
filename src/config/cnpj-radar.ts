@@ -12,8 +12,11 @@ export const cnpjRadarCopy = {
   search: { idle: "Ver licitações abertas", searching: "Consultando Receita e PNCP…" },
   openInState: (total: string) => `Hoje há ${total} pregões eletrônicos com proposta aberta em SP.`,
   matches: (count: number) =>
-    count === 1 ? "1 pregão aberto combina com a sua atividade" : `${count} pregões abertos combinam com a sua atividade`,
-  sampleNote: "Amostra de 150 editais do PNCP, filtrada pelas palavras da sua atividade na Receita.",
+    count === 1
+      ? "1 pregão aberto combina com a sua atividade"
+      : `${count} pregões abertos combinam com a sua atividade`,
+  sampleNote:
+    "Amostra de 150 editais do PNCP, filtrada pelas palavras da sua atividade na Receita.",
   noMatch:
     "Nenhum edital da amostra usa as palavras exatas da sua atividade. A Qore também busca por termos correlatos em todo o estado, e aí a lista costuma crescer.",
   closesAt: "Propostas até",
@@ -25,7 +28,8 @@ export const cnpjRadarCopy = {
   privacyPolicyLabel: "Política de Privacidade",
   honeypotLabel: "Não preencha este campo: ",
   submit: { idle: "Receber a lista completa", submitting: "Enviando…" },
-  submitError: "Não conseguimos enviar agora. Verifique a conexão e tente de novo em alguns minutos.",
+  submitError:
+    "Não conseguimos enviar agora. Verifique a conexão e tente de novo em alguns minutos.",
   success: (name: string) =>
     `Pronto, ${name.trim()}. Um especialista envia a lista completa para o seu e-mail em horário comercial.`,
 } as const;
