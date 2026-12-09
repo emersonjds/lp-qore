@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Lints and formats the staged files before each commit.
+set -e
+
+if ! command -v npx &> /dev/null; then
+  echo "pre-commit: npx not found, skipping lint-staged" >&2
+  exit 0
+fi
+
+npx lint-staged

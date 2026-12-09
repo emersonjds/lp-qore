@@ -1,0 +1,22 @@
+# https://editorconfig.org — same file in qore-api, qore-web and qore-lp
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+# Two trailing spaces are a Markdown line break
+trim_trailing_whitespace = false
+max_line_length = off
+
+[Makefile]
+indent_style = tab
+
+[*.{png,jpg,jpeg,gif,ico,svg,webp,avif,woff,woff2,ttf,eot,pdf}]
+insert_final_newline = false
+trim_trailing_whitespace = false
