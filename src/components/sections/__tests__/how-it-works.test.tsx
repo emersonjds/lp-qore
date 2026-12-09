@@ -5,16 +5,22 @@ import { HowItWorks } from "../how-it-works";
 describe("HowItWorks", () => {
   it("positions the section with the approved heading and lead", () => {
     render(<HowItWorks />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Do CNPJ à proposta em três etapas");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Do CNPJ à proposta em três etapas"
+    );
     expect(
-      screen.getByText("Informe o CNPJ, receba o radar e responda com o edital resumido e a proposta encaminhada. A decisão continua com a sua equipe."),
+      screen.getByText(
+        "Informe o CNPJ, receba o radar e responda com o edital resumido e a proposta encaminhada. A decisão continua com a sua equipe."
+      )
     ).toBeInTheDocument();
   });
 
   it("lists the three steps in order", () => {
     render(<HowItWorks />);
     const steps = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(steps.map((step) => within(step).getByRole("heading", { level: 3 }).textContent)).toEqual([
+    expect(
+      steps.map((step) => within(step).getByRole("heading", { level: 3 }).textContent)
+    ).toEqual([
       "Passo 01: Informe o CNPJ",
       "Passo 02: Receba o radar",
       "Passo 03: Entenda e responda",
@@ -34,7 +40,9 @@ describe("HowItWorks", () => {
     const badges = [...container.querySelectorAll("[data-step-badge]")];
     expect(badges.map((badge) => badge.textContent)).toEqual(["01", "02", "03"]);
     expect(badges[0]).toHaveClass("bg-primary", "text-primary-foreground");
-    badges.slice(1).forEach((badge) => expect(badge).toHaveClass("bg-surface-container-high", "text-primary"));
+    badges
+      .slice(1)
+      .forEach((badge) => expect(badge).toHaveClass("bg-surface-container-high", "text-primary"));
     badges.forEach((badge) => expect(badge.className).not.toMatch(/transition-colors/));
   });
 });

@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
 import { buildRootMetadata } from "../site-metadata";
 
-const metadata = buildRootMetadata({ ...siteConfig, siteName: siteConfig.name, siteUrl: "https://preview.qore.com.br" });
+const metadata = buildRootMetadata({
+  ...siteConfig,
+  siteName: siteConfig.name,
+  siteUrl: "https://preview.qore.com.br",
+});
 
 const OG_TITLE = "Qore: licitações de SP, do radar à proposta pronta";
 const OG_DESCRIPTION =
@@ -23,7 +27,7 @@ describe("buildRootMetadata", () => {
 
   it("describes the platform for search results", () => {
     expect(metadata.description).toBe(
-      "Plataforma de licitações para quem vende ao governo em SP: radar pelo CNPJ, resumo do edital com IA, proposta ~80% pronta, certidões e prazos da equipe.",
+      "Plataforma de licitações para quem vende ao governo em SP: radar pelo CNPJ, resumo do edital com IA, proposta ~80% pronta, certidões e prazos da equipe."
     );
   });
 
@@ -38,7 +42,10 @@ describe("buildRootMetadata", () => {
       type: "website",
       images: [{ url: "/og.png?v=2", width: 1200, height: 630, alt: OG_TITLE }],
     });
-    expect(metadata.twitter).toMatchObject({ card: "summary_large_image", images: ["/og.png?v=2"] });
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: ["/og.png?v=2"],
+    });
   });
 });
 

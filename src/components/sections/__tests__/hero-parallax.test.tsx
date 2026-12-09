@@ -1,6 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DESKTOP_MEDIA_QUERY, FINE_POINTER_QUERY, REDUCED_MOTION_QUERY } from "@/lib/motion-preferences";
+import {
+  DESKTOP_MEDIA_QUERY,
+  FINE_POINTER_QUERY,
+  REDUCED_MOTION_QUERY,
+} from "@/lib/motion-preferences";
 import { installMatchMediaMock } from "@/test-utils/browser-mocks";
 import { HeroParallax } from "../hero-parallax";
 
@@ -10,7 +14,7 @@ const renderFrame = () => {
       <HeroParallax>
         <p>painel</p>
       </HeroParallax>
-    </section>,
+    </section>
   );
   const frame = screen.getByText("painel").parentElement;
   if (!frame) throw new Error("frame missing");

@@ -7,9 +7,7 @@ interface ControllerIdentityProps {
 
 export const ControllerIdentity = ({ legal }: ControllerIdentityProps) => {
   if (!isLegalIdentityComplete(legal)) {
-    return (
-      <p>Os dados do controlador serão publicados nesta página.</p>
-    );
+    return <p>Os dados do controlador serão publicados nesta página.</p>;
   }
 
   return (
@@ -22,7 +20,10 @@ export const ControllerIdentity = ({ legal }: ControllerIdentityProps) => {
       <dd>{legal.dataProtectionOfficer}</dd>
       <dt className="font-medium">Contato</dt>
       <dd>
-        <a href={`mailto:${legal.contactEmail}`} className="text-primary underline underline-offset-4">
+        <a
+          href={`mailto:${legal.contactEmail}`}
+          className="text-primary underline underline-offset-4"
+        >
           {legal.contactEmail}
         </a>
       </dd>

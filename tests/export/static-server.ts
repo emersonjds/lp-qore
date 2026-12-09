@@ -19,15 +19,18 @@ const CONTENT_TYPES: Record<string, string> = {
 
 const resolveFile = (root: string, urlPath: string): string | undefined => {
   const cleanPath = normalize(decodeURIComponent(urlPath.split("?")[0] ?? "/"));
-  const candidates = [cleanPath, `${cleanPath}.html`, join(cleanPath, "index.html")].map((candidate) =>
-    join(root, candidate),
+  const candidates = [cleanPath, `${cleanPath}.html`, join(cleanPath, "index.html")].map(
+    (candidate) => join(root, candidate)
   );
-  return candidates.find((candidate) => candidate.startsWith(root) && existsSync(candidate) && statSync(candidate).isFile());
+  return candidates.find(
+    (candidate) =>
+      candidate.startsWith(root) && existsSync(candidate) && statSync(candidate).isFile()
+  );
 };
 
 export const startStaticServer = (
   root: string,
-  extraHeaders: Readonly<Record<string, string>> = {},
+  extraHeaders: Readonly<Record<string, string>> = {}
 ): Promise<{ url: string; server: Server }> =>
   new Promise((resolve) => {
     const server = createServer((request, response) => {
@@ -37,7 +40,10 @@ export const startStaticServer = (
         response.end(readFileSync(join(root, "404.html")));
         return;
       }
-      response.writeHead(200, { ...extraHeaders, "Content-Type": CONTENT_TYPES[extname(file)] ?? "application/octet-stream" });
+      response.writeHead(200, {
+        ...extraHeaders,
+        "Content-Type": CONTENT_TYPES[extname(file)] ?? "application/octet-stream",
+      });
       response.end(readFileSync(file));
     });
     server.listen(0, () => {

@@ -8,7 +8,8 @@ import { Header } from "../header";
 import { Hero } from "../hero";
 import { MobileCtaBar } from "../mobile-cta-bar";
 
-const DARK_TEXT_CLASS = /(^|\s)text-(foreground|muted-foreground|black|primary|secondary-foreground|(slate|gray|zinc|neutral|stone|emerald)-\d{3})(\s|$)/;
+const DARK_TEXT_CLASS =
+  /(^|\s)text-(foreground|muted-foreground|black|primary|secondary-foreground|(slate|gray|zinc|neutral|stone|emerald)-\d{3})(\s|$)/;
 
 describe("Primary CTAs", () => {
   it("render white text on emerald everywhere on the page", async () => {
@@ -21,11 +22,13 @@ describe("Primary CTAs", () => {
         <Audience />
         <Contact />
         <MobileCtaBar />
-      </>,
+      </>
     );
     await user.click(screen.getByRole("button", { name: "Abrir menu" }));
     await screen.findByRole("dialog");
-    const primaryButtons = [...document.body.querySelectorAll('[data-slot="button"][data-variant="default"]')];
+    const primaryButtons = [
+      ...document.body.querySelectorAll('[data-slot="button"][data-variant="default"]'),
+    ];
     expect(primaryButtons.map((button) => button.getAttribute("data-cta"))).toEqual(
       expect.arrayContaining([
         "header",
@@ -35,7 +38,7 @@ describe("Primary CTAs", () => {
         "contact-submit",
         "mobile-sticky",
         "mobile-menu",
-      ]),
+      ])
     );
     primaryButtons.forEach((button) => {
       expect(button).toHaveClass("bg-primary", "text-primary-foreground");

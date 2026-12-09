@@ -1,5 +1,5 @@
-import { clsx, type ClassValue } from "clsx"
-import { extendTailwindMerge } from "tailwind-merge"
+import { clsx, type ClassValue } from "clsx";
+import { extendTailwindMerge } from "tailwind-merge";
 
 // Without this, tailwind-merge reads the theme type sizes (text-body-md…) as colours and drops text-primary-foreground.
 const twMerge = extendTailwindMerge({
@@ -21,6 +21,6 @@ const twMerge = extendTailwindMerge({
       ],
     },
   },
-})
+});
 
-export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
+export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));

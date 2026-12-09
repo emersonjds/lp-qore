@@ -2,10 +2,10 @@
 
 ## Lighthouse CI thresholds
 
-| Preset | Performance | Accessibility | Best practices | SEO |
-| --- | --- | --- | --- | --- |
-| desktop | 1.0 | 1.0 | 1.0 | 1.0 |
-| mobile | **0.96** (measured floor) | 1.0 | 1.0 | 1.0 |
+| Preset  | Performance               | Accessibility | Best practices | SEO |
+| ------- | ------------------------- | ------------- | -------------- | --- |
+| desktop | 1.0                       | 1.0           | 1.0            | 1.0 |
+| mobile  | **0.96** (measured floor) | 1.0           | 1.0            | 1.0 |
 
 The owner decides whether 0.96 on mobile is acceptable. The floor was measured on `/index.html` with `pnpm lhci`: 3 runs, all 0.96, LCP 2.8 s, FCP 1.1 s, TBT ≤ 10 ms, CLS 0.
 
@@ -18,18 +18,19 @@ The owner decides whether 0.96 on mobile is acceptable. The floor was measured o
 
 ## Levers measured
 
-| Change | Mobile LCP | Mobile perf | Decision |
-| --- | --- | --- | --- |
-| Baseline (next/font/google, all chunks in `<head>`) | 2.9 s | 0.95 | — |
-| Fonts subset to Portuguese glyphs and the weights in use (81 KB → 41 KB) | 2.8 s | 0.96–0.97 | kept |
-| Mobile menu dialog (Radix) loaded on first open (−10.7 KB gzip initial JS) | 2.8 s | 0.96 | kept: less JS for every visitor |
-| Fetch Next chunks only after first-contentful-paint | 1.8 s | 1.0 | **rejected** |
-| `experimental.inlineCss` | 2.9 s | 0.95 | rejected: adds console errors |
-| `content-visibility: auto` on sections below the fold | 2.9 s | 0.95 | rejected: breaks axe checks |
-| Remove the hero blur filters | 2.9 s | 0.95 | rejected: no effect |
-| Remove the font preload | 2.6 s (FCP 1.7 s) | 0.96 | rejected: FCP gets worse |
+| Change                                                                     | Mobile LCP        | Mobile perf | Decision                        |
+| -------------------------------------------------------------------------- | ----------------- | ----------- | ------------------------------- |
+| Baseline (next/font/google, all chunks in `<head>`)                        | 2.9 s             | 0.95        | —                               |
+| Fonts subset to Portuguese glyphs and the weights in use (81 KB → 41 KB)   | 2.8 s             | 0.96–0.97   | kept                            |
+| Mobile menu dialog (Radix) loaded on first open (−10.7 KB gzip initial JS) | 2.8 s             | 0.96        | kept: less JS for every visitor |
+| Fetch Next chunks only after first-contentful-paint                        | 1.8 s             | 1.0         | **rejected**                    |
+| `experimental.inlineCss`                                                   | 2.9 s             | 0.95        | rejected: adds console errors   |
+| `content-visibility: auto` on sections below the fold                      | 2.9 s             | 0.95        | rejected: breaks axe checks     |
+| Remove the hero blur filters                                               | 2.9 s             | 0.95        | rejected: no effect             |
+| Remove the font preload                                                    | 2.6 s (FCP 1.7 s) | 0.96        | rejected: FCP gets worse        |
 
 The chunk deferral was rejected because it hurts real users:
+
 - On Slow 4G repeat visits the page never hydrated (0/5 runs). The loader ran at FCP, before the parser had reached the `_R_` placeholder.
 - When it did work, it cost +640 ms to interactivity to save 96 ms of paint.
 

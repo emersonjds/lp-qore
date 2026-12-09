@@ -11,7 +11,11 @@ const input = {
 describe("buildStructuredData", () => {
   it("describes the organization, the website and the FAQ", () => {
     const data = buildStructuredData(input);
-    expect(data["@graph"].map((node) => node["@type"])).toEqual(["Organization", "WebSite", "FAQPage"]);
+    expect(data["@graph"].map((node) => node["@type"])).toEqual([
+      "Organization",
+      "WebSite",
+      "FAQPage",
+    ]);
   });
 
   it("derives every URL from the site origin", () => {

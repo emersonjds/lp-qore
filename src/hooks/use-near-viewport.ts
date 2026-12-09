@@ -1,6 +1,9 @@
 import { useEffect, useState, type RefObject } from "react";
 
-export const useNearViewport = (ref: RefObject<Element | null>, rootMargin = "400px 0px"): boolean => {
+export const useNearViewport = (
+  ref: RefObject<Element | null>,
+  rootMargin = "400px 0px"
+): boolean => {
   const [isNear, setIsNear] = useState(false);
 
   useEffect(() => {
@@ -13,7 +16,7 @@ export const useNearViewport = (ref: RefObject<Element | null>, rootMargin = "40
         setIsNear(true);
         observer.disconnect();
       },
-      { rootMargin },
+      { rootMargin }
     );
     observer.observe(element);
     return () => observer.disconnect();

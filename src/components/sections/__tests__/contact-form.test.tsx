@@ -30,10 +30,12 @@ describe("ContactForm", () => {
 
   it("reassures under the button and tags the submit as the final CTA", () => {
     render(<ContactForm />);
-    expect(screen.getByText("Um especialista entra em contato em horário comercial.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Um especialista entra em contato em horário comercial.")
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Solicitar demonstração" })).toHaveAttribute(
       "data-cta",
-      "contact-submit",
+      "contact-submit"
     );
   });
 
@@ -50,20 +52,22 @@ describe("ContactForm", () => {
     expect(size).toHaveAttribute("name", "companySize");
     expect(volume).toBeRequired();
     expect(volume).toHaveAttribute("name", "monthlyTenders");
-    expect(within(size).getAllByRole("option").map((option) => option.textContent)).toEqual([
+    expect(
+      within(size)
+        .getAllByRole("option")
+        .map((option) => option.textContent)
+    ).toEqual([
       "Selecione",
       "MEI/ME/EPP",
       "Média empresa",
       "Grande empresa",
       "Consultoria/assessoria",
     ]);
-    expect(within(volume).getAllByRole("option").map((option) => option.textContent)).toEqual([
-      "Selecione",
-      "Ainda não participo",
-      "1 a 5",
-      "6 a 20",
-      "Mais de 20",
-    ]);
+    expect(
+      within(volume)
+        .getAllByRole("option")
+        .map((option) => option.textContent)
+    ).toEqual(["Selecione", "Ainda não participo", "1 a 5", "6 a 20", "Mais de 20"]);
     const fieldNames = [...container.querySelectorAll("input:not([type=hidden]), select, textarea")]
       .map((field) => field.getAttribute("name"))
       .filter((name) => name !== "bot-field");
@@ -83,7 +87,10 @@ describe("ContactForm", () => {
   it("keeps consent unchecked by default", () => {
     render(<ContactForm />);
     expect(screen.getByRole("checkbox")).not.toBeChecked();
-    expect(screen.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute("href", "/privacidade");
+    expect(screen.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute(
+      "href",
+      "/privacidade"
+    );
   });
 
   it("shows every error and focuses the first invalid field", async () => {
@@ -114,8 +121,8 @@ describe("ContactForm", () => {
     await user.click(screen.getByRole("button", { name: "Solicitar demonstração" }));
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(
-        "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado.",
-      ),
+        "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado."
+      )
     );
     expect(fetcher).toHaveBeenCalledTimes(1);
     const body = new URLSearchParams(String(fetcher.mock.calls[0]?.[1]?.body));
@@ -125,7 +132,10 @@ describe("ContactForm", () => {
   });
 
   it("shows our fixed error text when sending fails", async () => {
-    vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockRejectedValue(new TypeError("Failed to fetch")));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>().mockRejectedValue(new TypeError("Failed to fetch"))
+    );
     const user = userEvent.setup();
     render(<ContactForm />);
     await fillValidForm(user);

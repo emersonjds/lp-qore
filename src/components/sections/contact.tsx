@@ -8,7 +8,9 @@ export const Contact = () => (
     <div className="grid items-start gap-12 lg:grid-cols-12">
       <div className="flex flex-col gap-6 lg:col-span-5">
         <div>
-          <p className="text-label-sm uppercase tracking-wider text-primary">{contactContent.eyebrow}</p>
+          <p className="text-label-sm tracking-wider text-primary uppercase">
+            {contactContent.eyebrow}
+          </p>
           <h2 id="contact-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
             {contactContent.title}
           </h2>

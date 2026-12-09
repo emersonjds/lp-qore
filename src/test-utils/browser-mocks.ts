@@ -57,19 +57,16 @@ export const installIntersectionObserverMock = () => {
 };
 
 export const installMatchMediaMock = (matchingQueries: readonly string[]) => {
-  vi.stubGlobal(
-    "matchMedia",
-    (query: string): MediaQueryList => ({
-      matches: matchingQueries.includes(query),
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: () => false,
-    }),
-  );
+  vi.stubGlobal("matchMedia", (query: string): MediaQueryList => ({
+    matches: matchingQueries.includes(query),
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: () => false,
+  }));
 };
 
 export interface FakeAnimation {
@@ -81,7 +78,9 @@ export interface FakeAnimation {
 
 export const installAnimateMock = ({ finishes }: { finishes: boolean }) => {
   const animations: FakeAnimation[] = [];
-  const animate = vi.fn<(keyframes: Keyframe[], options?: KeyframeAnimationOptions) => FakeAnimation>(() => {
+  const animate = vi.fn<
+    (keyframes: Keyframe[], options?: KeyframeAnimationOptions) => FakeAnimation
+  >(() => {
     const animation: FakeAnimation = {
       finished: finishes ? Promise.resolve() : new Promise<void>(() => {}),
       pause: vi.fn(),
@@ -91,6 +90,10 @@ export const installAnimateMock = ({ finishes }: { finishes: boolean }) => {
     animations.push(animation);
     return animation;
   });
-  Object.defineProperty(Element.prototype, "animate", { configurable: true, writable: true, value: animate });
+  Object.defineProperty(Element.prototype, "animate", {
+    configurable: true,
+    writable: true,
+    value: animate,
+  });
   return { animate, animations };
 };

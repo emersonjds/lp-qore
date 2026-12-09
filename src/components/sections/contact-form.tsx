@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Input } from "@/components/ui/input";
-import { companySizes, contactFormCopy, contactRoles, monthlyTenderRanges } from "@/config/contact-form";
+import {
+  companySizes,
+  contactFormCopy,
+  contactRoles,
+  monthlyTenderRanges,
+} from "@/config/contact-form";
 import {
   CONTACT_FORM_NAME,
   buildSuccessMessage,
@@ -15,7 +20,8 @@ import {
 import { formatBrazilianPhone } from "@/lib/phone";
 import { ContactSubmitButton, type ContactFormStatus } from "./contact-submit-button";
 
-type TextField = "name" | "email" | "phone" | "role" | "companySize" | "monthlyTenders" | "company" | "message";
+type TextField =
+  "name" | "email" | "phone" | "role" | "companySize" | "monthlyTenders" | "company" | "message";
 type SelectField = "role" | "companySize" | "monthlyTenders";
 
 const INITIAL_VALUES: ContactFormValues = {
@@ -80,9 +86,15 @@ export const ContactForm = () => {
       return next;
     });
 
-  const describedBy = (field: keyof ContactFormErrors, id: string) => (errors[field] ? `${id}-error` : undefined);
+  const describedBy = (field: keyof ContactFormErrors, id: string) =>
+    errors[field] ? `${id}-error` : undefined;
 
-  const renderSelect = (field: SelectField, id: string, label: string, options: readonly string[]) => (
+  const renderSelect = (
+    field: SelectField,
+    id: string,
+    label: string,
+    options: readonly string[]
+  ) => (
     <FieldShell id={id} label={label} isRequired error={errors[field]}>
       <select
         id={id}
@@ -153,7 +165,12 @@ export const ContactForm = () => {
       </p>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <FieldShell id="contact-name" label={contactFormCopy.labels.name} isRequired error={errors.name}>
+        <FieldShell
+          id="contact-name"
+          label={contactFormCopy.labels.name}
+          isRequired
+          error={errors.name}
+        >
           <Input
             id="contact-name"
             name="name"
@@ -165,7 +182,12 @@ export const ContactForm = () => {
             aria-describedby={describedBy("name", "contact-name")}
           />
         </FieldShell>
-        <FieldShell id="contact-email" label={contactFormCopy.labels.email} isRequired error={errors.email}>
+        <FieldShell
+          id="contact-email"
+          label={contactFormCopy.labels.email}
+          isRequired
+          error={errors.email}
+        >
           <Input
             id="contact-email"
             name="email"
@@ -178,7 +200,12 @@ export const ContactForm = () => {
             aria-describedby={describedBy("email", "contact-email")}
           />
         </FieldShell>
-        <FieldShell id="contact-phone" label={contactFormCopy.labels.phone} isRequired error={errors.phone}>
+        <FieldShell
+          id="contact-phone"
+          label={contactFormCopy.labels.phone}
+          isRequired
+          error={errors.phone}
+        >
           <Input
             id="contact-phone"
             name="phone"
@@ -194,10 +221,24 @@ export const ContactForm = () => {
           />
         </FieldShell>
         {renderSelect("role", "contact-role", contactFormCopy.labels.role, contactRoles)}
-        {renderSelect("companySize", "contact-company-size", contactFormCopy.labels.companySize, companySizes)}
-        {renderSelect("monthlyTenders", "contact-monthly-tenders", contactFormCopy.labels.monthlyTenders, monthlyTenderRanges)}
+        {renderSelect(
+          "companySize",
+          "contact-company-size",
+          contactFormCopy.labels.companySize,
+          companySizes
+        )}
+        {renderSelect(
+          "monthlyTenders",
+          "contact-monthly-tenders",
+          contactFormCopy.labels.monthlyTenders,
+          monthlyTenderRanges
+        )}
         <div className="sm:col-span-2">
-          <FieldShell id="contact-company" label={contactFormCopy.labels.company} isRequired={false}>
+          <FieldShell
+            id="contact-company"
+            label={contactFormCopy.labels.company}
+            isRequired={false}
+          >
             <Input
               id="contact-company"
               name="company"
@@ -236,10 +277,16 @@ export const ContactForm = () => {
             aria-describedby={describedBy("consent", "contact-consent")}
             className="mt-3 size-5 shrink-0 accent-primary"
           />
-          <label htmlFor="contact-consent" className="flex min-h-11 items-center text-label-md text-foreground">
+          <label
+            htmlFor="contact-consent"
+            className="flex min-h-11 items-center text-label-md text-foreground"
+          >
             <span>
               {contactFormCopy.consentLead}{" "}
-              <a href="/privacidade" className="font-medium text-primary underline underline-offset-4">
+              <a
+                href="/privacidade"
+                className="font-medium text-primary underline underline-offset-4"
+              >
                 {contactFormCopy.privacyPolicyLabel}
               </a>
               .

@@ -12,7 +12,7 @@ export const ContactSubmitButton = ({ status }: ContactSubmitButtonProps) => (
     type="submit"
     size="lg"
     data-cta="contact-submit"
-    className="h-auto min-h-12 w-full whitespace-normal py-3 text-center"
+    className="h-auto min-h-12 w-full py-3 text-center whitespace-normal"
     disabled={status === "submitting"}
   >
     <span key={status} data-motion-label>

@@ -7,7 +7,9 @@ describe("PrivacyPage", () => {
     const { container } = render(<PrivacyPage />);
     expect(container.textContent).toContain("formulário de demonstração");
     expect(container.textContent).not.toMatch(/Fale Conosco/i);
-    expect(metadata.description).toBe("Como a Qore usa os dados enviados pelo formulário de demonstração.");
+    expect(metadata.description).toBe(
+      "Como a Qore usa os dados enviados pelo formulário de demonstração."
+    );
   });
 
   it("lists every field the demo form collects, qualification included", () => {

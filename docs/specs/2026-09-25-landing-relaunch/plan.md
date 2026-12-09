@@ -55,6 +55,7 @@
 ## File Structure
 
 **Delete (Part 2):**
+
 - `src/app/login/` (route)
 - `src/components/sections/{stats,testimonials,pricing,social-proof,trust-badges,dashboard-mockup,features-grid,feature-showcase,cta-section,hero,how-it-works,header,footer,faq}.tsx` (all old sections; the kept ones are rewritten from scratch later)
 - `src/config/{testimonials,pricing,features,navigation}.ts`
@@ -67,37 +68,37 @@
 
 **Create:**
 
-| Path | Responsibility |
-| --- | --- |
-| `vitest.config.ts`, `vitest.setup.ts` | Unit/component test runner, jsdom, coverage |
-| `vitest.export.config.ts` | Post-build suite over `out/` |
-| `src/test-utils/browser-mocks.ts` | IntersectionObserver and matchMedia test doubles |
-| `tests/forbidden-terms.ts` | Single list of forbidden terms |
-| `tests/unit/*.test.ts` | Node-env checks of files (source content, netlify.toml, tokens, animation JSON, brand assets, screenshots) |
-| `tests/export/*` | Exported HTML, initial JS budget, rendered-page checks (375px, no-JS, targets) |
-| `scripts/initial-javascript.mjs` | Measures gzip size of initial scripts of an exported page |
-| `scripts/generate-brand-assets.mjs` | `public/og.png` (1200×630) and `src/app/apple-icon.png` from `icon.svg` |
-| `scripts/capture-screenshots.mjs` | Captures qore-web screens, writes AVIF/WebP to `public/screenshots/` |
-| `lighthouserc.mobile.json`, `lighthouserc.desktop.json` | LHCI configs |
-| `src/lib/site-url.ts` | Env-driven site origin and absolute URLs |
-| `src/lib/phone.ts` | BR phone mask and validation |
-| `src/lib/contact-form.ts` | Form values, validation, encoding, submission |
-| `src/lib/legal.ts` | `isLegalIdentityComplete` |
-| `src/lib/motion-preferences.ts` | Reduced-motion and desktop media queries |
-| `src/lib/load-scroll-trigger.ts` | Lazy GSAP + ScrollTrigger loader |
-| `src/lib/motion-features.ts` | `domAnimation` re-export for LazyMotion |
-| `src/lib/structured-data.ts` | JSON-LD `@graph` (Organization, WebSite, FAQPage) |
-| `src/lib/site-metadata.ts` | Root `Metadata` builder |
-| `src/hooks/use-near-viewport.ts` | One-shot "section is near the viewport" hook |
-| `src/config/navigation.ts` | Header and footer links, contact anchor |
-| `src/config/home-content.ts` | All home page copy and data |
-| `src/components/layout/scroll-state-observer.tsx` | Toggles `data-scrolled` on the header |
-| `src/components/layout/reveal-observer.tsx` | CSS reveal driven by IntersectionObserver |
-| `src/components/sections/*.tsx` | One file per section / island (listed per task) |
-| `src/components/privacy/controller-identity.tsx` | Controller block of the privacy page |
-| `src/app/privacidade/page.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/icon.svg`, `src/app/apple-icon.png` | Routes and icons |
-| `public/animations/ai-reading.json`, `public/animations/dotlottie-player.wasm` | Hand-authored Lottie + self-hosted player WASM |
-| `public/og.png`, `public/screenshots/*.{avif,webp}` | Generated images |
+| Path                                                                                                                    | Responsibility                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `vitest.config.ts`, `vitest.setup.ts`                                                                                   | Unit/component test runner, jsdom, coverage                                                                |
+| `vitest.export.config.ts`                                                                                               | Post-build suite over `out/`                                                                               |
+| `src/test-utils/browser-mocks.ts`                                                                                       | IntersectionObserver and matchMedia test doubles                                                           |
+| `tests/forbidden-terms.ts`                                                                                              | Single list of forbidden terms                                                                             |
+| `tests/unit/*.test.ts`                                                                                                  | Node-env checks of files (source content, netlify.toml, tokens, animation JSON, brand assets, screenshots) |
+| `tests/export/*`                                                                                                        | Exported HTML, initial JS budget, rendered-page checks (375px, no-JS, targets)                             |
+| `scripts/initial-javascript.mjs`                                                                                        | Measures gzip size of initial scripts of an exported page                                                  |
+| `scripts/generate-brand-assets.mjs`                                                                                     | `public/og.png` (1200×630) and `src/app/apple-icon.png` from `icon.svg`                                    |
+| `scripts/capture-screenshots.mjs`                                                                                       | Captures qore-web screens, writes AVIF/WebP to `public/screenshots/`                                       |
+| `lighthouserc.mobile.json`, `lighthouserc.desktop.json`                                                                 | LHCI configs                                                                                               |
+| `src/lib/site-url.ts`                                                                                                   | Env-driven site origin and absolute URLs                                                                   |
+| `src/lib/phone.ts`                                                                                                      | BR phone mask and validation                                                                               |
+| `src/lib/contact-form.ts`                                                                                               | Form values, validation, encoding, submission                                                              |
+| `src/lib/legal.ts`                                                                                                      | `isLegalIdentityComplete`                                                                                  |
+| `src/lib/motion-preferences.ts`                                                                                         | Reduced-motion and desktop media queries                                                                   |
+| `src/lib/load-scroll-trigger.ts`                                                                                        | Lazy GSAP + ScrollTrigger loader                                                                           |
+| `src/lib/motion-features.ts`                                                                                            | `domAnimation` re-export for LazyMotion                                                                    |
+| `src/lib/structured-data.ts`                                                                                            | JSON-LD `@graph` (Organization, WebSite, FAQPage)                                                          |
+| `src/lib/site-metadata.ts`                                                                                              | Root `Metadata` builder                                                                                    |
+| `src/hooks/use-near-viewport.ts`                                                                                        | One-shot "section is near the viewport" hook                                                               |
+| `src/config/navigation.ts`                                                                                              | Header and footer links, contact anchor                                                                    |
+| `src/config/home-content.ts`                                                                                            | All home page copy and data                                                                                |
+| `src/components/layout/scroll-state-observer.tsx`                                                                       | Toggles `data-scrolled` on the header                                                                      |
+| `src/components/layout/reveal-observer.tsx`                                                                             | CSS reveal driven by IntersectionObserver                                                                  |
+| `src/components/sections/*.tsx`                                                                                         | One file per section / island (listed per task)                                                            |
+| `src/components/privacy/controller-identity.tsx`                                                                        | Controller block of the privacy page                                                                       |
+| `src/app/privacidade/page.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/icon.svg`, `src/app/apple-icon.png` | Routes and icons                                                                                           |
+| `public/animations/ai-reading.json`, `public/animations/dotlottie-player.wasm`                                          | Hand-authored Lottie + self-hosted player WASM                                                             |
+| `public/og.png`, `public/screenshots/*.{avif,webp}`                                                                     | Generated images                                                                                           |
 
 ---
 
@@ -108,6 +109,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 1: Test tooling and env-driven site URL
 
 **Files:**
+
 - Modify: `package.json` (scripts, devDependencies)
 - Create: `vitest.config.ts`, `vitest.setup.ts`
 - Create: `src/lib/site-url.ts`, Test: `src/lib/site-url.test.ts`
@@ -116,6 +118,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** `resolveSiteUrl(value)`, `absoluteUrl(siteUrl, path)`.
 
 **Interfaces:**
+
 - Produces: `resolveSiteUrl(value: string | undefined): string` (origin, no trailing slash; default `https://qore.com.br`; throws `"NEXT_PUBLIC_SITE_URL must be an absolute URL"` / `"NEXT_PUBLIC_SITE_URL must use https"`), `absoluteUrl(siteUrl: string, path: string): string`. Scripts `pnpm test`, `pnpm test:coverage`, `pnpm typecheck`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.** Confirm branch: `git rev-parse --abbrev-ref HEAD` → `feat/landing-relaunch`.
@@ -195,7 +198,7 @@ describe("resolveSiteUrl", () => {
 
   it("keeps only the origin of the configured URL", () => {
     expect(resolveSiteUrl("https://preview.qore.com.br/some/path/")).toBe(
-      "https://preview.qore.com.br",
+      "https://preview.qore.com.br"
     );
   });
 
@@ -205,13 +208,13 @@ describe("resolveSiteUrl", () => {
 
   it("rejects plain http on a public host", () => {
     expect(() => resolveSiteUrl("http://qore.com.br")).toThrow(
-      "NEXT_PUBLIC_SITE_URL must use https",
+      "NEXT_PUBLIC_SITE_URL must use https"
     );
   });
 
   it("rejects a value that is not an absolute URL", () => {
     expect(() => resolveSiteUrl("qore.com.br")).toThrow(
-      "NEXT_PUBLIC_SITE_URL must be an absolute URL",
+      "NEXT_PUBLIC_SITE_URL must be an absolute URL"
     );
   });
 });
@@ -219,7 +222,7 @@ describe("resolveSiteUrl", () => {
 describe("absoluteUrl", () => {
   it("joins the site origin and a path", () => {
     expect(absoluteUrl("https://qore.com.br", "/privacidade")).toBe(
-      "https://qore.com.br/privacidade",
+      "https://qore.com.br/privacidade"
     );
   });
 
@@ -308,6 +311,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 2: Remove the false content and the /login route
 
 **Files:**
+
 - Delete: everything listed under "Delete (Part 2)" in File Structure
 - Create: `tests/forbidden-terms.ts`, Test: `tests/unit/source-content.test.ts`
 - Rewrite: `src/config/site.ts`, `src/config/faq.ts`, `src/types/index.ts`, `src/lib/structured-data.ts`, `src/app/page.tsx`, `src/app/layout.tsx`
@@ -316,6 +320,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** the source tree as text (no forbidden term, no `/login` route), `structured-data` module exports.
 
 **Interfaces:**
+
 - Produces: `FORBIDDEN_TERMS: readonly string[]`; `siteConfig: SiteConfig` with `{ name, slogan, description, url, legal }`; `LegalIdentity`, `FAQItem`, `NavLink` types; `faqItems: readonly FAQItem[]` (5 items); `measureInitialJavaScript(outDirectory: string, htmlFile?: string): { files: string[]; gzipBytes: number }`; `tests/export/initial-js-baseline.json` `{ "gzipBytes": number }`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -358,7 +363,7 @@ const listSourceFiles = (): string[] =>
 describe("source content", () => {
   it.each(FORBIDDEN_TERMS)("never mentions %s", (term) => {
     const offenders = listSourceFiles().filter((file) =>
-      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase()),
+      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase())
     );
     expect(offenders).toEqual([]);
   });
@@ -368,7 +373,10 @@ describe("source content", () => {
   });
 
   it("publishes no software offer in structured data", () => {
-    const structuredData = readFileSync(join(SOURCE_DIRECTORY, "lib", "structured-data.ts"), "utf8");
+    const structuredData = readFileSync(
+      join(SOURCE_DIRECTORY, "lib", "structured-data.ts"),
+      "utf8"
+    );
     expect(structuredData).not.toContain("SoftwareApplication");
     expect(structuredData).not.toContain("Offer");
   });
@@ -577,7 +585,7 @@ export const measureInitialJavaScript = (outDirectory, htmlFile = "index.html") 
   const files = listInitialScripts(html);
   const gzipBytes = files.reduce(
     (total, source) => total + gzipSync(readFileSync(join(outDirectory, source))).length,
-    0,
+    0
   );
   return { files, gzipBytes };
 };
@@ -614,12 +622,12 @@ git add scripts/initial-javascript.mjs tests/export/initial-js-baseline.json
 git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit -m "test: record the Next runtime JavaScript baseline"
 ```
 
-
 ---
 
 #### Part 3: Netlify build with pnpm, no SPA fallback, security headers
 
 **Files:**
+
 - Modify: `netlify.toml`
 - Test: `tests/unit/netlify-config.test.ts`
 
@@ -651,7 +659,7 @@ describe("netlify.toml", () => {
 
   it("sends HSTS", () => {
     expect(netlifyConfig).toContain(
-      'Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"',
+      'Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"'
     );
   });
 
@@ -731,6 +739,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 4: Institutional Clarity tokens, fonts and touch-safe primitives
 
 **Files:**
+
 - Rewrite: `src/app/globals.css`
 - Modify: `src/app/layout.tsx` (fonts)
 - Modify: `src/components/ui/button.tsx`, `src/components/ui/input.tsx`
@@ -740,6 +749,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** `globals.css` as text; rendered `Button` and `Input` classes.
 
 **Interfaces:**
+
 - Produces Tailwind utilities used by every later task: colors `bg-background`, `text-foreground`, `bg-card`, `bg-primary`, `hover:bg-primary-hover`, `text-primary`, `bg-primary-tint`, `border-primary-tint-strong`, `text-muted-foreground`, `bg-surface-low`, `border-border`, `border-input`, `text-destructive-text`, `bg-accent`; type `text-headline-xl`, `text-headline-xl-mobile`, `text-headline-lg`, `text-headline-lg-mobile`, `text-headline-md`, `text-headline-sm`, `text-title-md`, `text-body-lg`, `text-body-md`, `text-label-md`, `text-label-sm`, `text-caption`; fonts `font-sans`, `font-display`; `shadow-sm|md|lg`; `animate-hero-enter`. Button sizes `default` (h-11), `sm` (h-11), `lg` (h-12), `icon` (size-11). `Container` with `max-w-[1440px] px-4 md:px-8`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -778,7 +788,7 @@ describe("globals.css", () => {
 
   it("draws the dual focus ring outside any cascade layer", () => {
     expect(stylesheet).toContain(
-      ":focus-visible {\n  outline: 2px solid transparent;\n  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-ring);\n}",
+      ":focus-visible {\n  outline: 2px solid transparent;\n  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-ring);\n}"
     );
   });
 });
@@ -953,7 +963,9 @@ Expected: FAIL — `expected ... to contain '--color-primary: #047857;'`, `Expec
 
 :focus-visible {
   outline: 2px solid transparent;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-ring);
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 4px var(--color-ring);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -992,9 +1004,9 @@ const hankenGrotesk = Hanken_Grotesk({
 ```
 
 ```tsx
-  <html lang="pt-BR" className={`${inter.variable} ${hankenGrotesk.variable}`}>
-    <body className="min-h-dvh bg-background font-sans text-foreground antialiased">{children}</body>
-  </html>
+<html lang="pt-BR" className={`${inter.variable} ${hankenGrotesk.variable}`}>
+  <body className="min-h-dvh bg-background font-sans text-foreground antialiased">{children}</body>
+</html>
 ```
 
 - [ ] **Step 5: Primitives**
@@ -1009,7 +1021,8 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover",
         destructive: "bg-destructive text-white hover:bg-destructive/90",
-        outline: "border border-border bg-card text-foreground shadow-sm hover:border-input hover:bg-accent",
+        outline:
+          "border border-border bg-card text-foreground shadow-sm hover:border-input hover:bg-accent",
         secondary: "bg-secondary text-secondary-foreground hover:bg-accent",
         ghost: "text-foreground hover:bg-accent",
         link: "text-primary underline-offset-4 hover:underline",
@@ -1026,7 +1039,7 @@ const buttonVariants = cva(
       size: "default",
     },
   }
-)
+);
 ```
 
 In `src/components/ui/input.tsx` replace the `className={cn(...)}` argument list with:
@@ -1072,6 +1085,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 5: Logo and icon
 
 **Files:**
+
 - Rewrite: `src/components/ui/logo.tsx`, Test: `src/components/ui/logo.test.tsx`
 - Create: `src/app/icon.svg`
 - Delete: `src/app/favicon.ico`
@@ -1080,6 +1094,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** rendered `Logo`; `src/app/icon.svg` as text.
 
 **Interfaces:**
+
 - Produces: `LogoMark({ className?: string })` (decorative `<svg aria-hidden>`), `Logo({ className?: string })` (mark + wordmark "Qore." with the dot in `text-primary`). `src/app/icon.svg` has only `xmlns` and `viewBox="0 0 48 48"` on the root (no width/height) — Part 15 depends on that.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -1197,6 +1212,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 6: Page shell — header, mobile menu, skip link, reveal, footer
 
 **Files:**
+
 - Create: `src/test-utils/browser-mocks.ts`; Modify: `vitest.setup.ts`
 - Create: `src/config/navigation.ts`
 - Create: `src/components/layout/scroll-state-observer.tsx`, `src/components/layout/reveal-observer.tsx`
@@ -1208,6 +1224,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** rendered `Header` (links, CTA, menu dialog), rendered `Footer`, `ScrollStateObserver` effect on the target element, `RevealObserver` effect on `[data-reveal]` elements.
 
 **Interfaces:**
+
 - Produces: `IntersectionObserverMock` with `static trigger(target: Element, isIntersecting: boolean): void` and `static instances`, `installIntersectionObserverMock(): void`, `installMatchMediaMock(matchingQueries: readonly string[]): void`; `primaryNavigation: readonly NavLink[]`, `footerNavigation: readonly NavLink[]`, `CONTACT_HREF = "/#contato"`; `Header()`, `Footer({ year?: number })`, `ScrollStateObserver({ targetId: string; sentinelId: string })`, `RevealObserver()`. Any element with `data-reveal` gets revealed on scroll. Layout renders `<Header/>`, `children`, `<Footer/>`; pages render `<main id="conteudo" tabIndex={-1}>`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -1274,19 +1291,16 @@ export const installIntersectionObserverMock = () => {
 };
 
 export const installMatchMediaMock = (matchingQueries: readonly string[]) => {
-  vi.stubGlobal(
-    "matchMedia",
-    (query: string): MediaQueryList => ({
-      matches: matchingQueries.includes(query),
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: () => false,
-    }),
-  );
+  vi.stubGlobal("matchMedia", (query: string): MediaQueryList => ({
+    matches: matchingQueries.includes(query),
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: () => false,
+  }));
 };
 ```
 
@@ -1321,11 +1335,23 @@ describe("Header", () => {
   it("links to every section anchor and to the contact form", () => {
     render(<Header />);
     const navigation = screen.getByRole("navigation", { name: "Principal" });
-    expect(within(navigation).getByRole("link", { name: "Como funciona" })).toHaveAttribute("href", "/#como-funciona");
-    expect(within(navigation).getByRole("link", { name: "Plataforma" })).toHaveAttribute("href", "/#plataforma");
-    expect(within(navigation).getByRole("link", { name: "IA responsável" })).toHaveAttribute("href", "/#ia-responsavel");
+    expect(within(navigation).getByRole("link", { name: "Como funciona" })).toHaveAttribute(
+      "href",
+      "/#como-funciona"
+    );
+    expect(within(navigation).getByRole("link", { name: "Plataforma" })).toHaveAttribute(
+      "href",
+      "/#plataforma"
+    );
+    expect(within(navigation).getByRole("link", { name: "IA responsável" })).toHaveAttribute(
+      "href",
+      "/#ia-responsavel"
+    );
     expect(within(navigation).getByRole("link", { name: "FAQ" })).toHaveAttribute("href", "/#faq");
-    expect(screen.getByRole("link", { name: "Fale com a gente" })).toHaveAttribute("href", "/#contato");
+    expect(screen.getByRole("link", { name: "Fale com a gente" })).toHaveAttribute(
+      "href",
+      "/#contato"
+    );
   });
 
   it("opens the mobile menu and closes it after choosing a link", async () => {
@@ -1380,7 +1406,13 @@ export const footerNavigation: readonly NavLink[] = [
 import { useState } from "react";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import type { NavLink } from "@/types";
 
 interface HeaderMobileMenuProps {
@@ -1440,11 +1472,15 @@ import { CONTACT_HREF, primaryNavigation } from "@/config/navigation";
 import { HeaderMobileMenu } from "./header-mobile-menu";
 
 export const Header = () => (
-  <header id="site-header" className="site-header fixed inset-x-0 top-0 z-50 isolate">
+  <header id="site-header" className="site-header fixed inset-x-0 top-0 isolate z-50">
     <ScrollStateObserver targetId="site-header" sentinelId="top-sentinel" />
     <Container>
       <div className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Qore, página inicial" className="inline-flex min-h-11 items-center rounded-md">
+        <Link
+          href="/"
+          aria-label="Qore, página inicial"
+          className="inline-flex min-h-11 items-center rounded-md"
+        >
           <Logo />
         </Link>
         <nav aria-label="Principal" className="hidden md:block">
@@ -1506,12 +1542,14 @@ export const ScrollStateObserver = ({ targetId, sentinelId }: ScrollStateObserve
 In `src/components/ui/sheet.tsx` replace the close block:
 
 ```tsx
-        {showCloseButton && (
-          <SheetPrimitive.Close className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none">
-            <XIcon className="size-5" aria-hidden="true" />
-            <span className="sr-only">Fechar</span>
-          </SheetPrimitive.Close>
-        )}
+{
+  showCloseButton && (
+    <SheetPrimitive.Close className="absolute top-3 right-3 inline-flex size-11 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none">
+      <XIcon className="size-5" aria-hidden="true" />
+      <span className="sr-only">Fechar</span>
+    </SheetPrimitive.Close>
+  );
+}
 ```
 
 The test locates the close button by its accessible name "Fechar"; `size-11` is on `SheetPrimitive.Close`, so the assertion holds.
@@ -1534,7 +1572,7 @@ const renderWithTargets = () =>
       <div id="top-sentinel" />
       <header id="site-header" />
       <ScrollStateObserver targetId="site-header" sentinelId="top-sentinel" />
-    </>,
+    </>
   );
 
 describe("ScrollStateObserver", () => {
@@ -1571,7 +1609,7 @@ describe("RevealObserver", () => {
       <>
         <p data-reveal>Cartão</p>
         <RevealObserver />
-      </>,
+      </>
     );
     expect(document.documentElement).toHaveClass("reveal-enabled");
   });
@@ -1581,7 +1619,7 @@ describe("RevealObserver", () => {
       <>
         <p data-reveal>Cartão</p>
         <RevealObserver />
-      </>,
+      </>
     );
     const card = screen.getByText("Cartão");
     IntersectionObserverMock.trigger(card, true);
@@ -1593,7 +1631,7 @@ describe("RevealObserver", () => {
       <>
         <p data-reveal>Cartão</p>
         <RevealObserver />
-      </>,
+      </>
     );
     const card = screen.getByText("Cartão");
     IntersectionObserverMock.trigger(card, false);
@@ -1625,7 +1663,7 @@ export const RevealObserver = () => {
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -10% 0px" }
     );
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
@@ -1671,10 +1709,10 @@ Append to `src/app/globals.css` (before the `@media (prefers-reduced-motion)` bl
 and inside the existing `@media (prefers-reduced-motion: reduce)` block add:
 
 ```css
-  .reveal-enabled [data-reveal]:not([data-revealed]) {
-    opacity: 1;
-    transform: none;
-  }
+.reveal-enabled [data-reveal]:not([data-revealed]) {
+  opacity: 1;
+  transform: none;
+}
 ```
 
 - [ ] **Step 9: Run green** — `pnpm test src/components/layout` → PASS `5 passed`.
@@ -1695,7 +1733,9 @@ describe("Footer", () => {
   it("links only to real destinations", () => {
     render(<Footer year={2026} />);
     const navigation = screen.getByRole("navigation", { name: "Rodapé" });
-    const hrefs = within(navigation).getAllByRole("link").map((link) => link.getAttribute("href"));
+    const hrefs = within(navigation)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(["/#como-funciona", "/#faq", "/#contato", "/privacidade"]);
   });
 });
@@ -1757,7 +1797,11 @@ import { Header } from "@/components/sections/header";
 const RootLayout = ({ children }: RootLayoutProps) => (
   <html lang="pt-BR" className={`${inter.variable} ${hankenGrotesk.variable}`}>
     <body className="relative min-h-dvh bg-background font-sans text-foreground antialiased">
-      <div id="top-sentinel" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-6" />
+      <div
+        id="top-sentinel"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-6"
+      />
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:shadow-lg"
@@ -1795,6 +1839,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 7: Hero and Problem sections
 
 **Files:**
+
 - Create: `src/config/home-content.ts`; Modify: `src/types/index.ts`
 - Create: `src/components/sections/hero.tsx`, `src/components/sections/hero-summary-card.tsx`, `src/components/sections/problem.tsx`
 - Modify: `src/app/page.tsx`
@@ -1803,6 +1848,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** rendered `Hero`, rendered `Problem`.
 
 **Interfaces:**
+
 - Produces types `IconCard { icon: LucideIcon; title: string; description: string }`, `SummaryItem { title: string; citation: string; summary: string; isRisk: boolean }`; content `heroContent`, `heroSummaryItems`, `problemContent`; components `Hero()`, `HeroSummaryCard()`, `Problem()`. Section ids: hero has none; problem `#problema`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -1817,13 +1863,21 @@ import { Hero } from "./hero";
 describe("Hero", () => {
   it("states the slogan as the only level-one heading", () => {
     render(<Hero />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("A IA lê o edital. Você decide.");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "A IA lê o edital. Você decide."
+    );
   });
 
   it("offers contact and how-it-works actions without signup", () => {
     render(<Hero />);
-    expect(screen.getByRole("link", { name: "Fale com a gente" })).toHaveAttribute("href", "/#contato");
-    expect(screen.getByRole("link", { name: "Ver como funciona" })).toHaveAttribute("href", "/#como-funciona");
+    expect(screen.getByRole("link", { name: "Fale com a gente" })).toHaveAttribute(
+      "href",
+      "/#contato"
+    );
+    expect(screen.getByRole("link", { name: "Ver como funciona" })).toHaveAttribute(
+      "href",
+      "/#como-funciona"
+    );
     expect(screen.getByText("Sem cadastro e sem cartão")).toBeInTheDocument();
   });
 
@@ -1880,7 +1934,8 @@ export const heroSummaryItems: readonly SummaryItem[] = [
   {
     title: "Exigência técnica",
     citation: "pág. 12, item 4.2",
-    summary: "Responsável técnico com registro ativo no conselho e atestado compatível com o objeto.",
+    summary:
+      "Responsável técnico com registro ativo no conselho e atestado compatível com o objeto.",
     isRisk: false,
   },
   {
@@ -1961,12 +2016,16 @@ export const HeroSummaryCard = () => (
           key={item.title}
           className={cn(
             "rounded-md p-3",
-            item.isRisk ? "border border-rose-200 bg-rose-50" : "border-l-4 border-primary bg-primary-tint",
+            item.isRisk
+              ? "border border-rose-200 bg-rose-50"
+              : "border-l-4 border-primary bg-primary-tint"
           )}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1 text-label-sm uppercase text-foreground">
-              {item.isRisk && <TriangleAlert aria-hidden="true" className="size-4 text-destructive-text" />}
+            <span className="flex items-center gap-1 text-label-sm text-foreground uppercase">
+              {item.isRisk && (
+                <TriangleAlert aria-hidden="true" className="size-4 text-destructive-text" />
+              )}
               {item.title}
             </span>
             <span className="rounded-sm bg-card px-1.5 py-0.5 text-caption text-muted-foreground tabular-nums">
@@ -1999,8 +2058,7 @@ export const Hero = () => (
           {heroContent.eyebrow}
         </p>
         <h1 id="hero-title" className="text-headline-xl-mobile text-foreground md:text-headline-xl">
-          {heroContent.titleLead}{" "}
-          <br />
+          {heroContent.titleLead} <br />
           <span className="text-primary">{heroContent.titleEmphasis}</span>
         </h1>
         <p className="max-w-xl text-body-lg text-muted-foreground">{heroContent.subtitle}</p>
@@ -2039,7 +2097,9 @@ describe("Problem", () => {
 
   it("names each pain as a level-three heading", () => {
     render(<Problem />);
-    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+    expect(
+      screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
+    ).toEqual([
       "Editais espalhados em vários portais",
       "80 páginas lidas na véspera do prazo",
       "Proposta desclassificada por preço ou documento faltando",
@@ -2058,13 +2118,17 @@ import { problemContent } from "@/config/home-content";
 
 export const Problem = () => (
   <SectionWrapper id="problema" aria-labelledby="problem-title" className="bg-surface-low">
-    <p className="text-label-sm uppercase text-primary">{problemContent.eyebrow}</p>
+    <p className="text-label-sm text-primary uppercase">{problemContent.eyebrow}</p>
     <h2 id="problem-title" className="mt-2 max-w-2xl text-headline-lg-mobile md:text-headline-lg">
       {problemContent.title}
     </h2>
     <ul className="mt-10 grid gap-4 md:grid-cols-3">
       {problemContent.items.map(({ icon: Icon, title, description }) => (
-        <li key={title} data-reveal className="rounded-lg border border-border bg-card p-6 shadow-sm">
+        <li
+          key={title}
+          data-reveal
+          className="rounded-lg border border-border bg-card p-6 shadow-sm"
+        >
           <Icon aria-hidden="true" className="size-6 text-primary" />
           <h3 className="mt-4 text-headline-sm">{title}</h3>
           <p className="mt-2 text-body-md text-muted-foreground">{description}</p>
@@ -2123,6 +2187,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 8: How it works and the platform tour tabs
 
 **Files:**
+
 - Modify: `src/types/index.ts`, `src/config/home-content.ts`, `src/app/page.tsx`, `eslint.config.mjs`
 - Create: `src/components/sections/how-it-works.tsx`, `src/components/sections/platform-tour.tsx`, `src/components/sections/platform-tour-tabs.tsx`
 - Tests: `src/components/sections/how-it-works.test.tsx`, `src/components/sections/platform-tour-tabs.test.tsx`
@@ -2130,6 +2195,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** rendered `HowItWorks`; `PlatformTourTabs` via clicks/keyboard and via `renderToString` (pre-hydration HTML).
 
 **Interfaces:**
+
 - Produces types `HowItWorksStep { number: string; title: string; description: string }`, `PlatformTab { id: string; label: string; caption: string; image: string; alt: string }`; content `howItWorksContent`, `platformTabs: readonly PlatformTab[]` with image basenames `manager-dashboard`, `radar`, `search`, `pricing`, `calendar`; `HowItWorks()` (renders two line elements `[data-step-line="horizontal"]` and `[data-step-line="vertical"]`), `PlatformTour()`, `PlatformTourTabs({ tabs })`. Images are `/screenshots/{image}-{640|1280}.{avif|webp}`, 1280×800 (files arrive in Part 16).
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -2145,7 +2211,9 @@ describe("HowItWorks", () => {
   it("lists the three steps in order", () => {
     render(<HowItWorks />);
     const steps = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(steps.map((step) => within(step).getByRole("heading", { level: 3 }).textContent)).toEqual([
+    expect(
+      steps.map((step) => within(step).getByRole("heading", { level: 3 }).textContent)
+    ).toEqual([
       "Passo 01: Informe o CNPJ",
       "Passo 02: Receba o radar",
       "Passo 03: Entenda e responda",
@@ -2186,7 +2254,12 @@ export interface PlatformTab {
 Append to `src/config/home-content.ts` (extend the type import to `HowItWorksStep, IconCard, PlatformTab, SummaryItem`):
 
 ```ts
-export const howItWorksContent: { eyebrow: string; title: string; description: string; steps: readonly HowItWorksStep[] } = {
+export const howItWorksContent: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  steps: readonly HowItWorksStep[];
+} = {
   eyebrow: "Como funciona",
   title: "Três passos, com você no controle",
   description: "Do CNPJ à proposta, a decisão continua com a sua equipe.",
@@ -2194,12 +2267,14 @@ export const howItWorksContent: { eyebrow: string; title: string; description: s
     {
       number: "01",
       title: "Informe o CNPJ",
-      description: "A partir do CNPJ, o Qore identifica o que a sua empresa fornece e monta o perfil de busca.",
+      description:
+        "A partir do CNPJ, o Qore identifica o que a sua empresa fornece e monta o perfil de busca.",
     },
     {
       number: "02",
       title: "Receba o radar",
-      description: "Você recebe as licitações abertas em órgãos de São Paulo que combinam com o que a sua empresa vende.",
+      description:
+        "Você recebe as licitações abertas em órgãos de São Paulo que combinam com o que a sua empresa vende.",
     },
     {
       number: "03",
@@ -2257,11 +2332,13 @@ import { howItWorksContent } from "@/config/home-content";
 
 export const HowItWorks = () => (
   <SectionWrapper id="como-funciona" aria-labelledby="how-it-works-title" className="relative">
-    <p className="text-label-sm uppercase text-primary">{howItWorksContent.eyebrow}</p>
+    <p className="text-label-sm text-primary uppercase">{howItWorksContent.eyebrow}</p>
     <h2 id="how-it-works-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
       {howItWorksContent.title}
     </h2>
-    <p className="mt-3 max-w-2xl text-body-lg text-muted-foreground">{howItWorksContent.description}</p>
+    <p className="mt-3 max-w-2xl text-body-lg text-muted-foreground">
+      {howItWorksContent.description}
+    </p>
     <div className="relative mt-12">
       <div
         aria-hidden="true"
@@ -2312,7 +2389,10 @@ import { PlatformTourTabs } from "./platform-tour-tabs";
 describe("PlatformTourTabs", () => {
   it("shows the first screen and hides the others after hydration", () => {
     render(<PlatformTourTabs tabs={platformTabs} />);
-    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
     expect(screen.getByRole("tabpanel", { name: "Painel do gestor" })).not.toHaveClass("invisible");
     expect(screen.getByRole("tabpanel", { name: "Radar", hidden: true })).toHaveClass("invisible");
   });
@@ -2321,7 +2401,10 @@ describe("PlatformTourTabs", () => {
     const user = userEvent.setup();
     render(<PlatformTourTabs tabs={platformTabs} />);
     await user.click(screen.getByRole("tab", { name: "Precificação" }));
-    expect(screen.getByRole("tab", { name: "Precificação" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Precificação" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
     expect(screen.getByRole("tabpanel", { name: "Precificação" })).not.toHaveClass("invisible");
   });
 
@@ -2336,7 +2419,10 @@ describe("PlatformTourTabs", () => {
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveFocus();
     await user.keyboard("{ArrowLeft}{Home}");
-    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Painel do gestor" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
   });
 
   it("seals every screen as illustrative and reserves its size", () => {
@@ -2425,7 +2511,7 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
               "min-h-11 rounded-md border px-4 text-label-md",
               index === activeIndex
                 ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-foreground hover:bg-accent",
+                : "border-border bg-card text-foreground hover:bg-accent"
             )}
           >
             {tab.label}
@@ -2442,12 +2528,16 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
             className={cn(
               "transition-opacity duration-300",
               isEnhanced && "col-start-1 row-start-1",
-              isEnhanced && index !== activeIndex && "invisible opacity-0",
+              isEnhanced && index !== activeIndex && "invisible opacity-0"
             )}
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <figcaption className="text-body-md text-muted-foreground">
-                {!isEnhanced && <strong className="font-display text-title-md text-foreground">{tab.label}: </strong>}
+                {!isEnhanced && (
+                  <strong className="font-display text-title-md text-foreground">
+                    {tab.label}:{" "}
+                  </strong>
+                )}
                 {tab.caption}
               </figcaption>
               <Badge variant="outline">Tela ilustrativa</Badge>
@@ -2492,7 +2582,7 @@ import { PlatformTourTabs } from "./platform-tour-tabs";
 
 export const PlatformTour = () => (
   <SectionWrapper id="plataforma" aria-labelledby="platform-title" className="bg-surface-low">
-    <p className="text-label-sm uppercase text-primary">Conheça a plataforma</p>
+    <p className="text-label-sm text-primary uppercase">Conheça a plataforma</p>
     <h2 id="platform-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
       Do radar à proposta, no mesmo lugar
     </h2>
@@ -2540,6 +2630,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 9: Responsible AI and persona toggle
 
 **Files:**
+
 - Modify: `src/types/index.ts`, `src/config/home-content.ts`, `src/app/page.tsx`
 - Create: `src/components/sections/responsible-ai.tsx`, `src/components/sections/ai-reading-poster.tsx`, `src/components/sections/personas.tsx`, `src/components/sections/persona-toggle.tsx`
 - Tests: `src/components/sections/responsible-ai.test.tsx`, `src/components/sections/persona-toggle.test.tsx`
@@ -2547,6 +2638,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** rendered `ResponsibleAi`; `PersonaToggle` via clicks and via `renderToString`.
 
 **Interfaces:**
+
 - Produces types `PersonaMetric { label: string; value: string; detail: string }`, `Persona { id: "manager" | "analyst"; toggleLabel: string; title: string; description: string; metrics: readonly PersonaMetric[] }`; content `responsibleAiContent`, `personasContent` (`personas: readonly [Persona, Persona]`); components `ResponsibleAi()`, `AiReadingPoster({ className?: string })` (SVG, `role="img"`), `Personas()`, `PersonaToggle({ personas: readonly [Persona, Persona] })`. Part 13 swaps the poster slot for `AiReadingAnimation`; Part 14 adds Motion to `PersonaToggle`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -2561,7 +2653,9 @@ import { ResponsibleAi } from "./responsible-ai";
 describe("ResponsibleAi", () => {
   it("lists the four commitments", () => {
     render(<ResponsibleAi />);
-    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+    expect(
+      screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
+    ).toEqual([
       "Cita a fonte",
       "Diz “não encontrado no edital”",
       "Sugere, e você decide",
@@ -2572,7 +2666,9 @@ describe("ResponsibleAi", () => {
   it("describes the reading illustration for assistive technology", () => {
     render(<ResponsibleAi />);
     expect(
-      screen.getByRole("img", { name: "Ilustração: o edital, um trecho destacado e o resumo com a página citada" }),
+      screen.getByRole("img", {
+        name: "Ilustração: o edital, um trecho destacado e o resumo com a página citada",
+      })
     ).toBeInTheDocument();
   });
 
@@ -2608,7 +2704,12 @@ export interface Persona {
 Append to `src/config/home-content.ts` (add `Quote, SearchX, Send, SlidersHorizontal` to the lucide import and `Persona` to the type import):
 
 ```ts
-export const responsibleAiContent: { eyebrow: string; title: string; description: string; commitments: readonly IconCard[] } = {
+export const responsibleAiContent: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  commitments: readonly IconCard[];
+} = {
   eyebrow: "IA responsável",
   title: "IA com responsabilidade",
   description:
@@ -2622,22 +2723,29 @@ export const responsibleAiContent: { eyebrow: string; title: string; description
     {
       icon: SearchX,
       title: "Diz “não encontrado no edital”",
-      description: "Quando o edital não trouxer a informação, a IA vai dizer isso em vez de preencher a lacuna.",
+      description:
+        "Quando o edital não trouxer a informação, a IA vai dizer isso em vez de preencher a lacuna.",
     },
     {
       icon: SlidersHorizontal,
       title: "Sugere, e você decide",
-      description: "A IA vai organizar as informações. Participar ou não, e por qual preço, é decisão da sua equipe.",
+      description:
+        "A IA vai organizar as informações. Participar ou não, e por qual preço, é decisão da sua equipe.",
     },
     {
       icon: Send,
       title: "Você envia a proposta, não a IA",
-      description: "O Qore não envia proposta nem dá lance. O envio ao portal continua com a sua empresa.",
+      description:
+        "O Qore não envia proposta nem dá lance. O envio ao portal continua com a sua empresa.",
     },
   ],
 };
 
-export const personasContent: { eyebrow: string; title: string; personas: readonly [Persona, Persona] } = {
+export const personasContent: {
+  eyebrow: string;
+  title: string;
+  personas: readonly [Persona, Persona];
+} = {
   eyebrow: "Para cada função",
   title: "Feito para quem decide e para quem prepara a proposta",
   personas: [
@@ -2645,10 +2753,15 @@ export const personasContent: { eyebrow: string; title: string; personas: readon
       id: "manager",
       toggleLabel: "Visão do gestor",
       title: "Para quem decide",
-      description: "Veja o que está em disputa, os prazos da semana e a carga da equipe sem abrir planilha.",
+      description:
+        "Veja o que está em disputa, os prazos da semana e a carga da equipe sem abrir planilha.",
       metrics: [
         { label: "Licitações em análise", value: "12", detail: "3 com sessão nesta semana" },
-        { label: "Valor em disputa", value: "R$ 1,8 mi", detail: "Soma das propostas em andamento" },
+        {
+          label: "Valor em disputa",
+          value: "R$ 1,8 mi",
+          detail: "Soma das propostas em andamento",
+        },
         { label: "Prazos da semana", value: "4", detail: "1 pedido de esclarecimento vence hoje" },
         { label: "Propostas enviadas no mês", value: "5", detail: "Todas revisadas pela equipe" },
       ],
@@ -2661,8 +2774,16 @@ export const personasContent: { eyebrow: string; title: string; personas: readon
       metrics: [
         { label: "Fila do dia", value: "3 editais", detail: "1 com prazo de impugnação hoje" },
         { label: "Certidões", value: "1 vence em 10 dias", detail: "CND federal" },
-        { label: "Pontos sem resposta no edital", value: "2", detail: "Marcados como não encontrados" },
-        { label: "Minuta da proposta", value: "Pronta para revisão", detail: "Falta anexar a declaração de ME/EPP" },
+        {
+          label: "Pontos sem resposta no edital",
+          value: "2",
+          detail: "Marcados como não encontrados",
+        },
+        {
+          label: "Minuta da proposta",
+          value: "Pronta para revisão",
+          detail: "Falta anexar a declaração de ME/EPP",
+        },
       ],
     },
   ],
@@ -2693,12 +2814,38 @@ export const AiReadingPoster = ({ className }: AiReadingPosterProps) => (
     aria-label="Ilustração: o edital, um trecho destacado e o resumo com a página citada"
     className={className}
   >
-    <rect x="40" y="30" width="140" height="180" rx="8" fill="#ffffff" stroke="#bdc9c1" strokeWidth="2" />
+    <rect
+      x="40"
+      y="30"
+      width="140"
+      height="180"
+      rx="8"
+      fill="#ffffff"
+      stroke="#bdc9c1"
+      strokeWidth="2"
+    />
     {DOCUMENT_LINES.map((line) => (
-      <rect key={line.y} x={line.x} y={line.y} width={line.width} height="8" rx="4" fill="#d3e4fe" />
+      <rect
+        key={line.y}
+        x={line.x}
+        y={line.y}
+        width={line.width}
+        height="8"
+        rx="4"
+        fill="#d3e4fe"
+      />
     ))}
     <rect x="50" y="95" width="120" height="18" rx="4" fill="#7bd8b1" opacity="0.6" />
-    <rect x="180" y="85" width="120" height="90" rx="10" fill="#ecfdf5" stroke="#047857" strokeWidth="2" />
+    <rect
+      x="180"
+      y="85"
+      width="120"
+      height="90"
+      rx="10"
+      fill="#ecfdf5"
+      stroke="#047857"
+      strokeWidth="2"
+    />
     <rect x="195" y="105" width="70" height="8" rx="4" fill="#047857" />
     <rect x="195" y="125" width="90" height="6" rx="3" fill="#7bd8b1" />
     <rect x="195" y="140" width="80" height="6" rx="3" fill="#7bd8b1" />
@@ -2718,11 +2865,13 @@ export const ResponsibleAi = () => (
   <SectionWrapper id="ia-responsavel" aria-labelledby="responsible-ai-title">
     <div className="grid items-center gap-10 lg:grid-cols-2">
       <div>
-        <p className="text-label-sm uppercase text-primary">{responsibleAiContent.eyebrow}</p>
+        <p className="text-label-sm text-primary uppercase">{responsibleAiContent.eyebrow}</p>
         <h2 id="responsible-ai-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
           {responsibleAiContent.title}
         </h2>
-        <p className="mt-3 text-body-lg text-muted-foreground">{responsibleAiContent.description}</p>
+        <p className="mt-3 text-body-lg text-muted-foreground">
+          {responsibleAiContent.description}
+        </p>
       </div>
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface-low">
         <AiReadingPoster className="absolute inset-0 size-full" />
@@ -2730,7 +2879,11 @@ export const ResponsibleAi = () => (
     </div>
     <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {responsibleAiContent.commitments.map(({ icon: Icon, title, description }) => (
-        <li key={title} data-reveal className="rounded-lg border border-border bg-card p-6 shadow-sm">
+        <li
+          key={title}
+          data-reveal
+          className="rounded-lg border border-border bg-card p-6 shadow-sm"
+        >
           <Icon aria-hidden="true" className="size-6 text-primary" />
           <h3 className="mt-4 text-title-md">{title}</h3>
           <p className="mt-2 text-body-md text-muted-foreground">{description}</p>
@@ -2756,7 +2909,10 @@ import { PersonaToggle } from "./persona-toggle";
 describe("PersonaToggle", () => {
   it("starts on the manager view", () => {
     render(<PersonaToggle personas={personasContent.personas} />);
-    expect(screen.getByRole("button", { name: "Visão do gestor" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Visão do gestor" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
     expect(screen.getByRole("article", { name: "Para quem decide" })).not.toHaveClass("invisible");
   });
 
@@ -2764,9 +2920,16 @@ describe("PersonaToggle", () => {
     const user = userEvent.setup();
     render(<PersonaToggle personas={personasContent.personas} />);
     await user.click(screen.getByRole("button", { name: "Visão do analista" }));
-    expect(screen.getByRole("button", { name: "Visão do analista" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("article", { name: "Para quem prepara a proposta" })).not.toHaveClass("invisible");
-    expect(screen.getByRole("article", { name: "Para quem decide", hidden: true })).toHaveClass("invisible");
+    expect(screen.getByRole("button", { name: "Visão do analista" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    expect(screen.getByRole("article", { name: "Para quem prepara a proposta" })).not.toHaveClass(
+      "invisible"
+    );
+    expect(screen.getByRole("article", { name: "Para quem decide", hidden: true })).toHaveClass(
+      "invisible"
+    );
   });
 
   it("seals each mini-panel as an illustrative example", () => {
@@ -2815,7 +2978,10 @@ export const PersonaToggle = ({ personas }: PersonaToggleProps) => {
       <div
         role="group"
         aria-label="Escolha a visão"
-        className={cn("inline-flex gap-1 rounded-lg border border-border bg-card p-1", !isEnhanced && "hidden")}
+        className={cn(
+          "inline-flex gap-1 rounded-lg border border-border bg-card p-1",
+          !isEnhanced && "hidden"
+        )}
       >
         {personas.map((persona) => (
           <button
@@ -2825,7 +2991,9 @@ export const PersonaToggle = ({ personas }: PersonaToggleProps) => {
             onClick={() => setActiveId(persona.id)}
             className={cn(
               "min-h-11 rounded-md px-4 text-label-md",
-              persona.id === activeId ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-accent",
+              persona.id === activeId
+                ? "bg-primary text-primary-foreground"
+                : "text-foreground hover:bg-accent"
             )}
           >
             {persona.toggleLabel}
@@ -2840,7 +3008,7 @@ export const PersonaToggle = ({ personas }: PersonaToggleProps) => {
             className={cn(
               "rounded-lg border border-border bg-card p-6 shadow-sm md:p-8",
               isEnhanced && "col-start-1 row-start-1",
-              isEnhanced && persona.id !== activeId && "invisible",
+              isEnhanced && persona.id !== activeId && "invisible"
             )}
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -2854,7 +3022,9 @@ export const PersonaToggle = ({ personas }: PersonaToggleProps) => {
               {persona.metrics.map((metric) => (
                 <div key={metric.label} className="rounded-md bg-surface-low p-4">
                   <dt className="text-label-md text-muted-foreground">{metric.label}</dt>
-                  <dd className="mt-1 font-display text-headline-sm text-foreground tabular-nums">{metric.value}</dd>
+                  <dd className="mt-1 font-display text-headline-sm text-foreground tabular-nums">
+                    {metric.value}
+                  </dd>
                   <dd className="text-caption text-muted-foreground">{metric.detail}</dd>
                 </div>
               ))}
@@ -2876,7 +3046,7 @@ import { PersonaToggle } from "./persona-toggle";
 
 export const Personas = () => (
   <SectionWrapper id="funcoes" aria-labelledby="personas-title" className="bg-surface-low">
-    <p className="text-label-sm uppercase text-primary">{personasContent.eyebrow}</p>
+    <p className="text-label-sm text-primary uppercase">{personasContent.eyebrow}</p>
     <h2 id="personas-title" className="mt-2 max-w-3xl text-headline-lg-mobile md:text-headline-lg">
       {personasContent.title}
     </h2>
@@ -2905,6 +3075,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 10: Coverage map, About and FAQ
 
 **Files:**
+
 - Modify: `src/types/index.ts`, `src/config/home-content.ts`, `src/app/page.tsx`, `src/app/globals.css`
 - Create: `src/components/sections/coverage.tsx`, `src/components/sections/sao-paulo-map.tsx`, `src/components/sections/about.tsx`, `src/components/sections/faq.tsx`
 - Tests: `src/components/sections/coverage.test.tsx`, `src/components/sections/about.test.tsx`, `src/components/sections/faq.test.tsx`
@@ -2912,6 +3083,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** rendered `Coverage`, `About`, `Faq`.
 
 **Interfaces:**
+
 - Produces types `CoverageRegion { name: string; cities: string }`, `MapHub { name: string; centerX: number; centerY: number; radius: number; labelX: number; labelY: number; labelAnchor: "start" | "end" }`; content `coverageContent`, `aboutContent`; components `Coverage()`, `SaoPauloMap()`, `About()`, `Faq()`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -2933,12 +3105,17 @@ describe("Coverage", () => {
 
   it("invites companies from other states to leave a contact", () => {
     render(<Coverage />);
-    expect(screen.getByRole("link", { name: "Deixe seu contato" })).toHaveAttribute("href", "/#contato");
+    expect(screen.getByRole("link", { name: "Deixe seu contato" })).toHaveAttribute(
+      "href",
+      "/#contato"
+    );
   });
 
   it("draws an accessible map of the state", () => {
     render(<Coverage />);
-    expect(screen.getByRole("img", { name: /Mapa estilizado do estado de São Paulo/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: /Mapa estilizado do estado de São Paulo/ })
+    ).toBeInTheDocument();
   });
 
   it("claims no monitoring numbers", () => {
@@ -2978,9 +3155,9 @@ describe("Faq", () => {
     const { container } = render(<Faq />);
     const disclosures = container.querySelectorAll("details");
     expect(disclosures).toHaveLength(5);
-    expect([...container.querySelectorAll("summary")].map((summary) => summary.textContent)).toEqual(
-      faqItems.map((item) => item.question),
-    );
+    expect(
+      [...container.querySelectorAll("summary")].map((summary) => summary.textContent)
+    ).toEqual(faqItems.map((item) => item.question));
   });
 
   it("keeps every answer in the HTML for search engines and no-JS readers", () => {
@@ -3041,11 +3218,51 @@ export const coverageContent: {
     { name: "Interior e Litoral", cities: "Ribeirão Preto, Santos, Sorocaba" },
   ],
   hubs: [
-    { name: "São Paulo", centerX: 260, centerY: 190, radius: 6, labelX: 272, labelY: 194, labelAnchor: "start" },
-    { name: "Campinas", centerX: 230, centerY: 160, radius: 5, labelX: 222, labelY: 152, labelAnchor: "end" },
-    { name: "Santos", centerX: 275, centerY: 215, radius: 4, labelX: 285, labelY: 222, labelAnchor: "start" },
-    { name: "Ribeirão Preto", centerX: 190, centerY: 90, radius: 4, labelX: 182, labelY: 86, labelAnchor: "end" },
-    { name: "S. José dos Campos", centerX: 295, centerY: 170, radius: 4, labelX: 395, labelY: 160, labelAnchor: "end" },
+    {
+      name: "São Paulo",
+      centerX: 260,
+      centerY: 190,
+      radius: 6,
+      labelX: 272,
+      labelY: 194,
+      labelAnchor: "start",
+    },
+    {
+      name: "Campinas",
+      centerX: 230,
+      centerY: 160,
+      radius: 5,
+      labelX: 222,
+      labelY: 152,
+      labelAnchor: "end",
+    },
+    {
+      name: "Santos",
+      centerX: 275,
+      centerY: 215,
+      radius: 4,
+      labelX: 285,
+      labelY: 222,
+      labelAnchor: "start",
+    },
+    {
+      name: "Ribeirão Preto",
+      centerX: 190,
+      centerY: 90,
+      radius: 4,
+      labelX: 182,
+      labelY: 86,
+      labelAnchor: "end",
+    },
+    {
+      name: "S. José dos Campos",
+      centerX: 295,
+      centerY: 170,
+      radius: 4,
+      labelX: 395,
+      labelY: 160,
+      labelAnchor: "end",
+    },
   ],
 };
 
@@ -3062,19 +3279,44 @@ export const aboutContent = {
 ```tsx
 import { coverageContent } from "@/config/home-content";
 
-const STATE_OUTLINE = "M 60,110 L 110,60 L 190,50 L 260,80 L 320,110 L 350,150 L 300,210 L 250,230 L 190,200 L 130,220 L 70,180 Z";
+const STATE_OUTLINE =
+  "M 60,110 L 110,60 L 190,50 L 260,80 L 320,110 L 350,150 L 300,210 L 250,230 L 190,200 L 130,220 L 70,180 Z";
 
 export const SaoPauloMap = () => (
   <figure className="rounded-lg bg-surface-low p-6">
-    <svg viewBox="0 0 400 300" role="img" aria-labelledby="sao-paulo-map-title" className="h-auto w-full">
+    <svg
+      viewBox="0 0 400 300"
+      role="img"
+      aria-labelledby="sao-paulo-map-title"
+      className="h-auto w-full"
+    >
       <title id="sao-paulo-map-title">
-        Mapa estilizado do estado de São Paulo com São Paulo, Campinas, Santos, Ribeirão Preto e São José dos Campos
+        Mapa estilizado do estado de São Paulo com São Paulo, Campinas, Santos, Ribeirão Preto e São
+        José dos Campos
       </title>
-      <path d={STATE_OUTLINE} fill="#d1fae5" stroke="#047857" strokeWidth="1.5" strokeLinejoin="round" />
+      <path
+        d={STATE_OUTLINE}
+        fill="#d1fae5"
+        stroke="#047857"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
       {coverageContent.hubs.map((hub) => (
         <g key={hub.name}>
-          <circle className="coverage-hub" cx={hub.centerX} cy={hub.centerY} r={hub.radius} fill="#047857" />
-          <text x={hub.labelX} y={hub.labelY} textAnchor={hub.labelAnchor} fontSize="11" fill="#0f172a">
+          <circle
+            className="coverage-hub"
+            cx={hub.centerX}
+            cy={hub.centerY}
+            r={hub.radius}
+            fill="#047857"
+          />
+          <text
+            x={hub.labelX}
+            y={hub.labelY}
+            textAnchor={hub.labelAnchor}
+            fontSize="11"
+            fill="#0f172a"
+          >
             {hub.name}
           </text>
         </g>
@@ -3090,42 +3332,42 @@ export const SaoPauloMap = () => (
 Append to the `@layer components` block in `src/app/globals.css`:
 
 ```css
-  .coverage-hub {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 200ms ease-out;
-  }
+.coverage-hub {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms ease-out;
+}
 
-  .coverage-hub:hover {
-    transform: scale(1.4);
-  }
+.coverage-hub:hover {
+  transform: scale(1.4);
+}
 
-  details[data-faq] > summary {
-    list-style: none;
-  }
+details[data-faq] > summary {
+  list-style: none;
+}
 
-  details[data-faq] > summary::-webkit-details-marker {
-    display: none;
-  }
+details[data-faq] > summary::-webkit-details-marker {
+  display: none;
+}
 
-  details[data-faq][open] > [data-faq-answer] {
-    animation: faq-open 200ms ease-out;
-  }
+details[data-faq][open] > [data-faq-answer] {
+  animation: faq-open 200ms ease-out;
+}
 
-  details[data-faq][open] [data-faq-icon] {
-    transform: rotate(180deg);
-  }
+details[data-faq][open] [data-faq-icon] {
+  transform: rotate(180deg);
+}
 
-  @keyframes faq-open {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 ```
 
 `src/components/sections/coverage.tsx`:
@@ -3140,7 +3382,7 @@ export const Coverage = () => (
   <SectionWrapper id="cobertura" aria-labelledby="coverage-title">
     <div className="grid items-center gap-10 rounded-lg bg-card p-6 shadow-md md:p-12 lg:grid-cols-2">
       <div>
-        <p className="text-label-sm uppercase text-primary">{coverageContent.eyebrow}</p>
+        <p className="text-label-sm text-primary uppercase">{coverageContent.eyebrow}</p>
         <h2 id="coverage-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
           {coverageContent.title}
         </h2>
@@ -3155,7 +3397,10 @@ export const Coverage = () => (
         </ul>
         <p className="mt-6 text-body-md text-foreground">
           Atua em outro estado?{" "}
-          <a href={CONTACT_HREF} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
+          <a
+            href={CONTACT_HREF}
+            className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+          >
             Deixe seu contato
           </a>
         </p>
@@ -3175,7 +3420,7 @@ import { aboutContent } from "@/config/home-content";
 export const About = () => (
   <SectionWrapper id="quem-somos" aria-labelledby="about-title" className="bg-surface-low">
     <div className="max-w-3xl">
-      <p className="text-label-sm uppercase text-primary">{aboutContent.eyebrow}</p>
+      <p className="text-label-sm text-primary uppercase">{aboutContent.eyebrow}</p>
       <h2 id="about-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
         {aboutContent.title}
       </h2>
@@ -3199,13 +3444,16 @@ export const Faq = () => (
   <SectionWrapper id="faq" aria-labelledby="faq-title">
     <div className="grid gap-10 lg:grid-cols-3">
       <div>
-        <p className="text-label-sm uppercase text-primary">FAQ</p>
+        <p className="text-label-sm text-primary uppercase">FAQ</p>
         <h2 id="faq-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
           Perguntas frequentes
         </h2>
         <p className="mt-3 text-body-md text-muted-foreground">
           Não achou sua dúvida?{" "}
-          <a href={CONTACT_HREF} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
+          <a
+            href={CONTACT_HREF}
+            className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+          >
             Fale com a gente
           </a>
         </p>
@@ -3258,6 +3506,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 11: Contact form (Netlify Forms) and privacy page
 
 **Files:**
+
 - Create: `src/lib/phone.ts`, `src/lib/contact-form.ts`, `src/lib/legal.ts` (+ `.test.ts` each)
 - Create: `src/components/sections/contact.tsx`, `src/components/sections/contact-form.tsx`, `src/components/sections/contact-submit-button.tsx`, Test: `src/components/sections/contact-form.test.tsx`
 - Create: `src/components/privacy/controller-identity.tsx`, Test: `src/components/privacy/controller-identity.test.tsx`
@@ -3267,6 +3516,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** `formatBrazilianPhone`, `isValidBrazilianPhone`, `validateContactForm`, `encodeContactSubmission`, `submitContact`, `isLegalIdentityComplete`; rendered `ContactForm` (user flow, `fetch` stubbed at the global boundary); rendered `ContactForm` via `renderToString` (Netlify attributes); rendered `ControllerIdentity`.
 
 **Interfaces:**
+
 - Produces: `extractDigits(value: string): string`, `formatBrazilianPhone(value: string): string`, `isValidBrazilianPhone(value: string): boolean`; `contactRoles` (tuple of 5 PT-BR labels), `ContactFormValues`, `ContactFieldName`, `ContactFormErrors`, `validateContactForm(values): ContactFormErrors`, `firstInvalidField(errors): ContactFieldName | undefined`, `CONTACT_FORM_NAME = "contato"`, `encodeContactSubmission(values): string`, `SubmitContactResult`, `CONTACT_SUBMIT_ERROR`, `submitContact(values, fetcher?): Promise<SubmitContactResult>`, `buildSuccessMessage(name: string): string`; `isLegalIdentityComplete(legal: LegalIdentity): boolean`; `ContactForm()`, `ContactSubmitButton({ status: ContactFormStatus })`, `ContactFormStatus = "idle" | "submitting" | "success" | "error"`, `Contact()`, `ControllerIdentity({ legal: LegalIdentity })`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -3392,7 +3642,9 @@ describe("validateContactForm", () => {
   });
 
   it("rejects a role outside the list", () => {
-    expect(validateContactForm({ ...validValues, role: "Estagiário" }).role).toBe("Escolha o seu cargo.");
+    expect(validateContactForm({ ...validValues, role: "Estagiário" }).role).toBe(
+      "Escolha o seu cargo."
+    );
   });
 });
 
@@ -3445,7 +3697,7 @@ describe("submitContact", () => {
 describe("buildSuccessMessage", () => {
   it("greets by name", () => {
     expect(buildSuccessMessage("  Maria Souza ")).toBe(
-      "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado.",
+      "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado."
     );
   });
 });
@@ -3489,7 +3741,8 @@ export const CONTACT_FORM_NAME = "contato";
 export const CONTACT_SUBMIT_ERROR =
   "Não conseguimos enviar seu contato agora. Verifique a conexão e tente de novo em alguns minutos.";
 
-const isContactRole = (value: string): value is ContactRole => contactRoles.some((role) => role === value);
+const isContactRole = (value: string): value is ContactRole =>
+  contactRoles.some((role) => role === value);
 
 export const validateContactForm = (values: ContactFormValues): ContactFormErrors => {
   const errors: ContactFormErrors = {};
@@ -3497,11 +3750,14 @@ export const validateContactForm = (values: ContactFormValues): ContactFormError
 
   if (values.name.trim().length < 2) errors.name = "Informe seu nome.";
   if (!email) errors.email = "Informe seu e-mail.";
-  else if (!EMAIL_PATTERN.test(email)) errors.email = "Informe um e-mail válido, como nome@empresa.com.br.";
+  else if (!EMAIL_PATTERN.test(email))
+    errors.email = "Informe um e-mail válido, como nome@empresa.com.br.";
   if (!values.phone.trim()) errors.phone = "Informe seu telefone ou WhatsApp.";
-  else if (!isValidBrazilianPhone(values.phone)) errors.phone = "Informe um telefone com DDD, como (11) 98765-4321.";
+  else if (!isValidBrazilianPhone(values.phone))
+    errors.phone = "Informe um telefone com DDD, como (11) 98765-4321.";
   if (!isContactRole(values.role)) errors.role = "Escolha o seu cargo.";
-  if (!values.consent) errors.consent = "Para enviar, autorize o uso dos seus dados para este contato.";
+  if (!values.consent)
+    errors.consent = "Para enviar, autorize o uso dos seus dados para este contato.";
 
   return errors;
 };
@@ -3526,7 +3782,7 @@ export type SubmitContactResult = { status: "success" } | { status: "error"; mes
 
 export const submitContact = async (
   values: ContactFormValues,
-  fetcher: typeof fetch = fetch,
+  fetcher: typeof fetch = fetch
 ): Promise<SubmitContactResult> => {
   try {
     const response = await fetcher("/", {
@@ -3576,7 +3832,10 @@ describe("ContactForm", () => {
   it("keeps consent unchecked by default", () => {
     render(<ContactForm />);
     expect(screen.getByRole("checkbox")).not.toBeChecked();
-    expect(screen.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute("href", "/privacidade");
+    expect(screen.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute(
+      "href",
+      "/privacidade"
+    );
   });
 
   it("shows every error and focuses the first invalid field", async () => {
@@ -3607,15 +3866,18 @@ describe("ContactForm", () => {
     await user.click(screen.getByRole("button", { name: "Quero falar com a equipe" }));
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(
-        "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado.",
-      ),
+        "Recebemos seu contato, Maria Souza. Vamos falar com você pelo e-mail ou WhatsApp informado."
+      )
     );
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(String(fetcher.mock.calls[0]?.[1]?.body)).toContain("form-name=contato");
   });
 
   it("shows our fixed error text when sending fails", async () => {
-    vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockRejectedValue(new TypeError("Failed to fetch")));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>().mockRejectedValue(new TypeError("Failed to fetch"))
+    );
     const user = userEvent.setup();
     render(<ContactForm />);
     await fillValidForm(user);
@@ -3736,7 +3998,8 @@ export const ContactForm = () => {
       return next;
     });
 
-  const describedBy = (field: keyof ContactFormErrors, id: string) => (errors[field] ? `${id}-error` : undefined);
+  const describedBy = (field: keyof ContactFormErrors, id: string) =>
+    errors[field] ? `${id}-error` : undefined;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -3887,10 +4150,16 @@ export const ContactForm = () => {
             aria-describedby={describedBy("consent", "contact-consent")}
             className="mt-3 size-5 shrink-0 accent-primary"
           />
-          <label htmlFor="contact-consent" className="flex min-h-11 items-center text-label-md text-foreground">
+          <label
+            htmlFor="contact-consent"
+            className="flex min-h-11 items-center text-label-md text-foreground"
+          >
             <span>
               Autorizo o Qore a usar meus dados para responder este contato, conforme a{" "}
-              <a href="/privacidade" className="font-medium text-primary underline underline-offset-4">
+              <a
+                href="/privacidade"
+                className="font-medium text-primary underline underline-offset-4"
+              >
                 Política de Privacidade
               </a>
               .
@@ -3923,7 +4192,8 @@ Run → PASS `6 passed`.
 export const contactContent = {
   eyebrow: "Fale com a gente",
   title: "Quer ver o Qore com as licitações da sua empresa?",
-  description: "Conte um pouco sobre a sua empresa. A gente responde pelo e-mail ou WhatsApp que você informar.",
+  description:
+    "Conte um pouco sobre a sua empresa. A gente responde pelo e-mail ou WhatsApp que você informar.",
   highlights: [
     "Conversa com quem está construindo o produto",
     "Um olhar sobre editais abertos em São Paulo no seu segmento",
@@ -3944,7 +4214,7 @@ export const Contact = () => (
   <SectionWrapper id="contato" aria-labelledby="contact-title" className="bg-surface-low">
     <div className="grid gap-10 lg:grid-cols-2">
       <div>
-        <p className="text-label-sm uppercase text-primary">{contactContent.eyebrow}</p>
+        <p className="text-label-sm text-primary uppercase">{contactContent.eyebrow}</p>
         <h2 id="contact-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
           {contactContent.title}
         </h2>
@@ -4008,8 +4278,8 @@ describe("ControllerIdentity", () => {
     render(<ControllerIdentity legal={empty} />);
     expect(
       screen.getByText(
-        "Os dados do controlador (razão social, CNPJ e canal do encarregado) serão publicados aqui antes da abertura do piloto.",
-      ),
+        "Os dados do controlador (razão social, CNPJ e canal do encarregado) serão publicados aqui antes da abertura do piloto."
+      )
     ).toBeInTheDocument();
   });
 
@@ -4022,12 +4292,12 @@ describe("ControllerIdentity", () => {
           contactEmail: "privacidade@qore.com.br",
           dataProtectionOfficer: "Ana Lima",
         }}
-      />,
+      />
     );
     expect(screen.getByText("Qore Tecnologia Ltda.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "privacidade@qore.com.br" })).toHaveAttribute(
       "href",
-      "mailto:privacidade@qore.com.br",
+      "mailto:privacidade@qore.com.br"
     );
   });
 });
@@ -4060,8 +4330,8 @@ export const ControllerIdentity = ({ legal }: ControllerIdentityProps) => {
   if (!isLegalIdentityComplete(legal)) {
     return (
       <p>
-        Os dados do controlador (razão social, CNPJ e canal do encarregado) serão publicados aqui antes da abertura do
-        piloto.
+        Os dados do controlador (razão social, CNPJ e canal do encarregado) serão publicados aqui
+        antes da abertura do piloto.
       </p>
     );
   }
@@ -4076,7 +4346,10 @@ export const ControllerIdentity = ({ legal }: ControllerIdentityProps) => {
       <dd>{legal.dataProtectionOfficer}</dd>
       <dt className="font-medium">Contato</dt>
       <dd>
-        <a href={`mailto:${legal.contactEmail}`} className="text-primary underline underline-offset-4">
+        <a
+          href={`mailto:${legal.contactEmail}`}
+          className="text-primary underline underline-offset-4"
+        >
           {legal.contactEmail}
         </a>
       </dd>
@@ -4111,8 +4384,8 @@ const PrivacyPage = () => (
 
       <h2 className={SECTION_TITLE_CLASS}>Para que usamos seus dados</h2>
       <p>
-        Usamos os dados do formulário Fale Conosco apenas para responder o seu contato e conversar sobre o piloto do
-        Qore. Não vendemos seus dados nem os usamos para publicidade.
+        Usamos os dados do formulário Fale Conosco apenas para responder o seu contato e conversar
+        sobre o piloto do Qore. Não vendemos seus dados nem os usamos para publicidade.
       </p>
 
       <h2 className={SECTION_TITLE_CLASS}>Quais dados coletamos</h2>
@@ -4128,14 +4401,14 @@ const PrivacyPage = () => (
 
       <h2 className={SECTION_TITLE_CLASS}>Base legal</h2>
       <p>
-        Consentimento (art. 7º, I, da Lei 13.709/2018, LGPD), que você dá ao marcar a caixa de autorização no
-        formulário. Você pode retirar o consentimento a qualquer momento.
+        Consentimento (art. 7º, I, da Lei 13.709/2018, LGPD), que você dá ao marcar a caixa de
+        autorização no formulário. Você pode retirar o consentimento a qualquer momento.
       </p>
 
       <h2 className={SECTION_TITLE_CLASS}>Por quanto tempo guardamos</h2>
       <p>
-        Guardamos os dados enquanto durar a conversa sobre o piloto e por até 12 meses depois do último contato. Depois
-        disso, apagamos.
+        Guardamos os dados enquanto durar a conversa sobre o piloto e por até 12 meses depois do
+        último contato. Depois disso, apagamos.
       </p>
 
       <h2 className={SECTION_TITLE_CLASS}>Seus direitos</h2>
@@ -4185,6 +4458,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 12: GSAP islands — how-it-works line and desktop platform pin
 
 **Files:**
+
 - `pnpm add gsap`
 - Create: `src/lib/motion-preferences.ts` (+ test), `src/lib/load-scroll-trigger.ts` (+ test), `src/hooks/use-near-viewport.ts` (+ test)
 - Create: `src/components/sections/how-it-works-line-animator.tsx`, Test: `src/components/sections/how-it-works-line-animator.test.tsx`
@@ -4193,6 +4467,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** `prefersReducedMotion()`, `isDesktopViewport()`; `loadScrollTrigger()`; `useNearViewport(ref, rootMargin)`; rendered `HowItWorks` with `loadScrollTrigger` replaced at the module boundary; rendered `PlatformTourTabs` with `loadScrollTrigger` replaced at the module boundary.
 
 **Interfaces:**
+
 - Produces: `REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"`, `DESKTOP_MEDIA_QUERY = "(min-width: 1024px)"`, `prefersReducedMotion(): boolean`, `isDesktopViewport(): boolean`; `loadScrollTrigger(): Promise<{ gsap: typeof gsap; ScrollTrigger: typeof ScrollTrigger }>`; `useNearViewport(ref: RefObject<Element | null>, rootMargin?: string): boolean` (default `"400px 0px"`); `HowItWorksLineAnimator({ sectionId: string })`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.** Then `pnpm add gsap`.
@@ -4204,7 +4479,12 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 ```ts
 import { describe, expect, it } from "vitest";
 import { installMatchMediaMock } from "@/test-utils/browser-mocks";
-import { DESKTOP_MEDIA_QUERY, REDUCED_MOTION_QUERY, isDesktopViewport, prefersReducedMotion } from "./motion-preferences";
+import {
+  DESKTOP_MEDIA_QUERY,
+  REDUCED_MOTION_QUERY,
+  isDesktopViewport,
+  prefersReducedMotion,
+} from "./motion-preferences";
 
 describe("motion preferences", () => {
   it("reports reduced motion when the user asks for it", () => {
@@ -4294,7 +4574,10 @@ export const isDesktopViewport = (): boolean => window.matchMedia(DESKTOP_MEDIA_
 ```ts
 import { useEffect, useState, type RefObject } from "react";
 
-export const useNearViewport = (ref: RefObject<Element | null>, rootMargin = "400px 0px"): boolean => {
+export const useNearViewport = (
+  ref: RefObject<Element | null>,
+  rootMargin = "400px 0px"
+): boolean => {
   const [isNear, setIsNear] = useState(false);
 
   useEffect(() => {
@@ -4307,7 +4590,7 @@ export const useNearViewport = (ref: RefObject<Element | null>, rootMargin = "40
         setIsNear(true);
         observer.disconnect();
       },
-      { rootMargin },
+      { rootMargin }
     );
     observer.observe(element);
     return () => observer.disconnect();
@@ -4321,7 +4604,10 @@ export const useNearViewport = (ref: RefObject<Element | null>, rootMargin = "40
 
 ```ts
 export const loadScrollTrigger = async () => {
-  const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+  const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+    import("gsap"),
+    import("gsap/ScrollTrigger"),
+  ]);
   gsap.registerPlugin(ScrollTrigger);
   return { gsap, ScrollTrigger };
 };
@@ -4409,7 +4695,12 @@ export const HowItWorksLineAnimator = ({ sectionId }: HowItWorksLineAnimatorProp
       if (isCancelled) return;
       const context = gsap.context(() => {
         section.querySelectorAll<HTMLElement>("[data-step-line]").forEach((line) => {
-          const scrollTrigger = { trigger: section, start: "top 75%", end: "bottom 60%", scrub: true };
+          const scrollTrigger = {
+            trigger: section,
+            start: "top 75%",
+            end: "bottom 60%",
+            scrub: true,
+          };
           if (line.dataset.stepLine === "vertical") {
             gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger });
             return;
@@ -4426,7 +4717,14 @@ export const HowItWorksLineAnimator = ({ sectionId }: HowItWorksLineAnimatorProp
     };
   }, [isNear, sectionId]);
 
-  return <span ref={markerRef} data-line-marker aria-hidden="true" className="pointer-events-none absolute inset-0" />;
+  return (
+    <span
+      ref={markerRef}
+      data-line-marker
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
+    />
+  );
 };
 ```
 
@@ -4475,7 +4773,10 @@ describe("PlatformTourTabs pin", () => {
     act(() => options?.onUpdate({ progress: 0.5 }));
     expect(screen.getByRole("tab", { name: "Busca" })).toHaveAttribute("aria-selected", "true");
     act(() => options?.onUpdate({ progress: 1 }));
-    expect(screen.getByRole("tab", { name: "Calendário" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Calendário" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
   });
 
   it("keeps plain tabs on mobile", async () => {
@@ -4503,34 +4804,34 @@ import { isDesktopViewport, prefersReducedMotion } from "@/lib/motion-preference
 Inside the component, after `const baseId = useId();`:
 
 ```tsx
-  const tourRef = useRef<HTMLDivElement>(null);
-  const isNear = useNearViewport(tourRef);
+const tourRef = useRef<HTMLDivElement>(null);
+const isNear = useNearViewport(tourRef);
 
-  useEffect(() => {
-    const tour = tourRef.current;
-    if (!isNear || !tour || prefersReducedMotion() || !isDesktopViewport()) return;
+useEffect(() => {
+  const tour = tourRef.current;
+  if (!isNear || !tour || prefersReducedMotion() || !isDesktopViewport()) return;
 
-    let isCancelled = false;
-    let kill = () => {};
+  let isCancelled = false;
+  let kill = () => {};
 
-    void loadScrollTrigger().then(({ ScrollTrigger }) => {
-      if (isCancelled) return;
-      const trigger = ScrollTrigger.create({
-        trigger: tour,
-        pin: true,
-        start: "top 88px",
-        end: `+=${tabs.length * 60}%`,
-        onUpdate: (self: { progress: number }) =>
-          setActiveIndex(Math.min(tabs.length - 1, Math.floor(self.progress * tabs.length))),
-      });
-      kill = () => trigger.kill();
+  void loadScrollTrigger().then(({ ScrollTrigger }) => {
+    if (isCancelled) return;
+    const trigger = ScrollTrigger.create({
+      trigger: tour,
+      pin: true,
+      start: "top 88px",
+      end: `+=${tabs.length * 60}%`,
+      onUpdate: (self: { progress: number }) =>
+        setActiveIndex(Math.min(tabs.length - 1, Math.floor(self.progress * tabs.length))),
     });
+    kill = () => trigger.kill();
+  });
 
-    return () => {
-      isCancelled = true;
-      kill();
-    };
-  }, [isNear, tabs.length]);
+  return () => {
+    isCancelled = true;
+    kill();
+  };
+}, [isNear, tabs.length]);
 ```
 
 Change the root element to `<div ref={tourRef} data-platform-tour className="mt-10 lg:mx-auto lg:max-w-4xl">`.
@@ -4557,6 +4858,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 13: Lottie island for the responsible AI illustration
 
 **Files:**
+
 - `pnpm add @lottiefiles/dotlottie-web`
 - Create: `public/animations/ai-reading.json`, `public/animations/dotlottie-player.wasm` (copied)
 - Test: `tests/unit/ai-reading-animation.test.ts`
@@ -4566,6 +4868,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** the animation JSON file; rendered `AiReadingAnimation` with `@lottiefiles/dotlottie-web` replaced at the module boundary.
 
 **Interfaces:**
+
 - Produces: `AiReadingAnimation()`; files served at `/animations/ai-reading.json` and `/animations/dotlottie-player.wasm`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.** Then:
@@ -4608,7 +4911,8 @@ const animation: LottieAnimation = JSON.parse(source);
 const rawAnimation: unknown = JSON.parse(source);
 
 const findAnimatedPaths = (value: unknown, path: string): string[] => {
-  if (Array.isArray(value)) return value.flatMap((item, index) => findAnimatedPaths(item, `${path}[${index}]`));
+  if (Array.isArray(value))
+    return value.flatMap((item, index) => findAnimatedPaths(item, `${path}[${index}]`));
   if (typeof value !== "object" || value === null) return [];
   const entries = Object.entries(value);
   const own = entries.some(([key, child]) => key === "a" && child === 1) ? [path] : [];
@@ -4617,11 +4921,17 @@ const findAnimatedPaths = (value: unknown, path: string): string[] => {
 
 describe("ai-reading.json", () => {
   it("is a 5 second 30 fps loop at 320×240", () => {
-    expect([animation.w, animation.h, animation.fr, animation.ip, animation.op]).toEqual([320, 240, 30, 0, 150]);
+    expect([animation.w, animation.h, animation.fr, animation.ip, animation.op]).toEqual([
+      320, 240, 30, 0, 150,
+    ]);
   });
 
   it("tells the story edital → highlighted excerpt → summary", () => {
-    expect(animation.layers.map((layer) => layer.nm)).toEqual(["summary-card", "source-highlight", "notice-document"]);
+    expect(animation.layers.map((layer) => layer.nm)).toEqual([
+      "summary-card",
+      "source-highlight",
+      "notice-document",
+    ]);
   });
 
   it("animates only opacity, position and scale", () => {
@@ -4663,7 +4973,12 @@ Run red → FAIL `ENOENT: no such file or directory, open '.../public/animations
           "k": [
             { "t": 50, "s": [0], "o": { "x": [0.33], "y": [0] }, "i": { "x": [0.2], "y": [1] } },
             { "t": 75, "s": [100], "o": { "x": [0.33], "y": [0] }, "i": { "x": [0.67], "y": [1] } },
-            { "t": 130, "s": [100], "o": { "x": [0.33], "y": [0] }, "i": { "x": [0.67], "y": [1] } },
+            {
+              "t": 130,
+              "s": [100],
+              "o": { "x": [0.33], "y": [0] },
+              "i": { "x": [0.67], "y": [1] }
+            },
             { "t": 148, "s": [0] }
           ]
         },
@@ -4684,46 +4999,143 @@ Run red → FAIL `ENOENT: no such file or directory, open '.../public/animations
           "ty": "gr",
           "nm": "tag",
           "it": [
-            { "ty": "rc", "d": 1, "s": { "a": 0, "k": [40, 10] }, "p": { "a": 0, "k": [215, 160] }, "r": { "a": 0, "k": 5 } },
-            { "ty": "fl", "c": { "a": 0, "k": [0.016, 0.471, 0.341, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-            { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [40, 10] },
+              "p": { "a": 0, "k": [215, 160] },
+              "r": { "a": 0, "k": 5 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.016, 0.471, 0.341, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
           ]
         },
         {
           "ty": "gr",
           "nm": "line-3",
           "it": [
-            { "ty": "rc", "d": 1, "s": { "a": 0, "k": [80, 6] }, "p": { "a": 0, "k": [235, 143] }, "r": { "a": 0, "k": 3 } },
-            { "ty": "fl", "c": { "a": 0, "k": [0.482, 0.847, 0.694, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-            { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [80, 6] },
+              "p": { "a": 0, "k": [235, 143] },
+              "r": { "a": 0, "k": 3 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.482, 0.847, 0.694, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
           ]
         },
         {
           "ty": "gr",
           "nm": "line-2",
           "it": [
-            { "ty": "rc", "d": 1, "s": { "a": 0, "k": [90, 6] }, "p": { "a": 0, "k": [240, 128] }, "r": { "a": 0, "k": 3 } },
-            { "ty": "fl", "c": { "a": 0, "k": [0.482, 0.847, 0.694, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-            { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [90, 6] },
+              "p": { "a": 0, "k": [240, 128] },
+              "r": { "a": 0, "k": 3 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.482, 0.847, 0.694, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
           ]
         },
         {
           "ty": "gr",
           "nm": "title",
           "it": [
-            { "ty": "rc", "d": 1, "s": { "a": 0, "k": [70, 8] }, "p": { "a": 0, "k": [230, 109] }, "r": { "a": 0, "k": 4 } },
-            { "ty": "fl", "c": { "a": 0, "k": [0.016, 0.471, 0.341, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-            { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [70, 8] },
+              "p": { "a": 0, "k": [230, 109] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.016, 0.471, 0.341, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
           ]
         },
         {
           "ty": "gr",
           "nm": "card",
           "it": [
-            { "ty": "rc", "d": 1, "s": { "a": 0, "k": [120, 90] }, "p": { "a": 0, "k": [240, 130] }, "r": { "a": 0, "k": 10 } },
-            { "ty": "st", "c": { "a": 0, "k": [0.016, 0.471, 0.341, 1] }, "o": { "a": 0, "k": 100 }, "w": { "a": 0, "k": 2 }, "lc": 2, "lj": 2 },
-            { "ty": "fl", "c": { "a": 0, "k": [0.925, 0.992, 0.961, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-            { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [120, 90] },
+              "p": { "a": 0, "k": [240, 130] },
+              "r": { "a": 0, "k": 10 }
+            },
+            {
+              "ty": "st",
+              "c": { "a": 0, "k": [0.016, 0.471, 0.341, 1] },
+              "o": { "a": 0, "k": 100 },
+              "w": { "a": 0, "k": 2 },
+              "lc": 2,
+              "lj": 2
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.925, 0.992, 0.961, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
           ]
         }
       ],
@@ -4754,7 +5166,12 @@ Run red → FAIL `ENOENT: no such file or directory, open '.../public/animations
         "s": {
           "a": 1,
           "k": [
-            { "t": 20, "s": [0, 100, 100], "o": { "x": [0.33, 0.33, 0.33], "y": [0, 0, 0] }, "i": { "x": [0.2, 0.2, 0.2], "y": [1, 1, 1] } },
+            {
+              "t": 20,
+              "s": [0, 100, 100],
+              "o": { "x": [0.33, 0.33, 0.33], "y": [0, 0, 0] },
+              "i": { "x": [0.2, 0.2, 0.2], "y": [1, 1, 1] }
+            },
             { "t": 40, "s": [100, 100, 100] }
           ]
         }
@@ -4765,9 +5182,27 @@ Run red → FAIL `ENOENT: no such file or directory, open '.../public/animations
           "ty": "gr",
           "nm": "highlight",
           "it": [
-            { "ty": "rc", "d": 1, "s": { "a": 0, "k": [120, 18] }, "p": { "a": 0, "k": [110, 104] }, "r": { "a": 0, "k": 4 } },
-            { "ty": "fl", "c": { "a": 0, "k": [0.482, 0.847, 0.694, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-            { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [120, 18] },
+              "p": { "a": 0, "k": [110, 104] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.482, 0.847, 0.694, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
           ]
         }
       ],
@@ -4791,47 +5226,225 @@ Run red → FAIL `ENOENT: no such file or directory, open '.../public/animations
       },
       "ao": 0,
       "shapes": [
-        { "ty": "gr", "nm": "line-1", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [110, 8] }, "p": { "a": 0, "k": [110, 64] }, "r": { "a": 0, "k": 4 } },
-          { "ty": "fl", "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] },
-        { "ty": "gr", "nm": "line-2", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [110, 8] }, "p": { "a": 0, "k": [110, 84] }, "r": { "a": 0, "k": 4 } },
-          { "ty": "fl", "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] },
-        { "ty": "gr", "nm": "line-3", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [110, 8] }, "p": { "a": 0, "k": [110, 104] }, "r": { "a": 0, "k": 4 } },
-          { "ty": "fl", "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] },
-        { "ty": "gr", "nm": "line-4", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [110, 8] }, "p": { "a": 0, "k": [110, 124] }, "r": { "a": 0, "k": 4 } },
-          { "ty": "fl", "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] },
-        { "ty": "gr", "nm": "line-5", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [110, 8] }, "p": { "a": 0, "k": [110, 144] }, "r": { "a": 0, "k": 4 } },
-          { "ty": "fl", "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] },
-        { "ty": "gr", "nm": "line-6", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [110, 8] }, "p": { "a": 0, "k": [110, 164] }, "r": { "a": 0, "k": 4 } },
-          { "ty": "fl", "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] },
-        { "ty": "gr", "nm": "line-7", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [70, 8] }, "p": { "a": 0, "k": [90, 184] }, "r": { "a": 0, "k": 4 } },
-          { "ty": "fl", "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] },
-        { "ty": "gr", "nm": "page", "it": [
-          { "ty": "rc", "d": 1, "s": { "a": 0, "k": [140, 180] }, "p": { "a": 0, "k": [110, 120] }, "r": { "a": 0, "k": 8 } },
-          { "ty": "st", "c": { "a": 0, "k": [0.741, 0.788, 0.757, 1] }, "o": { "a": 0, "k": 100 }, "w": { "a": 0, "k": 2 }, "lc": 2, "lj": 2 },
-          { "ty": "fl", "c": { "a": 0, "k": [1, 1, 1, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
-          { "ty": "tr", "p": { "a": 0, "k": [0, 0] }, "a": { "a": 0, "k": [0, 0] }, "s": { "a": 0, "k": [100, 100] }, "r": { "a": 0, "k": 0 }, "o": { "a": 0, "k": 100 } }
-        ] }
+        {
+          "ty": "gr",
+          "nm": "line-1",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [110, 8] },
+              "p": { "a": 0, "k": [110, 64] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "line-2",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [110, 8] },
+              "p": { "a": 0, "k": [110, 84] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "line-3",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [110, 8] },
+              "p": { "a": 0, "k": [110, 104] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "line-4",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [110, 8] },
+              "p": { "a": 0, "k": [110, 124] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "line-5",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [110, 8] },
+              "p": { "a": 0, "k": [110, 144] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "line-6",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [110, 8] },
+              "p": { "a": 0, "k": [110, 164] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "line-7",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [70, 8] },
+              "p": { "a": 0, "k": [90, 184] },
+              "r": { "a": 0, "k": 4 }
+            },
+            {
+              "ty": "fl",
+              "c": { "a": 0, "k": [0.827, 0.894, 0.996, 1] },
+              "o": { "a": 0, "k": 100 },
+              "r": 1
+            },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        },
+        {
+          "ty": "gr",
+          "nm": "page",
+          "it": [
+            {
+              "ty": "rc",
+              "d": 1,
+              "s": { "a": 0, "k": [140, 180] },
+              "p": { "a": 0, "k": [110, 120] },
+              "r": { "a": 0, "k": 8 }
+            },
+            {
+              "ty": "st",
+              "c": { "a": 0, "k": [0.741, 0.788, 0.757, 1] },
+              "o": { "a": 0, "k": 100 },
+              "w": { "a": 0, "k": 2 },
+              "lc": 2,
+              "lj": 2
+            },
+            { "ty": "fl", "c": { "a": 0, "k": [1, 1, 1, 1] }, "o": { "a": 0, "k": 100 }, "r": 1 },
+            {
+              "ty": "tr",
+              "p": { "a": 0, "k": [0, 0] },
+              "a": { "a": 0, "k": [0, 0] },
+              "s": { "a": 0, "k": [100, 100] },
+              "r": { "a": 0, "k": 0 },
+              "o": { "a": 0, "k": 100 }
+            }
+          ]
+        }
       ],
       "ip": 0,
       "op": 150,
@@ -4864,7 +5477,11 @@ interface PlayerOptions {
 }
 
 const lottie = vi.hoisted(() => {
-  const instances: Array<{ options: PlayerOptions; listeners: Map<string, () => void>; destroy: () => void }> = [];
+  const instances: Array<{
+    options: PlayerOptions;
+    listeners: Map<string, () => void>;
+    destroy: () => void;
+  }> = [];
   class DotLottieMock {
     static setWasmUrl = vi.fn();
     readonly options: PlayerOptions;
@@ -4901,7 +5518,9 @@ describe("AiReadingAnimation", () => {
     const { container } = render(<AiReadingAnimation />);
     approach(container);
     await waitFor(() => expect(lottie.instances).toHaveLength(1));
-    expect(lottie.DotLottieMock.setWasmUrl).toHaveBeenCalledWith("/animations/dotlottie-player.wasm");
+    expect(lottie.DotLottieMock.setWasmUrl).toHaveBeenCalledWith(
+      "/animations/dotlottie-player.wasm"
+    );
     expect(lottie.instances[0]?.options).toMatchObject({
       src: "/animations/ai-reading.json",
       autoplay: true,
@@ -4983,9 +5602,15 @@ export const AiReadingAnimation = () => {
   }, [isNear]);
 
   return (
-    <div ref={frameRef} className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface-low">
+    <div
+      ref={frameRef}
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface-low"
+    >
       <AiReadingPoster
-        className={cn("absolute inset-0 size-full transition-opacity duration-300", isReady && "opacity-0")}
+        className={cn(
+          "absolute inset-0 size-full transition-opacity duration-300",
+          isReady && "opacity-0"
+        )}
       />
       <canvas
         ref={canvasRef}
@@ -4994,7 +5619,7 @@ export const AiReadingAnimation = () => {
         aria-hidden="true"
         className={cn(
           "absolute inset-0 size-full opacity-0 transition-opacity duration-300",
-          isReady && "opacity-100",
+          isReady && "opacity-100"
         )}
       />
     </div>
@@ -5026,6 +5651,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 14: Motion for the persona toggle and the form button
 
 **Files:**
+
 - Create: `src/lib/motion-features.ts`, Test: `src/lib/motion-features.test.ts`
 - Modify: `src/components/sections/persona-toggle.tsx`, `src/components/sections/contact-submit-button.tsx`
 - Test: `src/components/sections/contact-submit-button.test.tsx`
@@ -5033,6 +5659,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** `loadMotionFeatures()`; rendered `ContactSubmitButton` per status; existing `PersonaToggle` tests (must stay green).
 
 **Interfaces:**
+
 - Produces: `loadMotionFeatures(): Promise<typeof domAnimation>` exported from `src/lib/motion-features.ts`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -5091,7 +5718,8 @@ Run red: `pnpm test src/lib/motion-features.test.ts src/components/sections/cont
 `src/lib/motion-features.ts`:
 
 ```ts
-export const loadMotionFeatures = () => import("motion/react").then((module) => module.domAnimation);
+export const loadMotionFeatures = () =>
+  import("motion/react").then((module) => module.domAnimation);
 ```
 
 `src/components/sections/contact-submit-button.tsx`:
@@ -5119,7 +5747,12 @@ interface ContactSubmitButtonProps {
 export const ContactSubmitButton = ({ status }: ContactSubmitButtonProps) => (
   <LazyMotion features={loadMotionFeatures} strict>
     <MotionConfig reducedMotion="user">
-      <Button type="submit" size="lg" className="w-full overflow-hidden" disabled={status === "submitting"}>
+      <Button
+        type="submit"
+        size="lg"
+        className="w-full overflow-hidden"
+        disabled={status === "submitting"}
+      >
         <AnimatePresence mode="wait" initial={false}>
           <m.span
             key={status}
@@ -5139,18 +5772,19 @@ export const ContactSubmitButton = ({ status }: ContactSubmitButtonProps) => (
 ```
 
 In `src/components/sections/persona-toggle.tsx`:
+
 - add `import { LazyMotion, MotionConfig, m } from "motion/react";` and `import { loadMotionFeatures } from "@/lib/motion-features";`
 - wrap the returned root `<div className="mt-8">…</div>` in `<LazyMotion features={loadMotionFeatures} strict><MotionConfig reducedMotion="user">…</MotionConfig></LazyMotion>`
 - inside each `<article>`, wrap the `<dl>…</dl>` in:
 
 ```tsx
-            <m.div
-              initial={false}
-              animate={{ opacity: persona.id === activeId ? 1 : 0, y: persona.id === activeId ? 0 : 8 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-            >
-              {/* existing <dl> */}
-            </m.div>
+<m.div
+  initial={false}
+  animate={{ opacity: persona.id === activeId ? 1 : 0, y: persona.id === activeId ? 0 : 8 }}
+  transition={{ duration: 0.25, ease: "easeOut" }}
+>
+  {/* existing <dl> */}
+</m.div>
 ```
 
 (Replace the placeholder comment with the existing `<dl>` element — do not leave a comment.)
@@ -5179,6 +5813,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 15: SEO — metadata, sitemap, robots, JSON-LD and OG image
 
 **Files:**
+
 - Rewrite: `src/lib/structured-data.ts`, Test: `src/lib/structured-data.test.ts`
 - Create: `src/lib/site-metadata.ts`, Test: `src/lib/site-metadata.test.ts`
 - Create: `src/app/sitemap.ts`, `src/app/robots.ts`, Test: `src/app/seo-routes.test.ts`
@@ -5189,6 +5824,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** `buildStructuredData`, `serializeJsonLd`; `buildRootMetadata`; default exports of `sitemap.ts` / `robots.ts`; generated image files.
 
 **Interfaces:**
+
 - Produces: `buildStructuredData(input: { siteName: string; siteUrl: string; description: string; faqItems: readonly FAQItem[] })` returning `{ "@context": "https://schema.org"; "@graph": [Organization, WebSite, FAQPage] }`, `serializeJsonLd(data: unknown): string`; `buildRootMetadata(input: { siteName: string; slogan: string; description: string; siteUrl: string }): Metadata`.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -5209,7 +5845,11 @@ const input = {
 describe("buildStructuredData", () => {
   it("describes the organization, the website and the FAQ", () => {
     const data = buildStructuredData(input);
-    expect(data["@graph"].map((node) => node["@type"])).toEqual(["Organization", "WebSite", "FAQPage"]);
+    expect(data["@graph"].map((node) => node["@type"])).toEqual([
+      "Organization",
+      "WebSite",
+      "FAQPage",
+    ]);
   });
 
   it("derives every URL from the site origin", () => {
@@ -5231,7 +5871,11 @@ describe("buildStructuredData", () => {
     expect(faqPage).toEqual({
       "@type": "FAQPage",
       mainEntity: [
-        { "@type": "Question", name: "Quanto custa?", acceptedAnswer: { "@type": "Answer", text: "Ainda não publicamos preço." } },
+        {
+          "@type": "Question",
+          name: "Quanto custa?",
+          acceptedAnswer: { "@type": "Answer", text: "Ainda não publicamos preço." },
+        },
       ],
     });
   });
@@ -5259,7 +5903,12 @@ interface StructuredDataInput {
   faqItems: readonly FAQItem[];
 }
 
-export const buildStructuredData = ({ siteName, siteUrl, description, faqItems }: StructuredDataInput) => ({
+export const buildStructuredData = ({
+  siteName,
+  siteUrl,
+  description,
+  faqItems,
+}: StructuredDataInput) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -5286,25 +5935,26 @@ export const buildStructuredData = ({ siteName, siteUrl, description, faqItems }
   ],
 });
 
-export const serializeJsonLd = (data: unknown): string => JSON.stringify(data).replace(/</g, "\\u003c");
+export const serializeJsonLd = (data: unknown): string =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
 ```
 
 Update `src/app/page.tsx`: add at the top of `<main>`:
 
 ```tsx
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: serializeJsonLd(
-          buildStructuredData({
-            siteName: siteConfig.name,
-            siteUrl: siteConfig.url,
-            description: siteConfig.description,
-            faqItems,
-          }),
-        ),
-      }}
-    />
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: serializeJsonLd(
+      buildStructuredData({
+        siteName: siteConfig.name,
+        siteUrl: siteConfig.url,
+        description: siteConfig.description,
+        faqItems,
+      })
+    ),
+  }}
+/>
 ```
 
 with imports `buildStructuredData, serializeJsonLd` from `@/lib/structured-data`, `siteConfig` from `@/config/site`, `faqItems` from `@/config/faq`.
@@ -5333,7 +5983,10 @@ describe("buildRootMetadata", () => {
   });
 
   it("titles pages with the slogan and a template", () => {
-    expect(metadata.title).toEqual({ default: "Qore | A IA lê o edital. Você decide.", template: "%s | Qore" });
+    expect(metadata.title).toEqual({
+      default: "Qore | A IA lê o edital. Você decide.",
+      template: "%s | Qore",
+    });
   });
 
   it("shares a 1200×630 Open Graph image and a large Twitter card", () => {
@@ -5356,7 +6009,10 @@ import sitemap from "./sitemap";
 
 describe("sitemap", () => {
   it("lists the home and the privacy page", () => {
-    expect(sitemap().map((entry) => entry.url)).toEqual(["https://qore.com.br/", "https://qore.com.br/privacidade"]);
+    expect(sitemap().map((entry) => entry.url)).toEqual([
+      "https://qore.com.br/",
+      "https://qore.com.br/privacidade",
+    ]);
   });
 });
 
@@ -5388,7 +6044,12 @@ interface RootMetadataInput {
   siteUrl: string;
 }
 
-export const buildRootMetadata = ({ siteName, slogan, description, siteUrl }: RootMetadataInput): Metadata => {
+export const buildRootMetadata = ({
+  siteName,
+  slogan,
+  description,
+  siteUrl,
+}: RootMetadataInput): Metadata => {
   const title = `${siteName} | ${slogan}`;
   return {
     metadataBase: new URL(siteUrl),
@@ -5472,12 +6133,16 @@ import { describe, expect, it } from "vitest";
 
 describe("brand assets", () => {
   it("has a 1200×630 Open Graph image", async () => {
-    const { width, height, format } = await sharp(join(process.cwd(), "public", "og.png")).metadata();
+    const { width, height, format } = await sharp(
+      join(process.cwd(), "public", "og.png")
+    ).metadata();
     expect([width, height, format]).toEqual([1200, 630, "png"]);
   });
 
   it("has a 180×180 apple icon", async () => {
-    const { width, height } = await sharp(join(process.cwd(), "src", "app", "apple-icon.png")).metadata();
+    const { width, height } = await sharp(
+      join(process.cwd(), "src", "app", "apple-icon.png")
+    ).metadata();
     expect([width, height]).toEqual([180, 180]);
   });
 });
@@ -5543,6 +6208,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 16: Panel screenshots from qore-web
 
 **Files:**
+
 - `pnpm add -D playwright` and `pnpm exec playwright install chromium`
 - Create: `scripts/capture-screenshots.mjs`, generated `public/screenshots/{manager-dashboard,radar,search,pricing,calendar}-{640,1280}.{avif,webp}`
 - Test: `tests/unit/screenshots.test.ts`
@@ -5551,6 +6217,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 **Seams:** the generated files (existence, format, dimensions).
 
 **Interfaces:**
+
 - Consumes: `platformTabs[].image` basenames from Part 8.
 
 - [ ] **Step 0: Invoke the `tdd` skill.**
@@ -5571,13 +6238,23 @@ const FORMATS = [
 ] as const;
 
 const cases = platformTabs.flatMap((tab) =>
-  WIDTHS.flatMap((width) => FORMATS.map(([extension, format]) => ({ file: `${tab.image}-${width}.${extension}`, width, format }))),
+  WIDTHS.flatMap((width) =>
+    FORMATS.map(([extension, format]) => ({
+      file: `${tab.image}-${width}.${extension}`,
+      width,
+      format,
+    }))
+  )
 );
 
 describe("platform screenshots", () => {
   it.each(cases)("$file is a $width px wide 16:10 image", async ({ file, width, format }) => {
     const metadata = await sharp(join(process.cwd(), "public", "screenshots", file)).metadata();
-    expect([metadata.width, metadata.height, metadata.format]).toEqual([width, (width * 10) / 16, format]);
+    expect([metadata.width, metadata.height, metadata.format]).toEqual([
+      width,
+      (width * 10) / 16,
+      format,
+    ]);
   });
 });
 ```
@@ -5605,7 +6282,7 @@ const removeWinRateCard = (page) =>
   page.evaluate(() => {
     const kpiSelector = "section[aria-label='Indicadores do mês']";
     const label = [...document.querySelectorAll(`${kpiSelector} *`)].find(
-      (element) => element.textContent?.trim() === "Taxa de vitória",
+      (element) => element.textContent?.trim() === "Taxa de vitória"
     );
     label?.closest(`${kpiSelector} > *`)?.remove();
   });
@@ -5656,7 +6333,7 @@ const saveVariants = (name, png) =>
         resized.clone().avif({ quality: 50 }).toFile(`${outputDirectory}${name}-${width}.avif`),
         resized.clone().webp({ quality: 72 }).toFile(`${outputDirectory}${name}-${width}.webp`),
       ];
-    }),
+    })
   );
 
 await mkdir(outputDirectory, { recursive: true });
@@ -5720,6 +6397,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 #### Part 17: Post-build checks, coverage lock and Lighthouse CI
 
 **Files:**
+
 - Create: `vitest.export.config.ts`, `tests/export/static-server.ts`, `tests/export/exported-html.test.ts`, `tests/export/rendered-page.test.ts`
 - Create: `lighthouserc.mobile.json`, `lighthouserc.desktop.json`
 - Modify: `vitest.config.ts` (thresholds), `package.json` (scripts, `@lhci/cli`), `.gitignore`, `tsconfig.json` (exclude `.lighthouseci`)
@@ -5727,6 +6405,7 @@ One reviewable task; commit per Part as listed. Review gate after the last Part.
 **Seams:** files in `out/`; the exported site served statically and driven by Chromium; Lighthouse scores.
 
 **Interfaces:**
+
 - Consumes: `FORBIDDEN_TERMS`, `measureInitialJavaScript`, `tests/export/initial-js-baseline.json`.
 - Produces scripts: `test:export`, `lhci`, `verify`.
 
@@ -5775,13 +6454,14 @@ const listHtmlFiles = (): string[] =>
 const readOut = (file: string) => readFileSync(join(OUT_DIRECTORY, file), "utf8");
 
 beforeAll(() => {
-  if (!existsSync(join(OUT_DIRECTORY, "index.html"))) throw new Error("Run pnpm build before pnpm test:export");
+  if (!existsSync(join(OUT_DIRECTORY, "index.html")))
+    throw new Error("Run pnpm build before pnpm test:export");
 });
 
 describe("exported HTML", () => {
   it.each(FORBIDDEN_TERMS)("never mentions %s", (term) => {
     const offenders = listHtmlFiles().filter((file) =>
-      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase()),
+      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase())
     );
     expect(offenders).toEqual([]);
   });
@@ -5813,7 +6493,9 @@ describe("exported HTML", () => {
 
   it("keeps GSAP and dotLottie out of the initial chunks", () => {
     const { files } = measureInitialJavaScript(OUT_DIRECTORY);
-    const initialCode = files.map((file) => readFileSync(join(OUT_DIRECTORY, file), "utf8")).join("\n");
+    const initialCode = files
+      .map((file) => readFileSync(join(OUT_DIRECTORY, file), "utf8"))
+      .join("\n");
     expect(initialCode).not.toContain("ScrollTrigger");
     expect(initialCode).not.toContain("DotLottie");
   });
@@ -5846,10 +6528,13 @@ const CONTENT_TYPES: Record<string, string> = {
 
 const resolveFile = (root: string, urlPath: string): string | undefined => {
   const cleanPath = normalize(decodeURIComponent(urlPath.split("?")[0] ?? "/"));
-  const candidates = [cleanPath, `${cleanPath}.html`, join(cleanPath, "index.html")].map((candidate) =>
-    join(root, candidate),
+  const candidates = [cleanPath, `${cleanPath}.html`, join(cleanPath, "index.html")].map(
+    (candidate) => join(root, candidate)
   );
-  return candidates.find((candidate) => candidate.startsWith(root) && existsSync(candidate) && statSync(candidate).isFile());
+  return candidates.find(
+    (candidate) =>
+      candidate.startsWith(root) && existsSync(candidate) && statSync(candidate).isFile()
+  );
 };
 
 export const startStaticServer = (root: string): Promise<{ url: string; server: Server }> =>
@@ -5861,7 +6546,9 @@ export const startStaticServer = (root: string): Promise<{ url: string; server: 
         response.end(readFileSync(join(root, "404.html")));
         return;
       }
-      response.writeHead(200, { "Content-Type": CONTENT_TYPES[extname(file)] ?? "application/octet-stream" });
+      response.writeHead(200, {
+        "Content-Type": CONTENT_TYPES[extname(file)] ?? "application/octet-stream",
+      });
       response.end(readFileSync(file));
     });
     server.listen(0, () => {
@@ -5901,7 +6588,9 @@ describe("rendered landing page", () => {
   it("has no horizontal scroll at 375px", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
     expect(overflow).toBe(0);
     await page.close();
   });
@@ -5910,12 +6599,14 @@ describe("rendered landing page", () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
     const problems = await page.evaluate(() => {
-      const selector = "button, summary, select, textarea, input:not([type=hidden]):not([type=checkbox]), nav a, [role=tab]";
+      const selector =
+        "button, summary, select, textarea, input:not([type=hidden]):not([type=checkbox]), nav a, [role=tab]";
       return [...document.querySelectorAll<HTMLElement>(selector)]
         .filter((element) => element.offsetParent !== null)
         .flatMap((element) => {
           const issues: string[] = [];
-          if (element.getBoundingClientRect().height < 44) issues.push(`${element.outerHTML.slice(0, 80)} is short`);
+          if (element.getBoundingClientRect().height < 44)
+            issues.push(`${element.outerHTML.slice(0, 80)} is short`);
           const isFormControl = ["INPUT", "SELECT", "TEXTAREA"].includes(element.tagName);
           if (isFormControl && parseFloat(getComputedStyle(element).fontSize) < 16) {
             issues.push(`${element.outerHTML.slice(0, 80)} font < 16px`);
@@ -5928,13 +6619,18 @@ describe("rendered landing page", () => {
   });
 
   it("shows all content without JavaScript", async () => {
-    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 1280, height: 900 },
+    });
     const page = await context.newPage();
     await page.goto(baseUrl);
     await expect(page.getByText("Resumo Inteligente Qore").isVisible()).resolves.toBe(true);
     await expect(page.locator("#plataforma figure").count()).resolves.toBe(5);
     await expect(page.getByText("Para quem prepara a proposta").isVisible()).resolves.toBe(true);
-    await expect(page.getByRole("button", { name: "Quero falar com a equipe" }).isVisible()).resolves.toBe(true);
+    await expect(
+      page.getByRole("button", { name: "Quero falar com a equipe" }).isVisible()
+    ).resolves.toBe(true);
     await context.close();
   });
 
@@ -6027,6 +6723,7 @@ git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit
 #### Part 18: Project docs — pnpm, commands and conventions
 
 **Files:**
+
 - Modify (gitignored, not committed): `.claude/CLAUDE.md`, `.claude/agents/qore-frontend-architect.md`, `.claude/agents/qore-performance-engineer.md`
 - Modify (committed): `README.md`
 
@@ -6034,7 +6731,7 @@ No code: no TDD cycle. Verification is by grep.
 
 - [ ] **Step 1: `.claude/CLAUDE.md`** — replace the Stack, Comandos and Convenções sections with:
 
-```markdown
+````markdown
 ## O que é
 
 Landing page do Qore (SaaS de licitações públicas). Piloto só em São Paulo, captação de leads pelo Netlify Forms. Spec: `docs/specs/2026-09-25-landing-relaunch/design.md`.
@@ -6058,6 +6755,7 @@ pnpm verify               # tudo acima em ordem
 pnpm brand:assets         # regera public/og.png e src/app/apple-icon.png
 pnpm screenshots:capture  # captura telas do qore-web (npm run dev na branch developer, porta 3000)
 ```
+````
 
 `NEXT_PUBLIC_SITE_URL` (padrão `https://qore.com.br`) define canonical, sitemap, robots, OG e JSON-LD.
 
@@ -6069,14 +6767,15 @@ pnpm screenshots:capture  # captura telas do qore-web (npm run dev na branch dev
 - Toda tela de produto leva o selo "Tela ilustrativa"; mini-painéis levam "Exemplo ilustrativo". Termos proibidos em `tests/forbidden-terms.ts`.
 - `siteConfig.legal` vazio é bloqueio de go-live.
 - `out/` é artefato de build.
-```
+
+````
 
 - [ ] **Step 2: Agents** — in `.claude/agents/qore-frontend-architect.md` replace line 17 with `- **pnpm** como package manager. \`pnpm dev\`, \`pnpm build\`. Build é validado.` and line 50 with `- **Valide** ao fim de mudanças significativas: \`pnpm verify\`.`. In `.claude/agents/qore-performance-engineer.md` replace lines 37–38 with:
 
 ```markdown
   - `pnpm build && pnpm test:export` — confere o orçamento de JS inicial e os chunks sob demanda.
   - `pnpm lhci` — Lighthouse CI mobile e desktop sobre `out/`.
-```
+````
 
 - [ ] **Step 3: Verify**
 
@@ -6085,7 +6784,7 @@ Expected: no output. (`.claude/settings.local.json` still lists `bun` permission
 
 - [ ] **Step 4: README** — replace `README.md`:
 
-```markdown
+````markdown
 # Qore — landing page
 
 Landing do piloto do Qore em São Paulo. Next.js (export estático) no Netlify.
@@ -6095,17 +6794,19 @@ pnpm install
 pnpm dev
 pnpm verify
 ```
+````
 
 Variável: `NEXT_PUBLIC_SITE_URL` (padrão `https://qore.com.br`).
 Spec: `docs/specs/2026-09-25-landing-relaunch/design.md`.
-```
+
+````
 
 - [ ] **Step 5: Commit (README only; `.claude/` is gitignored)**
 
 ```bash
 git add README.md
 git -c user.name="Emerson Silva" -c user.email="emerson_jdss@hotmail.com" commit -m "docs: document pnpm commands and the site URL variable"
-```
+````
 
 Report to Emerson that `.claude/CLAUDE.md` and the agents were updated locally but are gitignored.
 
@@ -6115,34 +6816,34 @@ Report to Emerson that `.claude/CLAUDE.md` and the agents were updated locally b
 
 **Spec coverage**
 
-| Spec item | Task |
-| --- | --- |
-| Remove stats, testimonials, pricing, social-proof, trust-badges, dashboard-mockup, features-grid, feature-showcase, cta-section, /login, testimonials/pricing config, JSON-LD offer | 2 |
-| Server Components by default, islands only | 6–14 |
-| FAQ with native `<details>` | 10 |
-| Tokens in `@theme`, no CDN Tailwind, no Material Symbols, lucide icons | 4, all sections |
-| Fonts Hanken Grotesk 600/700 + Inter 400/500/600, latin, swap | 4 |
-| Logo SVG + wordmark, favicon + apple-icon from same SVG | 5, 15 |
-| `NEXT_PUBLIC_SITE_URL` driving canonical/sitemap/robots/OG/JSON-LD | 1, 15 |
-| Netlify Forms, honeypot, fetch urlencoded POST `/`, in-page success/error | 11 |
-| No placeholders for legal data; privacy page with finalidade, dados, base legal, retenção, direitos, controlador fallback | 11 |
-| AVIF/WebP screenshots via sharp, `<picture>`, width/height, lazy | 8, 16 |
-| "Tela ilustrativa" / "Exemplo ilustrativo"; SPA-426 panels absent | 7, 8, 9, 16 |
-| Sections 1–12 in order with specified animations | 6–14 |
-| Lighthouse 1.0 ×4 mobile+desktop, staticDistDir ./out | 17 |
-| JS budget, lazy GSAP/Lottie/Motion, no external CSS import, CLS 0 | 4, 12–14, 17 (resolution §1, §3) |
-| transform/opacity only; reduced motion; no-JS content | 4, 6, 8, 9, 12–14, 17 |
-| AA contrast, focus ring, 44px, 16px, headings, landmarks, skip link, `lang` | 4, 6, 17 |
-| No horizontal scroll at 375px | 17 |
-| netlify.toml pnpm, no SPA redirect, HSTS, Permissions-Policy | 3 |
-| `sitemap.ts`, `robots.ts` replacing static files | 2, 15 |
-| Metadata, OG 1200×630 by script, Twitter card | 15 |
-| JSON-LD Organization/WebSite/FAQPage, no SoftwareApplication | 15 |
-| Scripts `test`, `typecheck`, `lhci` | 1, 17 |
-| `.claude/CLAUDE.md` and agents pnpm | 18 |
-| Vitest: form validation, fetch success/error, persona toggle, phone mask, env URLs, JSON-LD | 1, 9, 11, 15 |
-| Coverage >90% on 4 metrics, locked | 17 |
-| Forbidden-terms scan of exported HTML | 2 (source), 17 (HTML) |
+| Spec item                                                                                                                                                                           | Task                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Remove stats, testimonials, pricing, social-proof, trust-badges, dashboard-mockup, features-grid, feature-showcase, cta-section, /login, testimonials/pricing config, JSON-LD offer | 2                                |
+| Server Components by default, islands only                                                                                                                                          | 6–14                             |
+| FAQ with native `<details>`                                                                                                                                                         | 10                               |
+| Tokens in `@theme`, no CDN Tailwind, no Material Symbols, lucide icons                                                                                                              | 4, all sections                  |
+| Fonts Hanken Grotesk 600/700 + Inter 400/500/600, latin, swap                                                                                                                       | 4                                |
+| Logo SVG + wordmark, favicon + apple-icon from same SVG                                                                                                                             | 5, 15                            |
+| `NEXT_PUBLIC_SITE_URL` driving canonical/sitemap/robots/OG/JSON-LD                                                                                                                  | 1, 15                            |
+| Netlify Forms, honeypot, fetch urlencoded POST `/`, in-page success/error                                                                                                           | 11                               |
+| No placeholders for legal data; privacy page with finalidade, dados, base legal, retenção, direitos, controlador fallback                                                           | 11                               |
+| AVIF/WebP screenshots via sharp, `<picture>`, width/height, lazy                                                                                                                    | 8, 16                            |
+| "Tela ilustrativa" / "Exemplo ilustrativo"; SPA-426 panels absent                                                                                                                   | 7, 8, 9, 16                      |
+| Sections 1–12 in order with specified animations                                                                                                                                    | 6–14                             |
+| Lighthouse 1.0 ×4 mobile+desktop, staticDistDir ./out                                                                                                                               | 17                               |
+| JS budget, lazy GSAP/Lottie/Motion, no external CSS import, CLS 0                                                                                                                   | 4, 12–14, 17 (resolution §1, §3) |
+| transform/opacity only; reduced motion; no-JS content                                                                                                                               | 4, 6, 8, 9, 12–14, 17            |
+| AA contrast, focus ring, 44px, 16px, headings, landmarks, skip link, `lang`                                                                                                         | 4, 6, 17                         |
+| No horizontal scroll at 375px                                                                                                                                                       | 17                               |
+| netlify.toml pnpm, no SPA redirect, HSTS, Permissions-Policy                                                                                                                        | 3                                |
+| `sitemap.ts`, `robots.ts` replacing static files                                                                                                                                    | 2, 15                            |
+| Metadata, OG 1200×630 by script, Twitter card                                                                                                                                       | 15                               |
+| JSON-LD Organization/WebSite/FAQPage, no SoftwareApplication                                                                                                                        | 15                               |
+| Scripts `test`, `typecheck`, `lhci`                                                                                                                                                 | 1, 17                            |
+| `.claude/CLAUDE.md` and agents pnpm                                                                                                                                                 | 18                               |
+| Vitest: form validation, fetch success/error, persona toggle, phone mask, env URLs, JSON-LD                                                                                         | 1, 9, 11, 15                     |
+| Coverage >90% on 4 metrics, locked                                                                                                                                                  | 17                               |
+| Forbidden-terms scan of exported HTML                                                                                                                                               | 2 (source), 17 (HTML)            |
 
 **Placeholder scan:** the only literal left for the implementer to fill is the measured `gzipBytes` in Part 2 Step 6 (a runtime measurement, with the exact command). Part 13 names a fallback if the WASM filename differs. No TBD/TODO.
 

@@ -22,7 +22,9 @@ describe("isLegalIdentityComplete", () => {
 
 describe("hasFooterLegalLine", () => {
   it("is true with company name, CNPJ, city and state even without contact or DPO", () => {
-    expect(hasFooterLegalLine({ ...complete, contactEmail: "", dataProtectionOfficer: "" })).toBe(true);
+    expect(hasFooterLegalLine({ ...complete, contactEmail: "", dataProtectionOfficer: "" })).toBe(
+      true
+    );
   });
 
   it("is false while the company name, CNPJ, city or state is blank", () => {

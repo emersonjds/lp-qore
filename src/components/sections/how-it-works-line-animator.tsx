@@ -6,7 +6,12 @@ import { prefersReducedMotion } from "@/lib/motion-preferences";
 const STEP_DURATION_MS = 800;
 const SECTION_VISIBLE_MARGIN = "0px 0px -40% 0px";
 
-const progressStopAt = (track: HTMLElement, badge: HTMLElement, step: number, stepCount: number): number => {
+const progressStopAt = (
+  track: HTMLElement,
+  badge: HTMLElement,
+  step: number,
+  stepCount: number
+): number => {
   const line = track.getBoundingClientRect();
   const target = badge.getBoundingClientRect();
   if (line.width === 0) return step / (stepCount - 1);
@@ -40,7 +45,7 @@ export const HowItWorksLineAnimator = ({ sectionId }: HowItWorksLineAnimatorProp
         const nextStop = progressStopAt(track, badge, index + 1, badges.length);
         const animation = progress.animate(
           [{ transform: `scaleX(${currentStop})` }, { transform: `scaleX(${nextStop})` }],
-          { duration: STEP_DURATION_MS, easing: "ease-in-out", fill: "forwards" },
+          { duration: STEP_DURATION_MS, easing: "ease-in-out", fill: "forwards" }
         );
         animations.push(animation);
         await animation.finished;
@@ -56,7 +61,7 @@ export const HowItWorksLineAnimator = ({ sectionId }: HowItWorksLineAnimatorProp
         observer.disconnect();
         void play();
       },
-      { rootMargin: SECTION_VISIBLE_MARGIN },
+      { rootMargin: SECTION_VISIBLE_MARGIN }
     );
     observer.observe(marker);
 
@@ -67,5 +72,12 @@ export const HowItWorksLineAnimator = ({ sectionId }: HowItWorksLineAnimatorProp
     };
   }, [sectionId]);
 
-  return <span ref={markerRef} data-line-marker aria-hidden="true" className="pointer-events-none absolute inset-0" />;
+  return (
+    <span
+      ref={markerRef}
+      data-line-marker
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
+    />
+  );
 };

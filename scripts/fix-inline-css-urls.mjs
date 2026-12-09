@@ -7,7 +7,9 @@ const STYLE_BLOCK = /<style\b[^>]*>[\s\S]*?<\/style>/g;
 const OUT_DIRECTORY = join(process.cwd(), "out");
 
 export const rewriteInlineCssUrls = (html) =>
-  html.replace(STYLE_BLOCK, (block) => block.replace(RELATIVE_MEDIA_URL, "url(/_next/static/media/"));
+  html.replace(STYLE_BLOCK, (block) =>
+    block.replace(RELATIVE_MEDIA_URL, "url(/_next/static/media/")
+  );
 
 const htmlFiles = readdirSync(OUT_DIRECTORY, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))

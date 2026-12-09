@@ -38,7 +38,9 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
     const tour = tourRef.current;
     if (!tour || !isAutoplayAllowed) return;
 
-    const observer = new IntersectionObserver(([entry]) => setIsOnScreen(entry?.isIntersecting ?? false));
+    const observer = new IntersectionObserver(([entry]) =>
+      setIsOnScreen(entry?.isIntersecting ?? false)
+    );
     observer.observe(tour);
     const handleVisibilityChange = () => setIsPageVisible(document.visibilityState === "visible");
     document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -53,7 +55,10 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
   const selectByVisitor = (index: number) => {
     setIsHeldByVisitor(true);
     clearTimeout(resumeTimeoutRef.current);
-    resumeTimeoutRef.current = setTimeout(() => setIsHeldByVisitor(false), RESUME_AFTER_MILLISECONDS);
+    resumeTimeoutRef.current = setTimeout(
+      () => setIsHeldByVisitor(false),
+      RESUME_AFTER_MILLISECONDS
+    );
     setActiveIndex((index + tabs.length) % tabs.length);
   };
 
@@ -67,7 +72,11 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
     const touch = event.changedTouches[0];
     if (!start || !touch) return;
     const distanceX = touch.clientX - start.x;
-    if (Math.abs(distanceX) < SWIPE_DISTANCE || Math.abs(distanceX) < Math.abs(touch.clientY - start.y)) return;
+    if (
+      Math.abs(distanceX) < SWIPE_DISTANCE ||
+      Math.abs(distanceX) < Math.abs(touch.clientY - start.y)
+    )
+      return;
     selectByVisitor(Math.min(tabs.length - 1, Math.max(0, activeIndex + (distanceX < 0 ? 1 : -1))));
   };
 
@@ -89,10 +98,7 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
   const isProgressRunning = Boolean(isOnScreen) && isPageVisible && !isHovered && !isFocused;
 
   return (
-    <div
-      ref={tourRef}
-      data-platform-tour
-    >
+    <div ref={tourRef} data-platform-tour>
       <div
         role="tablist"
         aria-label={accessibleLabels.platformScreens}
@@ -100,7 +106,10 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
         onPointerLeave={() => setIsHovered(false)}
         onFocus={(event) => setIsFocused(event.target.matches(":focus-visible"))}
         onBlur={() => setIsFocused(false)}
-        className={cn("-mx-4 flex gap-2 overflow-x-auto px-4 pb-4 md:mx-0 md:px-0", !isEnhanced && "hidden")}
+        className={cn(
+          "-mx-4 flex gap-2 overflow-x-auto px-4 pb-4 md:mx-0 md:px-0",
+          !isEnhanced && "hidden"
+        )}
       >
         {tabs.map((tab, index) => (
           <button
@@ -118,7 +127,9 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
               "relative min-h-11 shrink-0 rounded-md px-4 py-2 text-label-md shadow-sm",
-              index === activeIndex ? "bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-surface-container",
+              index === activeIndex
+                ? "bg-primary text-primary-foreground"
+                : "bg-card text-foreground hover:bg-surface-container"
             )}
           >
             {tab.label}
@@ -129,7 +140,7 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
                 data-tab-progress
                 onAnimationEnd={() => setActiveIndex((current) => (current + 1) % tabs.length)}
                 style={{ animationPlayState: isProgressRunning ? "running" : "paused" }}
-                className="animate-tab-progress absolute inset-x-1 -bottom-2 h-[3px] origin-left rounded-full bg-primary"
+                className="absolute inset-x-1 -bottom-2 h-[3px] origin-left animate-tab-progress rounded-full bg-primary"
               />
             )}
           </button>
@@ -155,10 +166,12 @@ export const PlatformTourTabs = ({ tabs }: PlatformTourTabsProps) => {
               className={cn(
                 "min-w-0 transition-[translate] duration-500 ease-out motion-reduce:transition-none",
                 isEnhanced && "col-start-1 row-start-1",
-                isEnhanced && !isActive && "pointer-events-none translate-y-3 opacity-0",
+                isEnhanced && !isActive && "pointer-events-none translate-y-3 opacity-0"
               )}
             >
-              {!isEnhanced && <p className="mb-3 font-display text-title-md text-foreground">{tab.label}</p>}
+              {!isEnhanced && (
+                <p className="mb-3 font-display text-title-md text-foreground">{tab.label}</p>
+              )}
               <Screen key={isActive ? "active" : "idle"} label={tab.label} />
             </div>
           );

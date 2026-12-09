@@ -11,7 +11,10 @@ interface FooterProps {
   legal?: LegalIdentity;
 }
 
-export const Footer = ({ year = new Date().getFullYear(), legal = siteConfig.legal }: FooterProps) => (
+export const Footer = ({
+  year = new Date().getFullYear(),
+  legal = siteConfig.legal,
+}: FooterProps) => (
   <footer className="bg-surface-low">
     <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
       <div className="flex flex-col gap-2">

@@ -32,7 +32,11 @@ const writeHeadersFile = (outDirectory) => {
   const htmlDocuments = readdirSync(outDirectory, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
     .map((entry) => readFileSync(join(entry.parentPath, entry.name), "utf8"));
-  writeFileSync(join(outDirectory, "_headers"), `/*\n  Content-Security-Policy: ${buildContentSecurityPolicy(htmlDocuments)}\n`);
+  writeFileSync(
+    join(outDirectory, "_headers"),
+    `/*\n  Content-Security-Policy: ${buildContentSecurityPolicy(htmlDocuments)}\n`
+  );
 };
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) writeHeadersFile(join(process.cwd(), "out"));
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href)
+  writeHeadersFile(join(process.cwd(), "out"));

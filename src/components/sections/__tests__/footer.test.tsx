@@ -33,13 +33,22 @@ describe("Footer", () => {
   });
 
   it("shows the legal line with only company name, CNPJ, city and state filled", () => {
-    render(<Footer year={2026} legal={{ ...completeLegal, contactEmail: "", dataProtectionOfficer: "" }} />);
-    expect(screen.getByText("Razão Social de Teste · CNPJ CNPJ-DE-TESTE · Cidade de Teste/SP")).toBeInTheDocument();
+    render(
+      <Footer
+        year={2026}
+        legal={{ ...completeLegal, contactEmail: "", dataProtectionOfficer: "" }}
+      />
+    );
+    expect(
+      screen.getByText("Razão Social de Teste · CNPJ CNPJ-DE-TESTE · Cidade de Teste/SP")
+    ).toBeInTheDocument();
   });
 
   it("shows the company name, CNPJ and city once the legal data is complete", () => {
     render(<Footer year={2026} legal={completeLegal} />);
-    expect(screen.getByText("Razão Social de Teste · CNPJ CNPJ-DE-TESTE · Cidade de Teste/SP")).toBeInTheDocument();
+    expect(
+      screen.getByText("Razão Social de Teste · CNPJ CNPJ-DE-TESTE · Cidade de Teste/SP")
+    ).toBeInTheDocument();
   });
 
   it("sits on the Stitch surface-low band", () => {
@@ -50,7 +59,9 @@ describe("Footer", () => {
   it("links only to real destinations", () => {
     render(<Footer year={2026} />);
     const navigation = screen.getByRole("navigation", { name: "Rodapé" });
-    const hrefs = within(navigation).getAllByRole("link").map((link) => link.getAttribute("href"));
+    const hrefs = within(navigation)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual([
       "/#radar",
       "/#como-funciona",

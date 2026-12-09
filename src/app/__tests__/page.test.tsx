@@ -9,7 +9,9 @@ const MASCULINE_BRAND = /\b(o|ao|do|no|pelo) Qore\b/i;
 describe("HomePage", () => {
   it("keeps the home to seven sections: hook, radar, flow, platform, audience, FAQ and contact", () => {
     const { container } = render(<HomePage />);
-    const sectionIds = [...container.querySelectorAll("main > section[id]")].map((section) => section.id);
+    const sectionIds = [...container.querySelectorAll("main > section[id]")].map(
+      (section) => section.id
+    );
     expect(sectionIds).toEqual([
       "inicio",
       "radar",
@@ -47,7 +49,7 @@ describe("brand gender", () => {
   it.each([
     ["home", HomePage],
     ["privacy", PrivacyPage],
-  ])("always calls the brand \"a Qore\" on the %s page", (_page, Page) => {
+  ])('always calls the brand "a Qore" on the %s page', (_page, Page) => {
     const { container } = render(<Page />);
     expect(container.innerHTML).not.toMatch(MASCULINE_BRAND);
   });

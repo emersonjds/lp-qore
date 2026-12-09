@@ -5,9 +5,13 @@ import { Contact } from "../contact";
 describe("Contact", () => {
   it("positions the section with the approved heading and lead", () => {
     render(<Contact />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Veja as licitações abertas para o seu CNPJ");
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Veja as licitações abertas para o seu CNPJ"
+    );
     expect(
-      screen.getByText("Conte o porte da empresa e quantas licitações disputa por mês. A equipe da Qore retorna com uma demonstração no seu cenário."),
+      screen.getByText(
+        "Conte o porte da empresa e quantas licitações disputa por mês. A equipe da Qore retorna com uma demonstração no seu cenário."
+      )
     ).toBeInTheDocument();
   });
 

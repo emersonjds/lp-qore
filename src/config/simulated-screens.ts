@@ -5,7 +5,8 @@ export const editalSplitView = {
   document: {
     title: "Documento original (PDF)",
     pageIndicator: "Pág. 12 de 84",
-    before: "...4.1 DA QUALIFICAÇÃO ECONÔMICA. O balanço patrimonial deverá ser apresentado na forma da lei...",
+    before:
+      "...4.1 DA QUALIFICAÇÃO ECONÔMICA. O balanço patrimonial deverá ser apresentado na forma da lei...",
     clauseNumber: "4.2.",
     clause:
       "Exigência de responsável técnico com registro no CREA ativo e certidão de acervo técnico (CAT) compatível em obras hospitalares.",
@@ -53,7 +54,12 @@ export const managerOverviewScreen = {
   kpis: [
     { label: "Licitações no radar", value: "42", note: "+6 esta semana", isHighlighted: false },
     { label: "Em análise técnica", value: "8", note: "3 com sessão próxima", isHighlighted: false },
-    { label: "Propostas enviadas", value: "14", note: "Aguardando homologação", isHighlighted: true },
+    {
+      label: "Propostas enviadas",
+      value: "14",
+      note: "Aguardando homologação",
+      isHighlighted: true,
+    },
   ],
   modalitiesTitle: "Distribuição por modalidade",
   modalities: [
@@ -137,7 +143,8 @@ export const pricingScreen = {
     { label: "Margem operacional líquida", value: "14,8%", isHighlighted: false },
   ],
   verdictTitle: "Nenhum sinal de preço inexequível",
-  verdict: "O desconto de 23% fica dentro da faixa de referência do edital. A decisão sobre o preço final é da sua equipe.",
+  verdict:
+    "O desconto de 23% fica dentro da faixa de referência do edital. A decisão sobre o preço final é da sua equipe.",
 } as const;
 
 export const calendarScreen = {
@@ -145,10 +152,30 @@ export const calendarScreen = {
   title: "Linha do tempo do pregão",
   description: "Avisos antes de cada prazo de impugnação, esclarecimento e sessão.",
   milestones: [
-    { step: "1. Impugnação", date: "12/03", note: "Até 3 dias úteis antes da abertura da sessão.", tone: "alert" },
-    { step: "2. Pedido de esclarecimento", date: "13/03", note: "Enviado pelo portal eletrônico do órgão.", tone: "neutral" },
-    { step: "3. Envio da proposta", date: "17/03", note: "Documentos e planilha de custos anexados.", tone: "primary" },
-    { step: "4. Abertura dos lances", date: "18/03", note: "Sessão pública às 09h00 na BEC/SP.", tone: "session" },
+    {
+      step: "1. Impugnação",
+      date: "12/03",
+      note: "Até 3 dias úteis antes da abertura da sessão.",
+      tone: "alert",
+    },
+    {
+      step: "2. Pedido de esclarecimento",
+      date: "13/03",
+      note: "Enviado pelo portal eletrônico do órgão.",
+      tone: "neutral",
+    },
+    {
+      step: "3. Envio da proposta",
+      date: "17/03",
+      note: "Documentos e planilha de custos anexados.",
+      tone: "primary",
+    },
+    {
+      step: "4. Abertura dos lances",
+      date: "18/03",
+      note: "Sessão pública às 09h00 na BEC/SP.",
+      tone: "session",
+    },
   ],
 } as const;
 

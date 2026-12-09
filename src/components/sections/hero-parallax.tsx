@@ -16,7 +16,8 @@ export const HeroParallax = ({ children }: HeroParallaxProps) => {
   useEffect(() => {
     const frame = frameRef.current;
     const section = frame?.closest("section");
-    if (!frame || !section || prefersReducedMotion() || !isDesktopViewport() || !hasFinePointer()) return;
+    if (!frame || !section || prefersReducedMotion() || !isDesktopViewport() || !hasFinePointer())
+      return;
 
     let requestId = 0;
     const handlePointerMove = (event: PointerEvent) => {
@@ -44,7 +45,10 @@ export const HeroParallax = ({ children }: HeroParallaxProps) => {
   }, []);
 
   return (
-    <div ref={frameRef} className="transition-transform duration-300 ease-out will-change-transform">
+    <div
+      ref={frameRef}
+      className="transition-transform duration-300 ease-out will-change-transform"
+    >
       {children}
     </div>
   );

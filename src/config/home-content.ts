@@ -1,14 +1,5 @@
-import {
-  Briefcase,
-  Building2,
-  Users,
-  ShieldCheck,
-} from "lucide-react";
-import type {
-  HowItWorksStep,
-  IconCard,
-  PlatformTab,
-} from "@/types";
+import { Briefcase, Building2, Users, ShieldCheck } from "lucide-react";
+import type { HowItWorksStep, IconCard, PlatformTab } from "@/types";
 
 export const heroContent = {
   eyebrow: "Para quem vende ao governo",
@@ -22,9 +13,7 @@ export const heroContent = {
     "Proposta cerca de 80% pronta, com sua marca",
     "Certidões com aviso antes de vencer",
   ],
-  trustPoints: [
-    { icon: ShieldCheck, label: "Alinhado à Lei 14.133/2021" },
-  ],
+  trustPoints: [{ icon: ShieldCheck, label: "Alinhado à Lei 14.133/2021" }],
   primaryAction: "Agendar demonstração",
   secondaryAction: "Ver a plataforma",
 } as const;
@@ -43,12 +32,14 @@ export const howItWorksContent: {
     {
       number: "01",
       title: "Informe o CNPJ",
-      description: "A partir do CNPJ, a Qore identifica o que a sua empresa fornece e monta o perfil de busca.",
+      description:
+        "A partir do CNPJ, a Qore identifica o que a sua empresa fornece e monta o perfil de busca.",
     },
     {
       number: "02",
       title: "Receba o radar",
-      description: "Você recebe as licitações abertas em órgãos de São Paulo que combinam com o que a sua empresa vende.",
+      description:
+        "Você recebe as licitações abertas em órgãos de São Paulo que combinam com o que a sua empresa vende.",
     },
     {
       number: "03",
@@ -62,7 +53,8 @@ export const howItWorksContent: {
 export const platformContent = {
   eyebrow: "Recursos e módulos",
   title: "Uma tela para cada etapa da licitação",
-  description: "Painel do gestor, radar, resumo com IA, precificação e calendário, todos com os mesmos dados da empresa.",
+  description:
+    "Painel do gestor, radar, resumo com IA, precificação e calendário, todos com os mesmos dados da empresa.",
 } as const;
 
 export const platformTabs: readonly PlatformTab[] = [
@@ -100,7 +92,8 @@ export const audienceContent: {
     {
       icon: Users,
       title: "Equipes de licitação",
-      description: "Analista e gestor com visões próprias, aprovação de propostas e prazos da equipe em um painel.",
+      description:
+        "Analista e gestor com visões próprias, aprovação de propostas e prazos da equipe em um painel.",
     },
   ],
   actionLabel: "Falar com um especialista sobre o meu caso",
@@ -117,4 +110,3 @@ export const contactContent = {
     "Proposta cerca de 80% pronta desde a primeira licitação",
   ],
 } as const;
-

@@ -20,7 +20,8 @@ export type RadarResult =
   | { status: "found"; company: RadarCompany; openInState: number | null; matches: OpenTender[] }
   | { status: "error"; message: string };
 
-type CompanyLookup = { status: "found"; company: RadarCompany } | { status: "error"; message: string };
+type CompanyLookup =
+  { status: "found"; company: RadarCompany } | { status: "error"; message: string };
 
 export interface RadarLead {
   name: string;
@@ -31,8 +32,10 @@ export interface RadarLead {
 }
 
 export const RADAR_FORM_NAME = "radar";
-export const RADAR_NOT_FOUND_ERROR = "Não encontramos esse CNPJ na Receita Federal. Confira os números e tente de novo.";
-export const RADAR_LOOKUP_ERROR = "Não conseguimos consultar agora. Tente de novo em alguns minutos.";
+export const RADAR_NOT_FOUND_ERROR =
+  "Não encontramos esse CNPJ na Receita Federal. Confira os números e tente de novo.";
+export const RADAR_LOOKUP_ERROR =
+  "Não conseguimos consultar agora. Tente de novo em alguns minutos.";
 
 const COMPANY_ENDPOINT = "https://brasilapi.com.br/api/cnpj/v1/";
 const OPEN_TENDERS_ENDPOINT = "https://pncp.gov.br/api/consulta/v1/contratacoes/proposta";
@@ -68,7 +71,8 @@ type Fetcher = (url: string) => Promise<Response>;
 const normalizeText = (value: string): string =>
   value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
 
 const readString = (record: Record<string, unknown>, key: string): string => {
   const value = record[key];
@@ -80,7 +84,10 @@ export const extractActivityKeywords = (activity: string): string[] =>
     .split(/[^a-z]+/)
     .filter((word) => word.length >= MIN_KEYWORD_LENGTH && !GENERIC_ACTIVITY_WORDS.has(word));
 
-export const matchOpenTenders = (tenders: readonly OpenTender[], keywords: readonly string[]): OpenTender[] => {
+export const matchOpenTenders = (
+  tenders: readonly OpenTender[],
+  keywords: readonly string[]
+): OpenTender[] => {
   const stems = keywords.map((keyword) => keyword.slice(0, STEM_LENGTH));
   if (stems.length === 0) return [];
   return tenders.filter((tender) => {
@@ -89,7 +96,10 @@ export const matchOpenTenders = (tenders: readonly OpenTender[], keywords: reado
   });
 };
 
-export const lookupCompany = async (cnpj: string, fetcher: Fetcher = fetch): Promise<CompanyLookup> => {
+export const lookupCompany = async (
+  cnpj: string,
+  fetcher: Fetcher = fetch
+): Promise<CompanyLookup> => {
   try {
     const response = await fetcher(`${COMPANY_ENDPOINT}${extractCnpjDigits(cnpj)}`);
     if (response.status === 404) return { status: "error", message: RADAR_NOT_FOUND_ERROR };
@@ -101,7 +111,12 @@ export const lookupCompany = async (cnpj: string, fetcher: Fetcher = fetch): Pro
     if (!name || !activity) return { status: "error", message: RADAR_LOOKUP_ERROR };
     return {
       status: "found",
-      company: { name, activity, city: readString(body, "municipio"), state: readString(body, "uf") },
+      company: {
+        name,
+        activity,
+        city: readString(body, "municipio"),
+        state: readString(body, "uf"),
+      },
     };
   } catch {
     return { status: "error", message: RADAR_LOOKUP_ERROR };
@@ -141,20 +156,30 @@ interface TenderPage {
   tenders: OpenTender[];
 }
 
-const fetchTenderPage = async (page: number, now: Date, fetcher: Fetcher): Promise<TenderPage | null> => {
+const fetchTenderPage = async (
+  page: number,
+  now: Date,
+  fetcher: Fetcher
+): Promise<TenderPage | null> => {
   try {
     const response = await fetcher(buildOpenTendersUrl(page, now));
     if (!response.ok) return null;
     const body: unknown = await response.json();
     if (!isRecord(body) || !Array.isArray(body.data)) return null;
-    const tenders = body.data.map(toOpenTender).filter((tender): tender is OpenTender => tender !== null);
+    const tenders = body.data
+      .map(toOpenTender)
+      .filter((tender): tender is OpenTender => tender !== null);
     return { total: typeof body.totalRegistros === "number" ? body.totalRegistros : null, tenders };
   } catch {
     return null;
   }
 };
 
-export const runRadar = async (cnpj: string, fetcher: Fetcher = fetch, now: Date = new Date()): Promise<RadarResult> => {
+export const runRadar = async (
+  cnpj: string,
+  fetcher: Fetcher = fetch,
+  now: Date = new Date()
+): Promise<RadarResult> => {
   const pageNumbers = Array.from({ length: PAGES_TO_SCAN }, (_, index) => index + 1);
   const [lookup, ...pages] = await Promise.all([
     lookupCompany(cnpj, fetcher),
@@ -194,7 +219,9 @@ export type RadarLeadErrors = Partial<Record<keyof RadarLeadValues, string>>;
 export const validateRadarLead = (values: RadarLeadValues): RadarLeadErrors => {
   const errors: RadarLeadErrors = {};
   if (values.name.trim().length < 2) errors.name = "Informe seu nome.";
-  if (!isValidEmail(values.email)) errors.email = "Informe um e-mail válido, como nome@empresa.com.br.";
-  if (!values.consent) errors.consent = "Para enviar, autorize o uso dos seus dados para este contato.";
+  if (!isValidEmail(values.email))
+    errors.email = "Informe um e-mail válido, como nome@empresa.com.br.";
+  if (!values.consent)
+    errors.consent = "Para enviar, autorize o uso dos seus dados para este contato.";
   return errors;
 };

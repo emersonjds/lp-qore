@@ -15,7 +15,8 @@ const tourOf = (container: HTMLElement) => {
 const setOnScreen = (container: HTMLElement, isOnScreen: boolean) =>
   act(() => IntersectionObserverMock.trigger(tourOf(container), isOnScreen));
 
-const progress = (container: HTMLElement) => container.querySelector<HTMLElement>("[data-tab-progress]");
+const progress = (container: HTMLElement) =>
+  container.querySelector<HTMLElement>("[data-tab-progress]");
 
 const finishProgress = (container: HTMLElement) => {
   const bar = progress(container);
@@ -23,7 +24,9 @@ const finishProgress = (container: HTMLElement) => {
   fireEvent.animationEnd(bar);
 };
 
-const selectedTab = () => screen.getAllByRole("tab").find((tab) => tab.getAttribute("aria-selected") === "true")?.textContent;
+const selectedTab = () =>
+  screen.getAllByRole("tab").find((tab) => tab.getAttribute("aria-selected") === "true")
+    ?.textContent;
 
 const clickWithMouse = (tab: HTMLElement) => {
   fireEvent.pointerDown(tab);
@@ -50,7 +53,12 @@ describe("PlatformTourTabs auto-advance", () => {
     expect(progress(container)?.closest("[role=tab]")).toHaveTextContent("Painel do gestor");
     finishProgress(container);
     expect(selectedTab()).toBe("Radar de oportunidades");
-    ["Resumo do edital com IA", "Precificação inteligente", "Calendário de prazos", "Painel do gestor"].forEach((label) => {
+    [
+      "Resumo do edital com IA",
+      "Precificação inteligente",
+      "Calendário de prazos",
+      "Painel do gestor",
+    ].forEach((label) => {
       finishProgress(container);
       expect(selectedTab()).toBe(label);
     });
@@ -61,7 +69,13 @@ describe("PlatformTourTabs auto-advance", () => {
     const { container } = render(<PlatformTourTabs tabs={platformTabs} />);
     setOnScreen(container, true);
     const bar = progress(container);
-    expect(bar).toHaveClass("animate-tab-progress", "h-[3px]", "bg-primary", "origin-left", "-bottom-2");
+    expect(bar).toHaveClass(
+      "animate-tab-progress",
+      "h-[3px]",
+      "bg-primary",
+      "origin-left",
+      "-bottom-2"
+    );
     expect(bar?.closest("[role=tab]")).not.toHaveClass("overflow-hidden");
   });
 
@@ -77,7 +91,10 @@ describe("PlatformTourTabs auto-advance", () => {
     expect(managerPanel.className).not.toMatch(/transition-\[[^\]]*opacity/);
     expect(managerPanel.className).not.toMatch(/visibility|invisible/);
     expect(managerPanel).toHaveAttribute("inert");
-    expect(screen.getByRole("tabpanel", { name: "Radar de oportunidades" })).not.toHaveClass("opacity-0", "translate-y-3");
+    expect(screen.getByRole("tabpanel", { name: "Radar de oportunidades" })).not.toHaveClass(
+      "opacity-0",
+      "translate-y-3"
+    );
     platformTabs.slice(1).forEach(() => finishProgress(container));
     expect(managerPanel).toHaveAttribute("data-screen-active");
     const replayedCounter = managerPanel.querySelector("[data-count-up]");

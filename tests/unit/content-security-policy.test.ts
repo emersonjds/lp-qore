@@ -10,7 +10,7 @@ const directivesOf = (policy: string) =>
     policy.split(";").map((directive) => {
       const [name = "", ...sources] = directive.trim().split(/\s+/);
       return [name, sources] as const;
-    }),
+    })
   );
 
 describe("buildContentSecurityPolicy", () => {
@@ -22,7 +22,11 @@ describe("buildContentSecurityPolicy", () => {
 
   it("allows exactly the inline scripts of every page by hash, with no unsafe-inline for scripts", () => {
     const scriptSources = directivesOf(buildContentSecurityPolicy(pages)).get("script-src");
-    expect(scriptSources).toEqual(["'self'", sha256("self.__next_f.push([1])"), sha256("self.__next_f.push([2])")]);
+    expect(scriptSources).toEqual([
+      "'self'",
+      sha256("self.__next_f.push([1])"),
+      sha256("self.__next_f.push([2])"),
+    ]);
   });
 
   it("keeps the rest of the policy scoped to what the page loads", () => {
@@ -31,7 +35,11 @@ describe("buildContentSecurityPolicy", () => {
     expect(directives.get("style-src")).toEqual(["'self'", "'unsafe-inline'"]);
     expect(directives.get("font-src")).toEqual(["'self'"]);
     expect(directives.get("img-src")).toEqual(["'self'", "data:"]);
-    expect(directives.get("connect-src")).toEqual(["'self'", "https://brasilapi.com.br", "https://pncp.gov.br"]);
+    expect(directives.get("connect-src")).toEqual([
+      "'self'",
+      "https://brasilapi.com.br",
+      "https://pncp.gov.br",
+    ]);
     expect(directives.get("form-action")).toEqual(["'self'"]);
     expect(directives.get("frame-ancestors")).toEqual(["'none'"]);
     expect(directives.get("base-uri")).toEqual(["'self'"]);

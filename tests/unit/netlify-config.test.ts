@@ -17,7 +17,7 @@ describe("netlify.toml", () => {
 
   it("sends HSTS", () => {
     expect(netlifyConfig).toContain(
-      'Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"',
+      'Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"'
     );
   });
 
