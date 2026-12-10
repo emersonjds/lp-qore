@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ACCESS_FORM_FIELDS,
   ACCESS_FORM_NAME,
   buildSigninUrl,
   buildSignupUrl,
@@ -79,6 +80,7 @@ describe("encodeAccessLead", () => {
       email: "ana@empresa.com.br",
       tender_id: TENDER_ID,
       tender_object: "'=HYPERLINK(1)",
+      cnpj: "",
       consent: "sim",
       "bot-field": "",
     });
@@ -89,5 +91,22 @@ describe("encodeAccessLead", () => {
     const body = new URLSearchParams(encodeAccessLead({ email: "ana@empresa.com.br" }));
     expect(body.get("tender_id")).toBe("");
     expect(body.get("tender_object")).toBe("");
+  });
+});
+
+describe("CNPJ carry", () => {
+  it("adds the CNPJ to the signup fragment, never to next", () => {
+    expect(
+      buildSignupUrl("https://app.qore.com.br", undefined, "ana@empresa.com.br", "12ABC34501DE35")
+    ).toBe("https://app.qore.com.br/signup#email=ana%40empresa.com.br&cnpj=12ABC34501DE35");
+  });
+
+  it("declares and sends the cnpj field of the acesso form", () => {
+    expect(ACCESS_FORM_FIELDS).toContain("cnpj");
+    const body = new URLSearchParams(
+      encodeAccessLead({ email: "ana@empresa.com.br", cnpj: "11222333000181" })
+    );
+    expect(body.get("cnpj")).toBe("11222333000181");
+    expect(body.get("tender_id")).toBe("");
   });
 });
