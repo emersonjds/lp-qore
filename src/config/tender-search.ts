@@ -125,3 +125,9 @@ export const gateCopy = {
     offline: "Você está sem conexão. Confira a internet e tente de novo.",
   },
 } as const;
+
+export const tenderPageMetadata = {
+  title: "Edital",
+  description:
+    "Detalhes do edital, órgão, valor e prazo para propostas. Acompanhe este edital na Qore.",
+} as const;
