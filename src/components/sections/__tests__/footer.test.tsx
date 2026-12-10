@@ -1,9 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { LegalIdentity } from "@/types";
 import { Footer } from "../footer";
 
-const emptyLegal: LegalIdentity = {
+const emptyLegal = {
   companyName: "",
   taxId: "",
   city: "",
@@ -12,64 +11,48 @@ const emptyLegal: LegalIdentity = {
   dataProtectionOfficer: "",
 };
 
-const completeLegal: LegalIdentity = {
-  companyName: "Razão Social de Teste",
-  taxId: "CNPJ-DE-TESTE",
-  city: "Cidade de Teste",
-  state: "SP",
-  contactEmail: "contato@example.com",
-  dataProtectionOfficer: "Encarregado de Teste",
-};
-
 describe("Footer", () => {
-  it("shows the copyright for the given year", () => {
-    render(<Footer year={2026} />);
-    expect(screen.getByText("© 2026 Qore. Todos os direitos reservados.")).toBeInTheDocument();
+  it("links to contact and privacy and states the coverage", () => {
+    render(<Footer year={2026} legal={emptyLegal} />);
+    expect(screen.getByRole("link", { name: "Falar com a gente" })).toHaveAttribute(
+      "href",
+      "/contato/"
+    );
+    expect(screen.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute(
+      "href",
+      "/privacidade/"
+    );
+    expect(screen.getByText("Editais abertos em SP, em um só lugar.")).toBeInTheDocument();
+    expect(screen.getByText("Cobertura: estado de São Paulo.")).toBeInTheDocument();
+    expect(screen.getByText(/© 2026 Qore/)).toBeInTheDocument();
+    expect(screen.queryByText(/CNPJ/)).not.toBeInTheDocument();
   });
 
-  it("shows no legal line while the company data is not filled in", () => {
-    const { container } = render(<Footer year={2026} legal={emptyLegal} />);
-    expect(container.textContent).not.toMatch(/CNPJ/);
-  });
-
-  it("shows the legal line with only company name, CNPJ, city and state filled", () => {
+  it("prints the legal line once the company is set", () => {
     render(
       <Footer
         year={2026}
-        legal={{ ...completeLegal, contactEmail: "", dataProtectionOfficer: "" }}
+        legal={{
+          ...emptyLegal,
+          companyName: "Qore Ltda",
+          taxId: "12.345.678/0001-90",
+          city: "São Paulo",
+          state: "SP",
+        }}
       />
     );
     expect(
-      screen.getByText("Razão Social de Teste · CNPJ CNPJ-DE-TESTE · Cidade de Teste/SP")
+      screen.getByText("Qore Ltda · CNPJ 12.345.678/0001-90 · São Paulo/SP")
     ).toBeInTheDocument();
   });
 
-  it("shows the company name, CNPJ and city once the legal data is complete", () => {
-    render(<Footer year={2026} legal={completeLegal} />);
-    expect(
-      screen.getByText("Razão Social de Teste · CNPJ CNPJ-DE-TESTE · Cidade de Teste/SP")
-    ).toBeInTheDocument();
-  });
-
-  it("sits on the Stitch surface-low band", () => {
-    const { container } = render(<Footer year={2026} />);
-    expect(container.querySelector("footer")).toHaveClass("bg-surface-low");
-  });
-
-  it("links only to real destinations", () => {
-    render(<Footer year={2026} />);
-    const navigation = screen.getByRole("navigation", { name: "Rodapé" });
-    const hrefs = within(navigation)
-      .getAllByRole("link")
-      .map((link) => link.getAttribute("href"));
-    expect(hrefs).toEqual([
-      "/#radar",
-      "/#como-funciona",
-      "/#plataforma",
-      "/#para-quem-e",
-      "/#faq",
-      "/#contato",
-      "/privacidade",
-    ]);
+  it("ships the hidden acesso form for Netlify to detect at build time", () => {
+    const { container } = render(<Footer year={2026} legal={emptyLegal} />);
+    const form = container.querySelector('form[name="acesso"]');
+    expect(form).toHaveAttribute("data-netlify", "true");
+    expect(form).toHaveAttribute("netlify-honeypot", "bot-field");
+    expect(form).toHaveAttribute("hidden");
+    const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
+    expect(fields).toEqual(["email", "tender_id", "tender_object", "consent", "bot-field"]);
   });
 });
