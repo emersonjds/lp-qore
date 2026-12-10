@@ -61,14 +61,12 @@ describe("rendered landing page", () => {
     });
     const page = await context.newPage();
     await page.goto(baseUrl);
-    await expect(page.getByText("Resumo Inteligente Qore").first().isVisible()).resolves.toBe(true);
-    await expect(page.locator("#plataforma figure").count()).resolves.toBe(5);
-    await expect(
-      page.getByRole("button", { name: "Ver licitações abertas" }).isVisible()
-    ).resolves.toBe(true);
-    await expect(
-      page.getByRole("button", { name: "Solicitar demonstração" }).isVisible()
-    ).resolves.toBe(true);
+    await expect(page.getByRole("heading", { level: 1 }).isVisible()).resolves.toBe(true);
+    await expect(page.getByRole("searchbox").isVisible()).resolves.toBe(true);
+    await expect(page.getByRole("button", { name: "Buscar editais" }).isVisible()).resolves.toBe(
+      true
+    );
+    await expect(page.locator("#faq details").count()).resolves.toBe(5);
     await context.close();
   });
 
@@ -80,20 +78,37 @@ describe("rendered landing page", () => {
       if (message.type() === "error") errors.push(message.text());
     });
     await page.goto(baseUrl);
-    await page.getByRole("tab").first().waitFor({ state: "visible", timeout: 10_000 });
+    await page.getByRole("searchbox").fill("ab");
+    await page.getByRole("button", { name: "Buscar editais" }).click();
+    await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
     expect(errors).toEqual([]);
     await page.close();
   });
 
-  it("opens the mobile menu on demand", async () => {
+  it("opens the access gate on demand", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
-    await page.getByRole("tab").first().waitFor({ state: "attached", timeout: 10_000 });
-    await page.getByRole("button", { name: "Abrir menu" }).click();
+    await page.getByRole("searchbox").fill("ab");
+    await page.getByRole("button", { name: "Buscar editais" }).click();
+    await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
+    await page.getByRole("button", { name: "Receber acesso" }).first().click();
     await page
-      .getByRole("dialog")
-      .getByRole("link", { name: "Como funciona" })
+      .getByRole("dialog", { name: "Receba o acesso com este edital" })
+      .getByLabel("E-mail")
       .waitFor({ state: "visible", timeout: 10_000 });
+    await page.close();
+  });
+
+  it("renders the not-found state of the tender preview without an id", async () => {
+    const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+    await page.goto(`${baseUrl}/edital/`);
+    await page
+      .getByRole("heading", { level: 1, name: "Não encontramos este edital." })
+      .waitFor({ timeout: 10_000 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
+    expect(overflow).toBe(0);
     await page.close();
   });
 
