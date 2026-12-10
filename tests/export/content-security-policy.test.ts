@@ -34,28 +34,31 @@ const openWithViolationLog = async (
   page.on("console", (message) => {
     if (message.text().includes("Content Security Policy")) violations.push(message.text());
   });
-  await page.route("https://brasilapi.com.br/**", (route) =>
-    route.fulfill({
-      json: {
-        razao_social: "Empresa Teste Ltda",
-        cnae_fiscal_descricao: "Comércio de medicamentos",
-        municipio: "Campinas",
-        uf: "SP",
-      },
-    })
-  );
   await page.route("https://pncp.gov.br/**", (route) =>
     route.fulfill({
-      json: {
-        totalRegistros: 1,
-        data: [
-          {
-            objetoCompra: "Aquisição de medicamentos",
-            orgaoEntidade: { razaoSocial: "Prefeitura" },
-            dataEncerramentoProposta: "2026-10-10T10:00:00",
+      json: route.request().url().includes("/api/search/")
+        ? {
+            total: 1,
+            items: [
+              {
+                description: "Aquisição de material de limpeza",
+                orgao_nome: "Prefeitura de Campinas",
+                municipio_nome: "Campinas",
+                modalidade_licitacao_nome: "Pregão - Eletrônico",
+                valor_global: 48500,
+                data_fim_vigencia: "2099-01-10T23:59:59",
+                numero_controle_pncp: "45749819000194-1-000047/2026",
+              },
+            ],
+          }
+        : {
+            objetoCompra: "Aquisição de material de limpeza",
+            orgaoEntidade: { razaoSocial: "Prefeitura de Campinas" },
+            unidadeOrgao: { municipioNome: "Campinas" },
+            modalidadeNome: "Pregão - Eletrônico",
+            valorTotalEstimado: 48500,
+            dataEncerramentoProposta: "2099-01-10T23:59:59",
           },
-        ],
-      },
     })
   );
   await page.route(`${baseUrl}/`, (route) =>
@@ -72,7 +75,7 @@ describe("Content-Security-Policy from netlify.toml", () => {
     expect(contentSecurityPolicy).toContain("default-src 'self'");
   });
 
-  it.each(["/", "/privacidade/", "/pagina-inexistente"])(
+  it.each(["/", "/contato/", "/edital/", "/privacidade/", "/pagina-inexistente"])(
     "renders %s without violations",
     async (path) => {
       const { page, violations } = await openWithViolationLog(path);
@@ -83,23 +86,35 @@ describe("Content-Security-Policy from netlify.toml", () => {
     }
   );
 
-  it("keeps the CNPJ radar and its lead form working", async () => {
+  it("searches, opens a tender and posts the acesso form", async () => {
     const { page, violations } = await openWithViolationLog("/");
-    await page.fill("#radar-cnpj", "11222333000181");
-    await page.click('[data-cta="radar-search"]');
-    expect(await page.locator("#radar-company").textContent()).toBe("Empresa Teste Ltda");
-    await page.fill("#radar-name", "Maria");
-    await page.fill("#radar-email", "maria@empresa.com.br");
-    await page.check("#radar-consent");
-    await page.click('[data-cta="radar-lead-submit"]');
-    await page.locator('[data-cta="radar-lead-submit"]:disabled').waitFor();
-    expect(await page.locator('[data-cta="radar-lead-submit"]').isDisabled()).toBe(true);
+    const posts: string[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST") posts.push(request.postData() ?? "");
+    });
+    await page.getByRole("searchbox").fill("limpeza");
+    await page.getByRole("button", { name: "Buscar editais" }).click();
+    await page.getByRole("link", { name: /Aquisição de material de limpeza/ }).click();
+    await page.waitForURL(/\/edital\/\?id=/);
+    await page
+      .getByRole("heading", { level: 1, name: "Aquisição de material de limpeza" })
+      .waitFor();
+    await page.getByRole("button", { name: "Acompanhar este edital" }).last().click();
+    await page.getByLabel("E-mail").fill("maria@empresa.com.br");
+    await page.getByRole("button", { name: "Quero acesso e este edital" }).click();
+    await page.getByRole("heading", { name: "Pronto, guardamos este edital" }).waitFor();
+    const body = new URLSearchParams(posts[0]);
+    expect(body.get("form-name")).toBe("acesso");
+    expect(body.get("email")).toBe("maria@empresa.com.br");
+    expect(body.get("tender_id")).toBe("45749819000194-1-000047/2026");
+    expect(body.get("tender_object")).toBe("Aquisição de material de limpeza");
+    expect(body.get("bot-field")).toBe("");
     expect(violations).toEqual([]);
     await page.close();
   });
 
   it("keeps the contact form submitting", async () => {
-    const { page, violations } = await openWithViolationLog("/");
+    const { page, violations } = await openWithViolationLog("/contato/");
     await page.fill("#contact-name", "João Silva");
     await page.fill("#contact-email", "joao@empresa.com.br");
     await page.fill("#contact-phone", "11987654321");

@@ -1,5 +1,5 @@
 ---
-status: Implementado
+status: Superseded for the home page by docs/specs/2026-12-10-tender-search-journey/ (QORE-235)
 date: 2026-09-25
 linear: SPA-469, SPA-473, SPA-474, SPA-475, SPA-476, SPA-477, SPA-479, SPA-480
 ---
