@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./out",
-      "autodiscoverUrlBlocklist": ["/404.html", "/_not-found.html"],
+      "autodiscoverUrlBlocklist": ["/404.html", "/_not-found.html", "/404/index.html"],
       "numberOfRuns": 3,
       "settings": {
         "preset": "desktop",
