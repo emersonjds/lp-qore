@@ -1,5 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-
 export interface FAQItem {
   question: string;
   answer: string;
@@ -19,21 +17,8 @@ export interface LegalIdentity {
   dataProtectionOfficer: string;
 }
 
-export interface IconCard {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
-
 export interface HowItWorksStep {
   number: string;
   title: string;
   description: string;
-}
-
-export type PlatformScreenId = "painel" | "radar" | "resumo" | "precificacao" | "calendario";
-
-export interface PlatformTab {
-  id: PlatformScreenId;
-  label: string;
 }

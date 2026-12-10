@@ -1,20 +1,10 @@
 import type { NavLink } from "@/types";
 
-export const CONTACT_HREF = "/#contato";
-export const HOW_IT_WORKS_HREF = "/#como-funciona";
-export const PLATFORM_HREF = "/#plataforma";
-export const CONTACT_SPECIALIST_LABEL = "Fale com um especialista";
-
-export const primaryNavigation: readonly NavLink[] = [
-  { label: "Radar grátis", href: "/#radar" },
-  { label: "Como funciona", href: HOW_IT_WORKS_HREF },
-  { label: "Plataforma", href: PLATFORM_HREF },
-  { label: "Para quem é", href: "/#para-quem-e" },
-  { label: "FAQ", href: "/#faq" },
-];
+export const CONTACT_HREF = "/contato/";
+export const PRIVACY_HREF = "/privacidade/";
+export const SEARCH_FIELD_ID = "busca";
 
 export const footerNavigation: readonly NavLink[] = [
-  ...primaryNavigation,
-  { label: "Contato", href: CONTACT_HREF },
-  { label: "Privacidade", href: "/privacidade" },
+  { label: "Falar com a gente", href: CONTACT_HREF },
+  { label: "Política de Privacidade", href: PRIVACY_HREF },
 ];

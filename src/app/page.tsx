@@ -1,11 +1,7 @@
-import { Audience } from "@/components/sections/audience";
-import { CnpjRadar } from "@/components/sections/cnpj-radar";
-import { Contact } from "@/components/sections/contact";
+import { EndCta } from "@/components/sections/end-cta";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { HowItWorks } from "@/components/sections/how-it-works";
-import { MobileCtaBar } from "@/components/sections/mobile-cta-bar";
-import { PlatformTour } from "@/components/sections/platform-tour";
 import { faqItems } from "@/config/faq";
 import { siteConfig } from "@/config/site";
 import { buildStructuredData, serializeJsonLd } from "@/lib/structured-data";
@@ -26,13 +22,9 @@ const HomePage = () => (
       }}
     />
     <Hero />
-    <CnpjRadar />
     <HowItWorks />
-    <PlatformTour />
-    <Audience />
     <Faq />
-    <Contact />
-    <MobileCtaBar />
+    <EndCta />
   </main>
 );
 
