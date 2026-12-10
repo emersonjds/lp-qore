@@ -89,7 +89,7 @@ describe("ContactForm", () => {
     expect(screen.getByRole("checkbox")).not.toBeChecked();
     expect(screen.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute(
       "href",
-      "/privacidade"
+      "/privacidade/"
     );
   });
 
