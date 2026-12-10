@@ -4,8 +4,7 @@ const displayQuery = (query: string): string =>
   query.length > QUERY_DISPLAY_LIMIT ? `${query.slice(0, QUERY_DISPLAY_LIMIT)}…` : query;
 
 export const searchCopy = {
-  label: "Buscar editais",
-  placeholder: "O que a sua empresa vende? Ex.: uniforme escolar",
+  label: "Buscar editais ou CNPJ",
   submit: "Buscar editais",
   submitLoading: "Buscando…",
   errorEmpty: "Digite o que a sua empresa vende.",
@@ -19,8 +18,88 @@ export const searchCopy = {
     "material de escritório",
     "alimentação escolar",
   ],
-  helper: "Dados do PNCP, o portal oficial de contratações públicas. Cobertura: só São Paulo.",
 } as const;
+
+export const cnpjCopy = {
+  placeholder: "O que vende? Ou o CNPJ da empresa",
+  helper:
+    "Dados do PNCP, o portal oficial de contratações públicas. Cobertura: só São Paulo. Digite o CNPJ para ver editais que combinam com a atividade da empresa.",
+  errorCnpjLength: "O CNPJ tem 14 caracteres. Confira os números.",
+  errorCpf: "Isso parece um CPF. Digite o CNPJ da empresa.",
+  errorCnpjInvalid: "Esse CNPJ não parece certo. Confira os números.",
+  loadingCompany: "Consultando o CNPJ…",
+  loadingTenders: "Buscando editais…",
+  slow: "A consulta está demorando. Continuamos tentando.",
+  resultCount: (name: string, shown: number): string =>
+    shown === 1
+      ? `Empresa encontrada: ${name}. 1 edital aberto em SP.`
+      : `Empresa encontrada: ${name}. ${shown} editais abertos em SP.`,
+  companyLabel: "Empresa consultada",
+  statusLabel: (label: string): string => `Situação cadastral: ${label}`,
+  source:
+    "Fonte: Receita Federal, via BrasilAPI. São dados públicos; não guardamos o seu CNPJ nesta página.",
+  disclaimer:
+    "Prévia por CNAE: editais abertos em SP que combinam com as atividades da empresa. A lista completa, ordenada por aderência à sua empresa, fica no painel.",
+  lockedCount: (count: number): string =>
+    count === 1
+      ? "Pelo menos 1 outro edital aberto em SP"
+      : `Pelo menos ${count} outros editais abertos em SP`,
+  lockedHint: "Veja todos, com a aderência de cada um à sua empresa.",
+  resultsFooter:
+    "Esses são todos os editais abertos em SP que encontramos para esta empresa. No painel você acompanha os novos.",
+  notFoundTitle: "Não encontramos esse CNPJ.",
+  notFoundHint: "Confira os números ou busque pelo que a sua empresa vende.",
+  downTitle: "Não conseguimos consultar o CNPJ agora.",
+  pncpErrorTitle: "Não conseguimos buscar os editais agora.",
+  retry: "Tentar de novo",
+  searchByProduct: "Buscar pelo que a empresa vende",
+  emptyTitle: "Nenhum edital aberto em SP combina com a atividade desta empresa agora.",
+  emptyHint:
+    "Novos editais abrem todo dia. Crie sua conta para ser avisado, ou busque pelo que a empresa vende.",
+  emptyCta: "Receber aviso de novos editais",
+  noTermsTitle: "Não conseguimos montar uma busca com a atividade desta empresa.",
+  noTermsHint: "Busque pelo que a empresa vende, como “limpeza” ou “software”.",
+  inactiveTitle: "Este CNPJ não está ativo na Receita Federal.",
+  inactiveHint:
+    "A prévia de editais só vale para CNPJ ativo. Confira o número ou busque pelo que a empresa vende.",
+  statusLabels: {
+    SUSPENSA: "Suspensa",
+    INAPTA: "Inapta",
+    BAIXADA: "Baixada",
+    NULA: "Nula",
+    OTHER: "Não ativa",
+  },
+  statusActive: "Ativa",
+  sizeLabels: {
+    "MICRO EMPRESA": "Microempresa",
+    "EMPRESA DE PEQUENO PORTE": "Pequena empresa",
+  },
+} as const;
+
+export const cnpjGateCopy = {
+  recap: (name: string): string => `Empresa: ${name.length > 90 ? `${name.slice(0, 90)}…` : name}`,
+  a: {
+    title: "Crie sua conta para ver a lista completa",
+    why: "Usamos para criar sua conta e avisar sobre os prazos.",
+    next: "Na próxima tela você define a senha e já encontra os dados da sua empresa.",
+    submit: "Criar conta e ver a lista",
+  },
+  b: {
+    title: "Receba o acesso com a lista da sua empresa",
+    why: "Usamos só para avisar quando seu acesso for liberado.",
+    sub: "Estamos liberando acessos por ordem de chegada. Deixe seu e-mail e guardamos o CNPJ para você.",
+    submit: "Quero acesso e a lista",
+    successTitle: "Pronto, guardamos o seu CNPJ",
+    successBody: (email: string): string => `Avisamos em ${email} quando seu acesso for liberado.`,
+  },
+  cnpjNote: "Seu CNPJ vai junto para a sua conta ficar pronta. Sem ele, você começa do zero.",
+} as const;
+
+export const CNAE_GENERIC_WORDS: ReadonlySet<string> = new Set(
+  "de da do das dos e em às ao aos para com a o as os no na por ou outros outras outro outra demais não nao especificado especificada especificados especificadas anteriormente exceto inclusive principalmente comércio comercio varejista atacadista serviços servicos serviço atividades atividade prestados empresas similares relacionados artigos produtos".split(
+    " "
+  )
+);
 
 export const resultsCopy = {
   count: (shown: number, total: number, query: string): string => {

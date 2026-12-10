@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { SEARCH_FIELD_ID } from "@/config/navigation";
-import { resultsCopy, searchCopy } from "@/config/tender-search";
+import { cnpjCopy, resultsCopy, searchCopy } from "@/config/tender-search";
 import { prefersReducedMotion } from "@/lib/motion-preferences";
 import { readSearch, saveSearch, saveTender } from "@/lib/search-session";
 import {
@@ -301,7 +301,7 @@ export const TenderSearch = () => {
             enterKeyHint="search"
             autoComplete="off"
             maxLength={MAX_QUERY_LENGTH}
-            placeholder={searchCopy.placeholder}
+            placeholder={cnpjCopy.placeholder}
             value={value}
             onChange={(event) => setValue(event.target.value)}
             onBlur={handleBlur}
@@ -342,7 +342,7 @@ export const TenderSearch = () => {
           ))}
         </ul>
       </div>
-      <p className="text-caption text-muted-foreground">{searchCopy.helper}</p>
+      <p className="text-caption text-muted-foreground">{cnpjCopy.helper}</p>
 
       <p role="status" aria-live="polite" className="sr-only">
         {liveMessage}

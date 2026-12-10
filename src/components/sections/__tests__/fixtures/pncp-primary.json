@@ -1,0 +1,105 @@
+{
+  "items": [
+    {
+      "title": "Edital 1",
+      "description": "Uniformes escolares lote 1",
+      "orgao_nome": "Prefeitura 1",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000001/2026"
+    },
+    {
+      "title": "Edital 2",
+      "description": "Uniformes escolares lote 2",
+      "orgao_nome": "Prefeitura 2",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000002/2026"
+    },
+    {
+      "title": "Edital 3",
+      "description": "Uniformes escolares lote 3",
+      "orgao_nome": "Prefeitura 3",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000003/2026"
+    },
+    {
+      "title": "Edital 4",
+      "description": "Uniformes escolares lote 4",
+      "orgao_nome": "Prefeitura 4",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000004/2026"
+    },
+    {
+      "title": "Edital 5",
+      "description": "Uniformes escolares lote 5",
+      "orgao_nome": "Prefeitura 5",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000005/2026"
+    },
+    {
+      "title": "Edital 6",
+      "description": "Uniformes escolares lote 6",
+      "orgao_nome": "Prefeitura 6",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000006/2026"
+    },
+    {
+      "title": "Edital 7",
+      "description": "Uniformes escolares lote 7",
+      "orgao_nome": "Prefeitura 7",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000007/2026"
+    },
+    {
+      "title": "Edital 8",
+      "description": "Uniformes escolares lote 8",
+      "orgao_nome": "Prefeitura 8",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000008/2026"
+    },
+    {
+      "title": "Edital 9",
+      "description": "Uniformes escolares lote 9",
+      "orgao_nome": "Prefeitura 9",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000009/2026"
+    },
+    {
+      "title": "Edital 10",
+      "description": "Uniformes escolares lote 10",
+      "orgao_nome": "Prefeitura 10",
+      "municipio_nome": "Campinas",
+      "modalidade_licitacao_nome": "Pregão - Eletrônico",
+      "valor_global": 480000,
+      "data_fim_vigencia": "2099-01-01T23:59:59",
+      "numero_controle_pncp": "45749819000194-1-000010/2026"
+    }
+  ],
+  "total": 37
+}

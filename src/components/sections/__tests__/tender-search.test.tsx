@@ -38,7 +38,7 @@ afterEach(() => {
 
 const search = async (term: string) => {
   const user = userEvent.setup();
-  const field = screen.getByRole("searchbox", { name: "Buscar editais" });
+  const field = screen.getByRole("searchbox", { name: "Buscar editais ou CNPJ" });
   await user.clear(field);
   await user.type(field, `${term}{Enter}`);
   return user;
@@ -48,9 +48,9 @@ describe("TenderSearch", () => {
   it("renders a labelled search form with example chips", () => {
     render(<TenderSearch />);
     const form = screen.getByRole("search");
-    expect(within(form).getByRole("searchbox", { name: "Buscar editais" })).toHaveAttribute(
+    expect(within(form).getByRole("searchbox", { name: "Buscar editais ou CNPJ" })).toHaveAttribute(
       "placeholder",
-      "O que a sua empresa vende? Ex.: uniforme escolar"
+      "O que vende? Ou o CNPJ da empresa"
     );
     expect(screen.getByRole("button", { name: "limpeza" })).toHaveAttribute("type", "button");
     expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
