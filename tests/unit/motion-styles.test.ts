@@ -34,7 +34,7 @@ describe("motion styles", () => {
     ).toEqual([]);
   });
 
-  it.each(["line-cycle", "pop-in", "label-in"])(
+  it.each(["pop-in"])(
     "reveals text in %s by movement only, so contrast holds on every frame",
     (name) => {
       const [block] = blocksOf(new RegExp(`@keyframes ${name}\\s*`, "g"));
@@ -42,11 +42,6 @@ describe("motion styles", () => {
       expect(block).not.toMatch(/opacity/);
     }
   );
-
-  it("clips the rotating hero lines instead of fading them", () => {
-    const [block] = blocksOf(/\[data-hero-rotator\]\s*(?=\{)/g);
-    expect(block).toMatch(/overflow:\s*hidden/);
-  });
 
   it.each([
     "data-proposal-progress",
@@ -56,19 +51,21 @@ describe("motion styles", () => {
     "data-audit-card",
     "data-hub-ring",
     "coverage-hub",
+    "data-hero-rotator",
+    "data-screen-active",
+    "data-mobile-cta",
   ])("carries no styles for the removed %s section", (selector) => {
     expect(stylesheet).not.toContain(selector);
   });
 
   it.each([
-    "[data-hero-glow]",
+    "[data-tender-card]",
+    '[data-deadline-tone="urgent"]',
+    "[data-tender-details]",
+    '[data-slot="dialog-content"][data-state="open"]',
+    '[data-slot="dialog-overlay"][data-state="open"]',
+    "[data-gate-check]",
     '[data-slot="button"][data-variant="default"]:hover::after',
-    "[data-mobile-cta]",
-    "[data-motion-label]",
-    '[data-cta="hero-primary"]',
-    "[data-screen-active] [data-bar]",
-    "[data-screen-active] [data-day-lit]",
-    "[data-hero-rotator]",
   ])("runs the %s entrance only for users who accept motion", (selector) => {
     expect(motionAllowedBlocks).toContain(selector);
   });

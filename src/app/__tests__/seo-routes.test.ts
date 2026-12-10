@@ -3,10 +3,11 @@ import robots from "../robots";
 import sitemap from "../sitemap";
 
 describe("sitemap", () => {
-  it("lists the home and the privacy page", () => {
+  it("lists the home, contact and privacy pages, never the tender preview", () => {
     expect(sitemap().map((entry) => entry.url)).toEqual([
       "https://qore.com.br/",
-      "https://qore.com.br/privacidade",
+      "https://qore.com.br/contato/",
+      "https://qore.com.br/privacidade/",
     ]);
   });
 });

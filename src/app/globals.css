@@ -144,23 +144,11 @@
     0 0 0 4px var(--color-ring);
 }
 
+html {
+  scroll-padding-top: 4.5rem;
+}
+
 @layer components {
-  .site-header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-color: rgb(248 249 255 / 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--color-border);
-    opacity: 0;
-    transition: opacity 200ms ease-out;
-  }
-
-  .site-header[data-scrolled]::before {
-    opacity: 1;
-  }
-
   [data-reveal] {
     transition:
       opacity 500ms ease-out,
@@ -201,54 +189,103 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-hero-rotator] {
-    display: grid;
-    overflow: hidden;
+  :root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  [data-hero-rotator] > li {
-    grid-area: 1 / 1;
-    transform: translateY(110%);
-    animation: line-cycle 12s calc(var(--order) * 3s) infinite;
+  [data-tender-card] {
+    animation: card-rise 280ms var(--ease-out-expo) calc(var(--order) * 50ms) backwards;
   }
 
-  @keyframes line-cycle {
-    0% {
-      transform: translateY(110%);
+  [data-first-batch] [data-deadline-tone="urgent"] {
+    animation: attention-pulse 1200ms ease-in-out 400ms 1;
+  }
+
+  [data-tender-details] {
+    animation: fade-in 160ms ease-out;
+  }
+
+  [data-slot="dialog-overlay"][data-state="open"] {
+    animation: fade-in 240ms ease-out;
+  }
+
+  [data-slot="dialog-overlay"][data-state="closed"] {
+    animation: fade-out 180ms ease-in;
+  }
+
+  [data-slot="dialog-content"][data-state="open"] {
+    animation: sheet-in 240ms var(--ease-out-expo);
+  }
+
+  [data-slot="dialog-content"][data-state="closed"] {
+    animation: sheet-out 180ms ease-in;
+  }
+
+  [data-gate-field] {
+    animation: fade-in 240ms ease-out 60ms backwards;
+  }
+
+  [data-gate-success] {
+    animation: fade-in 160ms ease-out;
+  }
+
+  [data-gate-check] {
+    animation: pop-in 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @media (min-width: 40rem) {
+    [data-slot="dialog-content"][data-state="open"] {
+      animation-name: dialog-in;
     }
-    4%,
-    25% {
-      transform: none;
-    }
-    29%,
-    100% {
-      transform: translateY(-110%);
+
+    [data-slot="dialog-content"][data-state="closed"] {
+      animation-name: dialog-out;
     }
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-screen-active] [data-bar] {
-    animation: grow-x 900ms cubic-bezier(0.33, 1, 0.68, 1) calc(200ms + var(--order) * 120ms)
-      backwards;
+  @keyframes card-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
 
-  [data-screen-active] [data-day-lit] {
-    animation: pop-in 450ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(350ms + var(--order) * 90ms)
-      backwards;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
   }
 
-  [data-hero-glow] {
-    animation: glow-breathe 4.5s ease-in-out 700ms infinite alternate backwards;
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
   }
 
-  [data-mobile-cta] {
-    transition: translate 600ms cubic-bezier(0.34, 1.5, 0.64, 1);
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
   }
 
-  /* ponytail: fires 6s after load, not after 6s of true idleness; add an idle timer if the owner asks for it */
-  [data-cta="hero-primary"] {
-    animation: attention-pulse 1200ms ease-in-out 6s 1;
+  @keyframes sheet-out {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes dialog-out {
+    to {
+      opacity: 0;
+      transform: translateY(12px);
+    }
   }
 
   @keyframes attention-pulse {
@@ -260,37 +297,9 @@
     }
   }
 
-  [data-motion-label] {
-    display: inline-block;
-    animation: label-in 220ms ease-out backwards;
-  }
-
-  @keyframes label-in {
-    from {
-      transform: translateY(6px);
-    }
-  }
-
-  @keyframes glow-breathe {
-    from {
-      opacity: 0.45;
-      transform: scale(0.94);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1.04);
-    }
-  }
-
-  @keyframes grow-x {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
   @keyframes pop-in {
     from {
-      transform: scale(0);
+      transform: scale(0.6);
     }
   }
 }

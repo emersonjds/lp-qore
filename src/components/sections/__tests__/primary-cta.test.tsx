@@ -1,48 +1,40 @@
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Audience } from "../audience";
-import { CnpjRadar } from "../cnpj-radar";
 import { Contact } from "../contact";
+import { EndCta } from "../end-cta";
 import { Header } from "../header";
 import { Hero } from "../hero";
-import { MobileCtaBar } from "../mobile-cta-bar";
 
 const DARK_TEXT_CLASS =
   /(^|\s)text-(foreground|muted-foreground|black|primary|secondary-foreground|(slate|gray|zinc|neutral|stone|emerald)-\d{3})(\s|$)/;
 
 describe("Primary CTAs", () => {
-  it("render white text on emerald everywhere on the page", async () => {
-    const user = userEvent.setup();
+  it("render white text on emerald everywhere on the page", () => {
     render(
       <>
-        <Header />
+        <Header appUrl={null} />
         <Hero />
-        <CnpjRadar />
-        <Audience />
+        <EndCta appUrl={null} />
         <Contact />
-        <MobileCtaBar />
       </>
     );
-    await user.click(screen.getByRole("button", { name: "Abrir menu" }));
-    await screen.findByRole("dialog");
     const primaryButtons = [
       ...document.body.querySelectorAll('[data-slot="button"][data-variant="default"]'),
     ];
     expect(primaryButtons.map((button) => button.getAttribute("data-cta"))).toEqual(
-      expect.arrayContaining([
-        "header",
-        "hero-primary",
-        "radar-search",
-        "audience",
-        "contact-submit",
-        "mobile-sticky",
-        "mobile-menu",
-      ])
+      expect.arrayContaining(["hero-primary", "end-primary", "contact-submit"])
     );
     primaryButtons.forEach((button) => {
       expect(button).toHaveClass("bg-primary", "text-primary-foreground");
       expect(button.className).not.toMatch(DARK_TEXT_CLASS);
     });
+  });
+
+  it("keeps the header action secondary so the page primary stands alone", () => {
+    const { container } = render(<Header appUrl={null} />);
+    expect(container.querySelector('[data-cta="header"]')).toHaveAttribute(
+      "data-variant",
+      "outline"
+    );
   });
 });

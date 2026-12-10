@@ -19,9 +19,9 @@ describe("PrivacyPage", () => {
     expect(collected).toHaveTextContent("Licitações por mês");
   });
 
-  it("names BrasilAPI and PNCP as the services the free radar queries with the typed CNPJ", () => {
+  it("names PNCP as the service the tender search queries from the browser", () => {
     const { container } = render(<PrivacyPage />);
-    expect(container.textContent).toContain("BrasilAPI");
+    expect(container.textContent).not.toContain("BrasilAPI");
     expect(container.textContent).toContain("PNCP");
   });
 });

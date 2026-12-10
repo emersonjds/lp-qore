@@ -284,7 +284,7 @@ export const ContactForm = () => {
             <span>
               {contactFormCopy.consentLead}{" "}
               <a
-                href="/privacidade"
+                href="/privacidade/"
                 className="font-medium text-primary underline underline-offset-4"
               >
                 {contactFormCopy.privacyPolicyLabel}

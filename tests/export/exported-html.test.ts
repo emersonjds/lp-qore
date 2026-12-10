@@ -68,20 +68,36 @@ describe("exported HTML", () => {
     expect(uncovered).toEqual([]);
   });
 
-  it.each(["index.html", "privacidade.html"])(
+  it.each(["index.html", "privacidade/index.html", "contato/index.html", "edital/index.html"])(
     'calls the brand "a Qore" in %s, metadata included',
     (file) => {
       expect(readOut(file)).not.toMatch(/\b(o|ao|do|no|pelo) Qore\b/i);
     }
   );
 
-  it("ships the Netlify form in static HTML", () => {
+  it("ships the contact Netlify form on the contact page", () => {
+    const contact = readOut("contato/index.html");
+    expect(contact).toContain('name="contato"');
+    expect(contact).toContain('data-netlify="true"');
+    expect(contact).toContain('netlify-honeypot="bot-field"');
+    expect(contact).toContain('name="companySize"');
+    expect(contact).toContain('name="monthlyTenders"');
+  });
+
+  it("ships the hidden acesso form for the state B gate in static HTML", () => {
     const home = readOut("index.html");
-    expect(home).toContain('name="contato"');
-    expect(home).toContain('data-netlify="true"');
-    expect(home).toContain('netlify-honeypot="bot-field"');
-    expect(home).toContain('name="companySize"');
-    expect(home).toContain('name="monthlyTenders"');
+    const form = home.match(/<form[^>]*name="acesso"[^>]*>[\s\S]*?<\/form>/)?.[0] ?? "";
+    expect(form).toContain('data-netlify="true"');
+    expect(form).toContain('netlify-honeypot="bot-field"');
+    ["email", "tender_id", "tender_object", "consent", "bot-field"].forEach((field) =>
+      expect(form).toContain(`name="${field}"`)
+    );
+  });
+
+  it("exports the tender preview as a noindex page and the contact page", () => {
+    expect(readOut("edital/index.html")).toMatch(/<meta name="robots" content="noindex/);
+    expect(readOut("contato/index.html")).toContain("Falar com a gente");
+    expect(readOut("index.html")).not.toContain('id="radar"');
   });
 
   it("has no dead links or login route", () => {
@@ -89,11 +105,15 @@ describe("exported HTML", () => {
     expect(home).not.toContain('href="#"');
     expect(home).not.toContain("/login");
     expect(existsSync(join(OUT_DIRECTORY, "login.html"))).toBe(false);
+    expect(existsSync(join(OUT_DIRECTORY, "login"))).toBe(false);
   });
 
   it("exports the privacy page, sitemap and robots", () => {
-    expect(readOut("privacidade.html")).toContain("Política de Privacidade");
-    expect(readOut("sitemap.xml")).toContain("/privacidade");
+    expect(readOut("privacidade/index.html")).toContain("Política de Privacidade");
+    const sitemapXml = readOut("sitemap.xml");
+    expect(sitemapXml).toContain("/privacidade/");
+    expect(sitemapXml).toContain("/contato/");
+    expect(sitemapXml).not.toContain("/edital");
     expect(readOut("robots.txt")).toContain("Sitemap:");
   });
 
