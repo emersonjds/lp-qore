@@ -8,9 +8,9 @@ const metadata = buildRootMetadata({
   siteUrl: "https://preview.qore.com.br",
 });
 
-const OG_TITLE = "Qore: licitações de SP, do radar à proposta pronta";
+const OG_TITLE = "Qore: encontre editais abertos em SP";
 const OG_DESCRIPTION =
-  "Radar pelo CNPJ, resumo do edital com IA, proposta ~80% pronta, certidões e prazos. Os 645 municípios de SP.";
+  "Busca grátis nos editais do PNCP. Acompanhe prazos e riscos de habilitação com uma conta.";
 
 describe("buildRootMetadata", () => {
   it("sets the canonical base from the site URL", () => {
@@ -20,14 +20,14 @@ describe("buildRootMetadata", () => {
 
   it("titles pages with the positioning title, not the slogan, and a template", () => {
     expect(metadata.title).toEqual({
-      default: "Qore | Licitações, do radar à proposta pronta",
+      default: "Qore | Editais abertos em SP, direto do PNCP",
       template: "%s | Qore",
     });
   });
 
   it("describes the platform for search results", () => {
     expect(metadata.description).toBe(
-      "Plataforma de licitações para quem vende ao governo em SP: radar pelo CNPJ, resumo do edital com IA, proposta ~80% pronta, certidões e prazos da equipe."
+      "Busque editais abertos em SP publicados no PNCP, sem cadastro. Escolha um e acompanhe prazos e riscos de habilitação na Qore."
     );
   });
 
@@ -51,6 +51,6 @@ describe("buildRootMetadata", () => {
 
 describe("siteConfig", () => {
   it("carries the positioning slogan", () => {
-    expect(siteConfig.slogan).toBe("Sua operação de licitação em um lugar.");
+    expect(siteConfig.slogan).toBe("Editais abertos em SP, em um só lugar.");
   });
 });

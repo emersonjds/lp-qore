@@ -1,4 +1,5 @@
 import { resolveSiteUrl } from "@/lib/site-url";
+import { resolveAppUrl } from "@/lib/tender-access";
 import type { LegalIdentity } from "@/types";
 
 interface SiteConfig {
@@ -9,19 +10,21 @@ interface SiteConfig {
   ogTitle: string;
   ogDescription: string;
   url: string;
+  appUrl: string | null;
   legal: LegalIdentity;
 }
 
 export const siteConfig: SiteConfig = {
   name: "Qore",
-  slogan: "Sua operação de licitação em um lugar.",
-  title: "Qore | Licitações, do radar à proposta pronta",
+  slogan: "Editais abertos em SP, em um só lugar.",
+  title: "Qore | Editais abertos em SP, direto do PNCP",
   description:
-    "Plataforma de licitações para quem vende ao governo em SP: radar pelo CNPJ, resumo do edital com IA, proposta ~80% pronta, certidões e prazos da equipe.",
-  ogTitle: "Qore: licitações de SP, do radar à proposta pronta",
+    "Busque editais abertos em SP publicados no PNCP, sem cadastro. Escolha um e acompanhe prazos e riscos de habilitação na Qore.",
+  ogTitle: "Qore: encontre editais abertos em SP",
   ogDescription:
-    "Radar pelo CNPJ, resumo do edital com IA, proposta ~80% pronta, certidões e prazos. Os 645 municípios de SP.",
+    "Busca grátis nos editais do PNCP. Acompanhe prazos e riscos de habilitação com uma conta.",
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+  appUrl: resolveAppUrl(process.env.NEXT_PUBLIC_APP_URL),
   legal: {
     companyName: "",
     taxId: "",

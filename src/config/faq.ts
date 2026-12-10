@@ -1,37 +1,35 @@
 import type { FAQItem } from "@/types";
 
+export const faqContent = {
+  eyebrow: "Dúvidas",
+  title: "Perguntas frequentes",
+  contactPrompt: "Não achou sua dúvida?",
+  contactLabel: "Falar com a gente",
+} as const;
+
 export const faqItems: readonly FAQItem[] = [
   {
-    question: "A IA substitui a leitura do edital?",
+    question: "O que é o PNCP?",
     answer:
-      "Não. A IA resume o edital e aponta a página de origem de cada ponto para você conferir no texto oficial. Quando algo não está no edital, ela avisa que não encontrou.",
+      "É o Portal Nacional de Contratações Públicas, o site oficial onde órgãos públicos divulgam seus editais. A busca da Qore consulta os editais publicados nele.",
   },
   {
-    question: "Quais licitações a Qore cobre?",
+    question: "Por que só São Paulo?",
     answer:
-      "Órgãos estaduais e municipais de São Paulo, publicados nos principais portais. Outros estados em breve.",
+      "A Qore cobre o estado de São Paulo. Preferimos cobrir bem uma região a cobrir várias pela metade.",
   },
   {
-    question: "A Qore envia a proposta ao portal?",
-    answer:
-      "Não. A Qore ajuda a entender o edital e a montar a proposta. O envio ao portal de compras e os lances na sessão continuam com a sua empresa.",
+    question: "Buscar editais é grátis?",
+    answer: "Sim. Buscar e abrir editais não exige cadastro.",
   },
   {
-    question: "Como a proposta fica pronta?",
+    question: "O que acontece depois que eu crio a conta?",
     answer:
-      "A plataforma liga os dados da empresa, do edital e da habilitação, e a proposta chega cerca de 80% pronta. Você preenche os preços e revisa. O documento final sai com o logo da sua empresa ou, sem logo, com um modelo padrão profissional.",
+      "O edital escolhido entra na sua lista. Você recebe aviso dos prazos e vê os documentos de habilitação exigidos e os riscos para a sua empresa. Depois, completa o perfil da empresa, sem pressa.",
   },
   {
-    question: "Sou MEI, posso usar a Qore?",
+    question: "Como vocês usam meus dados?",
     answer:
-      "Pode. O MEI tem os benefícios de micro e pequena empresa nas licitações (LC 123/2006, aplicada pela Lei 14.133): itens de até R$ 80 mil são exclusivos para ME, EPP e MEI, e há preferência no desempate. Atenção ao limite de faturamento do MEI, de R$ 81 mil por ano: na demonstração, um especialista ajuda a focar nos editais de valor compatível.",
+      "O e-mail serve para criar sua conta e avisar sobre os editais que você acompanha. Os detalhes estão na Política de Privacidade.",
   },
 ];
-
-export const faqContent = {
-  eyebrow: "Tire suas dúvidas",
-  title: "Perguntas frequentes",
-  description: "O que a Qore faz, o que ela não faz e como começar.",
-  contactPrompt: "Não achou sua dúvida?",
-  contactLabel: "Fale com a gente",
-} as const;

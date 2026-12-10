@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: privacyContent.title,
   description: privacyContent.description,
-  alternates: { canonical: "/privacidade" },
+  alternates: { canonical: "/privacidade/" },
 };
 
 const SECTION_TITLE_CLASS = "mt-10 text-headline-sm";
@@ -15,7 +15,7 @@ const { purpose, collectedData, legalBasis, retention, rights, controller } =
   privacyContent.sections;
 
 const PrivacyPage = () => (
-  <main id="conteudo" tabIndex={-1} className="pt-28 pb-16">
+  <main id="conteudo" tabIndex={-1} className="pt-10 pb-16 md:pt-16">
     <Container className="max-w-3xl text-body-md text-foreground [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
       <h1 className="text-headline-xl-mobile md:text-headline-xl">{privacyContent.title}</h1>
       <p className="text-muted-foreground">{privacyContent.lastUpdated}</p>
@@ -30,7 +30,7 @@ const PrivacyPage = () => (
         ))}
       </ul>
       <p>{collectedData.processor}</p>
-      <p>{collectedData.radar}</p>
+      <p>{collectedData.search}</p>
 
       <h2 className={SECTION_TITLE_CLASS}>{legalBasis.title}</h2>
       <p>{legalBasis.text}</p>
