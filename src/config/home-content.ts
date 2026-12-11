@@ -78,6 +78,8 @@ export const endCtaContent = {
     "Resumo com a página citada",
     "Prazos e certidões no mesmo lugar",
   ],
+  cta: "Criar conta grátis",
+  checks: ["7 dias grátis", "Sem cartão de crédito"],
   searchPrompt: "Prefere buscar primeiro?",
   searchLabel: "Buscar editais",
 } as const;

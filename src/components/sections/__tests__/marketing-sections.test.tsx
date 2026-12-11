@@ -88,7 +88,7 @@ describe("Plans", () => {
     expect(details?.querySelector("table")).not.toBeNull();
   });
 
-  it("opens the trial dialog from each plan with its own label and plan", () => {
+  it("opens the auth dialog from each plan with its own label and plan", () => {
     render(<Plans />);
     [
       ["Testar o Essencial", "essencial"],

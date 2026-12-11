@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { CoverageMarquee } from "./coverage-marquee";
 import { SearchVariantToggle } from "./search-variant-toggle";
 import { TenderSearch } from "./tender-search";
-import { TrialButton } from "./trial-button";
+import { AuthButton } from "@/components/auth/auth-button";
 
 interface HeroProps {
   appUrl?: string | null;
@@ -82,14 +82,14 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
               className="hero-after-search mt-6 flex animate-lift flex-col gap-4 sm:flex-row sm:items-center sm:gap-6"
               style={stagger(6)}
             >
-              <TrialButton
-                source="hero"
+              <AuthButton
+                cta="hero"
                 variant="outline"
                 className="h-12 w-full rounded-xl border-luz/40 bg-white/5 px-5 text-luz-soft hover:bg-luz/10 hover:text-luz-soft sm:w-auto"
               >
                 {heroContent.trialCta}
                 <ArrowRight aria-hidden="true" className="size-4" />
-              </TrialButton>
+              </AuthButton>
               <ul
                 aria-label={accessibleLabels.trialChecks}
                 className="flex flex-col gap-2 sm:flex-row sm:gap-5"

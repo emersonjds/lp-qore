@@ -18,7 +18,7 @@ describe("AppBadge", () => {
   it.each([
     ["appStore", "Baixe na App Store"],
     ["googlePlay", "Disponível no Google Play"],
-  ] as const)("opens the trial dialog from %s while the store link is empty", (store, name) => {
+  ] as const)("opens the auth dialog from %s while the store link is empty", (store, name) => {
     const { container } = render(<AppBadge store={store} />);
     const badge = screen.getByRole("button", { name });
     expect(badge).toHaveAttribute("data-cta", "app");

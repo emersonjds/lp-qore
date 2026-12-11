@@ -129,15 +129,17 @@ describe("rendered landing page", () => {
     await page.close();
   });
 
-  it("opens the trial dialog on demand and keeps the typed search", async () => {
+  it("opens the auth dialog on demand and keeps the typed search", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
     await page.getByRole("searchbox").fill("ab");
     await page.getByRole("button", { name: "Buscar editais" }).click();
     await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
     await page.getByRole("button", { name: "Testar 7 dias grátis" }).first().click();
-    const dialog = page.getByRole("dialog", { name: "Teste a Qore por 7 dias" });
-    await dialog.getByLabel(/^Nome/).waitFor({ state: "visible", timeout: 10_000 });
+    const dialog = page.getByRole("dialog");
+    await dialog
+      .getByRole("tab", { name: "Criar conta", selected: true })
+      .waitFor({ state: "visible", timeout: 10_000 });
     await page.keyboard.press("Escape");
     await expect(page.getByRole("searchbox").inputValue()).resolves.toBe("ab");
     await page.close();

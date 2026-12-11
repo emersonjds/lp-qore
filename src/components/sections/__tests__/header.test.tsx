@@ -31,11 +31,12 @@ describe("Header", () => {
     expect(banner.querySelector(".scroll-progress")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("adds Entrar when the panel is reachable, never Criar conta", () => {
+  it("adds Entrar as a dialog trigger with the panel signin as fallback, never Criar conta", () => {
     render(<Header appUrl="https://app.qore.com.br" />);
-    screen
-      .getAllByRole("link", { name: "Entrar" })
-      .forEach((link) => expect(link).toHaveAttribute("href", "https://app.qore.com.br/signin"));
+    screen.getAllByRole("link", { name: "Entrar" }).forEach((link) => {
+      expect(link).toHaveAttribute("href", "https://app.qore.com.br/signin");
+      expect(link).toHaveAttribute("aria-haspopup", "dialog");
+    });
     expect(screen.queryByRole("link", { name: "Criar conta" })).not.toBeInTheDocument();
   });
 });
