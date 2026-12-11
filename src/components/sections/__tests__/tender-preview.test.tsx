@@ -35,7 +35,7 @@ describe("TenderPreview", () => {
       level: 1,
       name: "Aquisição de uniforme escolar",
     });
-    expect(title).toHaveFocus();
+    await waitFor(() => expect(title).toHaveFocus());
     expect(document.title).toBe("Aquisição de uniforme escolar | Qore");
     expect(screen.getByText("Município de Campinas")).toBeInTheDocument();
     expect(screen.getByText("Pregão - Eletrônico")).toBeInTheDocument();
@@ -81,9 +81,11 @@ describe("TenderPreview", () => {
   it("says the tender was not found for an invalid id, without the follow action", async () => {
     window.history.replaceState(null, "", "/edital/?id=nada");
     render(<TenderPreview appUrl={null} />);
-    expect(
-      await screen.findByRole("heading", { level: 1, name: "Não encontramos este edital." })
-    ).toHaveFocus();
+    const notFound = await screen.findByRole("heading", {
+      level: 1,
+      name: "Não encontramos este edital.",
+    });
+    await waitFor(() => expect(notFound).toHaveFocus());
     expect(document.title).toBe("Edital não encontrado | Qore");
     expect(screen.getByRole("link", { name: "Buscar editais" })).toHaveAttribute("href", "/");
     expect(screen.queryByRole("link", { name: /Ver no PNCP/ })).not.toBeInTheDocument();
