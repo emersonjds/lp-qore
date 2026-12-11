@@ -58,8 +58,8 @@ describe("buildStructuredData", () => {
     const software = buildStructuredData({
       ...input,
       offers: [
-        { name: "Essencial", listPrice: 199 },
-        { name: "Profissional", listPrice: 399 },
+        { name: "Essencial", listPrice: 149 },
+        { name: "Profissional", listPrice: 349 },
       ],
     })["@graph"][2];
     expect(software).toMatchObject({
@@ -68,8 +68,8 @@ describe("buildStructuredData", () => {
       operatingSystem: "Web",
       url: "https://preview.qore.com.br/",
       offers: [
-        { "@type": "Offer", name: "Essencial", price: "199.00", priceCurrency: "BRL" },
-        { "@type": "Offer", name: "Profissional", price: "399.00", priceCurrency: "BRL" },
+        { "@type": "Offer", name: "Essencial", price: "149.00", priceCurrency: "BRL" },
+        { "@type": "Offer", name: "Profissional", price: "349.00", priceCurrency: "BRL" },
       ],
     });
   });

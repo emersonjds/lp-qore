@@ -5,7 +5,6 @@ export const FORBIDDEN_TERMS: readonly string[] = [
   "98%",
   "todo o Brasil",
   "Começar grátis",
-  "R$ 149",
   "BNCP",
   "00.000.000",
   "piloto",
