@@ -48,6 +48,32 @@ export interface MarketStat {
   checkedOn: string;
 }
 
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  tenureMonths: number;
+  rating: 5;
+}
+
+export type PlanId = "essencial" | "profissional" | "consultoria";
+
+export interface Plan {
+  id: PlanId;
+  name: string;
+  audience: string;
+  priceLabel: string;
+  badge?: string;
+  features: readonly string[];
+}
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+}
+
 export type FeatureScreenId = "radar" | "resumo" | "checklist" | "prazos" | "proposta" | "equipe";
 
 export interface FeatureTab {
