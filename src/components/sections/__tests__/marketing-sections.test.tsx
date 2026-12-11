@@ -1,18 +1,18 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { placeholderCopy } from "@/config/placeholders";
-import { plans } from "@/config/plans";
+import { describe, expect, it } from "vitest";
 import { FORBIDDEN_TERMS } from "../../../../tests/forbidden-terms";
 import { About } from "../about";
 import { AppTeaser } from "../app-teaser";
 import { Plans } from "../plans";
 
-afterEach(() => vi.unstubAllEnvs());
+const LAUNCH_CONDITION =
+  "20% nos primeiros 12 meses para contratos fechados até 30/06/2027. Depois, vale a tabela.";
 
 describe("Plans", () => {
-  it("lists Essencial, Profissional and Consultoria in reading order with config prices", () => {
-    expect(plans.placeholder).toBe(true);
-    const { container } = render(<Plans items={plans.items} />);
+  it("lists Essencial, Profissional and Consultoria with struck list price and launch price", () => {
+    const { container } = render(<Plans />);
     expect(container.querySelector("section#planos")).toHaveAttribute(
       "aria-labelledby",
       "plans-title"
@@ -20,26 +20,40 @@ describe("Plans", () => {
     expect(
       screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
     ).toEqual(["Essencial", "Profissional", "Consultoria"]);
-    expect(screen.getAllByText("R$ 000")).toHaveLength(3);
+    const struck = [...container.querySelectorAll("s")].map((price) =>
+      price.textContent?.replace(/\s/g, " ")
+    );
+    expect(struck).toEqual(["R$ 199,00", "R$ 399,00", "R$ 199,00"]);
+    const text = container.textContent?.replace(/\s/g, " ") ?? "";
+    ["R$ 159,20", "R$ 319,20"].forEach((price) => expect(text).toContain(price));
+    expect(text).toContain("por CNPJ");
+    expect(screen.getAllByText("-20%")).toHaveLength(3);
+    expect(screen.getByText(LAUNCH_CONDITION)).toBeInTheDocument();
     expect(screen.getByText("Mais escolhido")).toBeInTheDocument();
-    expect(screen.getByText("Exemplo: valores e limites ainda não definidos")).toBeInTheDocument();
+    expect(screen.getByText("Mínimo de 5 CNPJs")).toBeInTheDocument();
   });
 
-  it("opens the trial dialog from every plan with the same label and the plan prefilled", () => {
-    render(<Plans items={plans.items} />);
-    const ctas = screen.getAllByRole("button", { name: "Fale com nosso time" });
-    expect(ctas).toHaveLength(4);
-    ctas.forEach((cta) => expect(cta).toHaveAttribute("aria-haspopup", "dialog"));
-    expect(ctas.slice(0, 3).map((cta) => cta.getAttribute("data-cta"))).toEqual([
-      "plan",
-      "plan",
-      "plan",
-    ]);
+  it("opens the trial dialog from each plan with its own label and plan", () => {
+    render(<Plans />);
+    [
+      ["Testar o Essencial", "essencial"],
+      ["Testar o Profissional", "profissional"],
+      ["Testar a Consultoria", "consultoria"],
+    ].forEach(([name, plan]) => {
+      const cta = screen.getByRole("button", { name });
+      expect(cta).toHaveAttribute("aria-haspopup", "dialog");
+      expect(cta).toHaveAttribute("data-cta", "plan");
+      expect(cta.closest("[data-plan]")).toHaveAttribute("data-plan", plan);
+    });
+    expect(screen.getByRole("link", { name: "Fale com nosso time" })).toHaveAttribute(
+      "href",
+      "/contato/"
+    );
   });
 
   it("uses no forbidden term", () => {
-    const { container } = render(<Plans items={plans.items} />);
-    FORBIDDEN_TERMS.filter((term) => term !== placeholderCopy.badgePrefix).forEach((term) =>
+    const { container } = render(<Plans />);
+    FORBIDDEN_TERMS.forEach((term) =>
       expect(container.textContent?.toLowerCase()).not.toContain(term.toLowerCase())
     );
   });
@@ -64,7 +78,7 @@ describe("AppTeaser", () => {
 });
 
 describe("About", () => {
-  it("ships the mission and values without the example team", () => {
+  it("ships the mission, three values and the real team with illustrated avatars", () => {
     const { container } = render(<About />);
     expect(container.querySelector("section#quem-somos")).toHaveAttribute(
       "aria-labelledby",
@@ -73,16 +87,21 @@ describe("About", () => {
     expect(
       screen.getByText(/A Qore existe para que a pequena e a média empresa/)
     ).toBeInTheDocument();
-    const values = screen.getAllByRole("list")[0];
+    const [values, team] = screen.getAllByRole("list");
     expect(within(values).getAllByRole("listitem")).toHaveLength(3);
-    expect(container.querySelector("[data-placeholder]")).toBeNull();
-    expect(screen.queryByText("Nome Exemplo 1")).not.toBeInTheDocument();
-  });
-
-  it("previews four example team cards with the flag on", () => {
-    vi.stubEnv("NEXT_PUBLIC_SHOW_PLACEHOLDERS", "true");
-    render(<About />);
-    expect(screen.getAllByText("Exemplo: pessoa fictícia")).toHaveLength(4);
-    expect(screen.getByText("Nome Exemplo 4")).toBeInTheDocument();
+    expect(
+      within(team)
+        .getAllByRole("heading", { level: 3 })
+        .map((name) => name.textContent)
+    ).toEqual(["Emerson Silva", "Jairo Iglesias", "Flávio Márcio de Sousa", "Wellington"]);
+    expect(screen.getByText("Produto e especialista em licitações")).toBeInTheDocument();
+    team.querySelectorAll("img").forEach((avatar) => {
+      expect(avatar).toHaveAttribute("alt", "");
+      expect(existsSync(join(process.cwd(), "public", avatar.getAttribute("src") ?? ""))).toBe(
+        true
+      );
+    });
+    expect(team.querySelectorAll("img")).toHaveLength(4);
+    expect(container.textContent).not.toMatch(/Nome Exemplo|Exemplo/);
   });
 });

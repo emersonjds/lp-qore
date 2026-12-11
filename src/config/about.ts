@@ -1,4 +1,4 @@
-import type { PlaceholderBlock, TeamMember } from "@/types";
+import type { TeamMember } from "@/types";
 
 export const aboutContent = {
   eyebrow: "Quem somos",
@@ -20,14 +20,20 @@ export const aboutContent = {
       text: "A Qore informa riscos. Quem decide a habilitação é a comissão de contratação.",
     },
   ],
-  teamBadge: "Exemplo: pessoa fictícia",
+  teamLabel: "Time da Qore",
 } as const;
 
-export const team: PlaceholderBlock<TeamMember> = {
-  placeholder: true,
-  items: [1, 2, 3, 4].map((position) => ({
-    name: `Nome Exemplo ${position}`,
-    role: "Cargo de exemplo",
-    bio: "Texto de exemplo sobre a pessoa.",
-  })),
-};
+export const team: readonly TeamMember[] = [
+  {
+    name: "Emerson Silva",
+    role: "Cofundador · full stack, líder de front e mobile",
+    avatar: "/avatars/emerson.svg",
+  },
+  { name: "Jairo Iglesias", role: "Backend", avatar: "/avatars/jairo.svg" },
+  { name: "Flávio Márcio de Sousa", role: "Dados e IA", avatar: "/avatars/flavio.svg" },
+  {
+    name: "Wellington",
+    role: "Produto e especialista em licitações",
+    avatar: "/avatars/wellington.svg",
+  },
+];
