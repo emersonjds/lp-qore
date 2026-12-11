@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site";
-import { buildRootMetadata } from "../site-metadata";
+import { buildPageMetadata, buildRootMetadata } from "../site-metadata";
 
 const metadata = buildRootMetadata({
   ...siteConfig,
@@ -45,6 +45,46 @@ describe("buildRootMetadata", () => {
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
       images: ["/og.png?v=2"],
+    });
+  });
+});
+
+describe("hreflang", () => {
+  it("declares the home as the pt-BR version", () => {
+    expect(metadata.alternates?.languages).toEqual({ "pt-BR": "/" });
+  });
+});
+
+describe("buildPageMetadata", () => {
+  const page = buildPageMetadata({
+    siteName: "Qore",
+    title: "Falar com a gente",
+    description: "Conte o porte da empresa.",
+    path: "/contato/",
+  });
+
+  it("gives the subpage its own title, description, canonical and hreflang", () => {
+    expect(page).toMatchObject({
+      title: "Falar com a gente",
+      description: "Conte o porte da empresa.",
+      alternates: { canonical: "/contato/", languages: { "pt-BR": "/contato/" } },
+    });
+  });
+
+  it("shares the subpage, not the home, on Open Graph and Twitter", () => {
+    expect(page.openGraph).toMatchObject({
+      type: "website",
+      locale: "pt_BR",
+      url: "/contato/",
+      siteName: "Qore",
+      title: "Falar com a gente | Qore",
+      description: "Conte o porte da empresa.",
+      images: [{ url: "/og.png?v=2", width: 1200, height: 630 }],
+    });
+    expect(page.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: "Falar com a gente | Qore",
+      description: "Conte o porte da empresa.",
     });
   });
 });
