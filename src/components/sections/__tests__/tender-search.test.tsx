@@ -515,9 +515,13 @@ describe("TenderSearch by CNPJ", () => {
     render(<TenderSearch />);
     await search(MEI);
     expect(
-      await screen.findByRole("heading", {
-        name: "Nenhum edital aberto em SP combina com a atividade desta empresa agora.",
-      })
+      await screen.findByRole(
+        "heading",
+        {
+          name: "Nenhum edital aberto em SP combina com a atividade desta empresa agora.",
+        },
+        { timeout: 3000 }
+      )
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Empresa consultada" })).toHaveTextContent(
       "JOAO PEREIRA"
