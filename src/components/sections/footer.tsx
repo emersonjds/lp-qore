@@ -6,6 +6,7 @@ import { footerNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { hasFooterLegalLine } from "@/lib/legal";
 import { ACCESS_FORM_FIELDS, ACCESS_FORM_NAME } from "@/lib/tender-access";
+import { TRIAL_FORM_FIELDS, TRIAL_FORM_NAME } from "@/lib/trial-form";
 import type { LegalIdentity } from "@/types";
 
 interface FooterProps {
@@ -13,9 +14,14 @@ interface FooterProps {
   legal?: LegalIdentity;
 }
 
-const AccessDetectionForm = () => (
-  <form name={ACCESS_FORM_NAME} data-netlify="true" netlify-honeypot="bot-field" hidden>
-    {ACCESS_FORM_FIELDS.map((field) => (
+interface DetectionFormProps {
+  name: string;
+  fields: readonly string[];
+}
+
+const DetectionForm = ({ name, fields }: DetectionFormProps) => (
+  <form name={name} data-netlify="true" netlify-honeypot="bot-field" hidden>
+    {fields.map((field) => (
       <input key={field} name={field} type="hidden" />
     ))}
   </form>
@@ -26,7 +32,8 @@ export const Footer = ({
   legal = siteConfig.legal,
 }: FooterProps) => (
   <footer className="bg-surface-low">
-    <AccessDetectionForm />
+    <DetectionForm name={ACCESS_FORM_NAME} fields={ACCESS_FORM_FIELDS} />
+    <DetectionForm name={TRIAL_FORM_NAME} fields={TRIAL_FORM_FIELDS} />
     <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -34,6 +41,7 @@ export const Footer = ({
           <p className="text-body-md text-foreground">{footerContent.slogan}</p>
         </div>
         <p className="text-caption text-muted-foreground">{footerContent.coverage}</p>
+        <p className="text-caption text-muted-foreground">{footerContent.disclaimer}</p>
         <p className="text-caption text-muted-foreground">
           © {year} {siteConfig.name}. Todos os direitos reservados.
         </p>

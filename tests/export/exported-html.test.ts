@@ -2,6 +2,12 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { measureInitialJavaScript } from "../../scripts/initial-javascript.mjs";
+import {
+  placeholderBlocks,
+  placeholderCopy,
+  placeholderStrings,
+} from "../../src/config/placeholders";
+import { findPlaceholderLeaks } from "../../src/lib/placeholder-scan";
 import { FORBIDDEN_TERMS } from "../forbidden-terms";
 import baseline from "./initial-js-baseline.json";
 
@@ -29,6 +35,19 @@ beforeAll(() => {
 });
 
 describe("exported HTML", () => {
+  it("ships no example content unless the preview flag is on", () => {
+    if (process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true") return;
+    const fakeStrings = placeholderStrings(placeholderBlocks);
+    const leaks = listHtmlFiles().flatMap((file) =>
+      findPlaceholderLeaks(
+        readFileSync(file, "utf8"),
+        fakeStrings,
+        placeholderCopy.badgePrefix
+      ).map((marker) => `${file}: ${marker}`)
+    );
+    expect(leaks).toEqual([]);
+  });
+
   it("inlines the stylesheet with font URLs that resolve from any page", () => {
     listHtmlFiles().forEach((file) => {
       const html = readFileSync(file, "utf8");

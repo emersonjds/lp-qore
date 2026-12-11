@@ -14,7 +14,7 @@ describe("Primary CTAs", () => {
       <>
         <Header appUrl={null} />
         <Hero />
-        <EndCta appUrl={null} />
+        <EndCta />
         <Contact />
       </>
     );
@@ -22,7 +22,7 @@ describe("Primary CTAs", () => {
       ...document.body.querySelectorAll('[data-slot="button"][data-variant="default"]'),
     ];
     expect(primaryButtons.map((button) => button.getAttribute("data-cta"))).toEqual(
-      expect.arrayContaining(["hero-primary", "end-primary", "contact-submit"])
+      expect.arrayContaining(["hero-primary", "trial-submit", "contact-submit"])
     );
     primaryButtons.forEach((button) => {
       expect(button).toHaveClass("bg-primary", "text-primary-foreground");

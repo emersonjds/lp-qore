@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import { FORBIDDEN_TERMS } from "../forbidden-terms";
 
 const SOURCE_DIRECTORY = join(process.cwd(), "src");
+const PLACEHOLDER_ONLY_FILE =
+  /\/(testimonials|testimonials-carousel)\.(ts|tsx)$|\/__tests__\/testimonials\.test\.tsx$/;
 
 const listSourceFiles = (): string[] =>
   readdirSync(SOURCE_DIRECTORY, { recursive: true, withFileTypes: true })
@@ -13,8 +15,10 @@ const listSourceFiles = (): string[] =>
 
 describe("source content", () => {
   it.each(FORBIDDEN_TERMS)("never mentions %s", (term) => {
-    const offenders = listSourceFiles().filter((file) =>
-      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase())
+    const offenders = listSourceFiles().filter(
+      (file) =>
+        readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase()) &&
+        !(term === "depoimento" && PLACEHOLDER_ONLY_FILE.test(file))
     );
     expect(offenders).toEqual([]);
   });

@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { assertPlaceholderPolicy } from "./src/config/placeholders";
+
+assertPlaceholderPolicy();
 
 const nextConfig: NextConfig = {
   output: "export",

@@ -258,6 +258,7 @@ git push origin main                 # publica
 - [ ] **Dados legais:** preencher `siteConfig.legal` em `src/config/site.ts` (razão social, CNPJ, cidade/UF, e-mail de contato e encarregado de dados). Enquanto estiverem vazios, o rodapé não mostra CNPJ e a política de privacidade exibe um aviso no lugar dos dados do controlador. **Não publique em produção sem isso.**
 - [ ] **Domínio:** apontar o DNS de o domínio próprio para o Netlify, ativar HTTPS e trocar `NEXT_PUBLIC_SITE_URL` em `netlify.toml` (hoje `https://qorelicitacoes.netlify.app`, provisório) para o domínio próprio.
 - [ ] **Formulário:** notificações do Netlify Forms configuradas e testadas com um envio real.
+- [ ] Depoimentos, planos e equipe: trocar o conteúdo de exemplo e virar placeholder: false (QORE-49, QORE-140).
 - [ ] **`pnpm verify`** verde no commit publicado.
 
 A retenção dos dados de contato é de 12 meses, já definida e publicada na política de privacidade.

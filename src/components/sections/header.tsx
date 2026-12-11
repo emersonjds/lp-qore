@@ -5,7 +5,7 @@ import { Logo } from "@/components/ui/logo";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { headerCopy } from "@/config/home-content";
 import { siteConfig } from "@/config/site";
-import { GateButton } from "./gate-button";
+import { TrialButton } from "./trial-button";
 
 interface HeaderProps {
   appUrl?: string | null;
@@ -26,29 +26,24 @@ export const Header = ({ appUrl = siteConfig.appUrl }: HeaderProps) => (
           <Logo />
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
-          {appUrl ? (
+          {appUrl && (
             <>
               <a
                 href={`${appUrl}/signin`}
-                className="inline-flex min-h-11 items-center rounded-md px-3 text-label-md text-foreground hover:text-primary"
+                className="inline-flex min-h-11 items-center rounded-md px-2 text-label-md text-foreground hover:text-primary sm:px-3"
               >
                 {headerCopy.signIn}
               </a>
-              <Button asChild variant="outline" className="px-4">
-                <a href={`${appUrl}/signup`} data-cta="header">
+              <Button asChild variant="outline" className="hidden px-4 md:inline-flex">
+                <a href={`${appUrl}/signup`} data-cta="header-signup">
                   {headerCopy.signUp}
                 </a>
               </Button>
             </>
-          ) : (
-            <GateButton
-              label={headerCopy.requestAccess}
-              appUrl={null}
-              variant="outline"
-              className="px-4"
-              cta="header"
-            />
           )}
+          <TrialButton source="header" variant="outline" className="px-3 md:px-4">
+            {headerCopy.contactTeam}
+          </TrialButton>
         </div>
       </div>
     </Container>
