@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
+import { JsonLd } from "@/components/layout/json-ld";
 import { ControllerIdentity } from "@/components/privacy/controller-identity";
+import { PRIVACY_HREF } from "@/config/navigation";
 import { privacyContent } from "@/config/privacy";
 import { siteConfig } from "@/config/site";
+import { buildPageMetadata } from "@/lib/site-metadata";
+import { buildBreadcrumbs } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  siteName: siteConfig.name,
   title: privacyContent.title,
   description: privacyContent.description,
-  alternates: { canonical: "/privacidade/" },
-};
+  path: PRIVACY_HREF,
+});
 
 const SECTION_TITLE_CLASS = "mt-10 text-headline-sm";
 const { purpose, collectedData, legalBasis, retention, rights, controller } =
@@ -16,6 +21,13 @@ const { purpose, collectedData, legalBasis, retention, rights, controller } =
 
 const PrivacyPage = () => (
   <main id="conteudo" tabIndex={-1} className="pt-10 pb-16 md:pt-16">
+    <JsonLd
+      data={buildBreadcrumbs({
+        siteName: siteConfig.name,
+        siteUrl: siteConfig.url,
+        page: { name: privacyContent.title, path: PRIVACY_HREF },
+      })}
+    />
     <Container className="max-w-3xl text-body-md text-foreground [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">
       <h1 className="text-headline-xl-mobile md:text-headline-xl">{privacyContent.title}</h1>
       <p className="text-muted-foreground">{privacyContent.lastUpdated}</p>

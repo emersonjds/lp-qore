@@ -56,12 +56,13 @@ describe("HomePage", () => {
     vi.unstubAllEnvs();
   });
 
-  it("publishes the ten FAQ answers as structured data", () => {
+  it("publishes every FAQ answer, glossary included, as structured data", () => {
     const { container } = render(<HomePage />);
     const jsonLd = container.querySelector('script[type="application/ld+json"]')?.textContent;
     const graph: unknown = JSON.parse(jsonLd ?? "{}");
     expect(JSON.stringify(graph)).toContain("Por que só São Paulo?");
-    expect(jsonLd?.match(/"@type":"Question"/g)).toHaveLength(10);
+    expect(jsonLd?.match(/"@type":"Question"/g)).toHaveLength(14);
+    expect(JSON.stringify(graph)).toContain("O que é pregão?");
   });
 
   it("drops the removed radar, tour and contact sections", () => {
@@ -77,6 +78,23 @@ describe("TenderPage", () => {
     expect(tenderMetadata.robots).toEqual({ index: false, follow: true });
     const { container } = render(<TenderPage />);
     expect(container.querySelector("main#conteudo")).not.toBeNull();
+  });
+});
+
+describe("subpage structured data", () => {
+  it.each([
+    ["Falar com a gente", "https://qore.com.br/contato/", ContactPage],
+    ["Política de Privacidade", "https://qore.com.br/privacidade/", PrivacyPage],
+  ])("links %s back to the home in a breadcrumb", (name, url, Page) => {
+    const { container } = render(<Page />);
+    const jsonLd = container.querySelector('script[type="application/ld+json"]')?.textContent;
+    expect(JSON.parse(jsonLd ?? "{}")).toMatchObject({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { position: 1, item: "https://qore.com.br/" },
+        { position: 2, name, item: url },
+      ],
+    });
   });
 });
 

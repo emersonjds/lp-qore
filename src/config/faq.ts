@@ -14,6 +14,26 @@ export const faqItems: readonly FAQItem[] = [
       "É o Portal Nacional de Contratações Públicas, o site oficial onde órgãos públicos divulgam seus editais. A busca da Qore consulta os editais publicados nele.",
   },
   {
+    question: "O que é um edital?",
+    answer:
+      "É o documento em que o órgão público diz o que vai contratar, as regras da disputa, os documentos de habilitação e os prazos. Pela Lei 14.133/2021 (art. 54), o edital é publicado na íntegra no PNCP.",
+  },
+  {
+    question: "O que é pregão?",
+    answer:
+      "É a modalidade de licitação obrigatória para comprar bens e serviços comuns, decidida pelo menor preço ou pelo maior desconto (Lei 14.133/2021, art. 6º, XLI). De preferência, a sessão acontece pela internet (art. 17, § 2º).",
+  },
+  {
+    question: "O que são ME e EPP?",
+    answer:
+      "Microempresa (ME) é a que fatura até R$ 360 mil por ano; empresa de pequeno porte (EPP), acima disso e até R$ 4,8 milhões (Lei Complementar 123/2006, art. 3º). Nas licitações, elas têm tratamento diferenciado, como prazo extra para regularizar certidões fiscais e preferência no desempate (arts. 42 a 49).",
+  },
+  {
+    question: "O que é CNAE?",
+    answer:
+      "É a Classificação Nacional de Atividades Econômicas, o código que diz o que a empresa faz. Ele aparece no cartão CNPJ da Receita Federal. A Qore usa os CNAEs da sua empresa para montar o radar de editais.",
+  },
+  {
     question: "Por que só São Paulo?",
     answer:
       "A Qore cobre o estado de São Paulo. Preferimos cobrir bem uma região a cobrir várias pela metade.",

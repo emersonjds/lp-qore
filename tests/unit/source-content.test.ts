@@ -48,12 +48,12 @@ describe("source content", () => {
     expect(existsSync(join(SOURCE_DIRECTORY, "app", "login"))).toBe(false);
   });
 
-  it("publishes no software offer in structured data", () => {
+  it("publishes no offer, rating or review in structured data", () => {
     const structuredData = readFileSync(
       join(SOURCE_DIRECTORY, "lib", "structured-data.ts"),
       "utf8"
     );
-    expect(structuredData).not.toContain("SoftwareApplication");
+    expect(structuredData).not.toMatch(/aggregateRating|"review"/);
     expect(structuredData).not.toContain("Offer");
   });
 });

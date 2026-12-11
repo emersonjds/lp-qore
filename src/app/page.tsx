@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/layout/json-ld";
 import { PlaceholderGate } from "@/components/layout/placeholder-gate";
 import { About } from "@/components/sections/about";
 import { AppTeaser } from "@/components/sections/app-teaser";
@@ -14,22 +15,18 @@ import { faqItems } from "@/config/faq";
 import { plans } from "@/config/plans";
 import { siteConfig } from "@/config/site";
 import { testimonials } from "@/config/testimonials";
-import { buildStructuredData, serializeJsonLd } from "@/lib/structured-data";
+import { buildStructuredData } from "@/lib/structured-data";
 
 const HomePage = () => (
   <main id="conteudo" tabIndex={-1}>
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: serializeJsonLd(
-          buildStructuredData({
-            siteName: siteConfig.name,
-            siteUrl: siteConfig.url,
-            description: siteConfig.description,
-            faqItems,
-          })
-        ),
-      }}
+    <JsonLd
+      data={buildStructuredData({
+        siteName: siteConfig.name,
+        siteUrl: siteConfig.url,
+        description: siteConfig.description,
+        faqItems,
+        legal: siteConfig.legal,
+      })}
     />
     <Hero />
     <CoverageMarquee />

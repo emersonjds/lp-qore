@@ -66,7 +66,7 @@ describe("rendered landing page", () => {
     await expect(page.getByRole("button", { name: "Buscar editais" }).isVisible()).resolves.toBe(
       true
     );
-    await expect(page.locator("#faq details").count()).resolves.toBe(10);
+    await expect(page.locator("#faq details").count()).resolves.toBe(14);
     await context.close();
   });
 
