@@ -104,9 +104,13 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
             </div>
           </div>
           <div
+            id="hero-results"
+            className="hidden lg:relative lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:block"
+          />
+          <div
             data-hero-notifications
             aria-hidden="true"
-            className="hidden lg:col-span-5 lg:block lg:self-end"
+            className="hidden lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:block lg:self-end"
           >
             <ul className="flex flex-col items-end gap-3">
               {heroContent.notifications.map((notification, index) => (
