@@ -1,6 +1,7 @@
 import { resolveSiteUrl } from "@/lib/site-url";
 import { resolveAppUrl } from "@/lib/tender-access";
 import type { LegalIdentity } from "@/types";
+import { legalIdentity } from "./legal-identity";
 
 interface SiteConfig {
   name: string;
@@ -25,12 +26,5 @@ export const siteConfig: SiteConfig = {
     "Busca grátis nos editais do PNCP. Acompanhe prazos e riscos de habilitação com uma conta.",
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   appUrl: resolveAppUrl(process.env.NEXT_PUBLIC_APP_URL),
-  legal: {
-    companyName: "",
-    taxId: "",
-    city: "",
-    state: "",
-    contactEmail: "",
-    dataProtectionOfficer: "",
-  },
+  legal: legalIdentity,
 };

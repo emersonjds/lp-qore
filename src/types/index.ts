@@ -22,3 +22,38 @@ export interface HowItWorksStep {
   title: string;
   description: string;
 }
+
+export interface PlaceholderBlock<T> {
+  placeholder: boolean;
+  items: readonly T[];
+}
+
+export interface CoverageMunicipality {
+  slug: string;
+  name: string;
+  src: string;
+  width: number;
+  height: number;
+  source: string;
+  license: string;
+  attribution: string | null;
+}
+
+export interface MarketStat {
+  value: string;
+  label: string;
+  source: string;
+  sourceUrl: string;
+  checkedOn: string;
+}
+
+export type FeatureScreenId = "radar" | "resumo" | "checklist" | "prazos" | "proposta" | "equipe";
+
+export interface FeatureTab {
+  id: FeatureScreenId;
+  label: string;
+  title: string;
+  description: string;
+  bullets: readonly string[];
+  note?: string;
+}
