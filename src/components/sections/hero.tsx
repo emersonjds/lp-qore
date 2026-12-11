@@ -24,7 +24,7 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
       id="busca-editais"
       aria-labelledby="hero-title"
       data-tone="dark"
-      className="relative isolate -mt-16 min-h-[min(100svh,980px)] overflow-hidden pt-28 pb-16 text-snow bg-mesh-dark md:pt-36 lg:pb-20"
+      className="relative isolate -mt-16 min-h-[min(100svh,980px)] overflow-hidden bg-mesh-dark pt-28 pb-16 text-snow md:pt-36 lg:pb-20"
     >
       <span aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
       <div
