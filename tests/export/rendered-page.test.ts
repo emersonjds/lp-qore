@@ -66,7 +66,7 @@ describe("rendered landing page", () => {
     await expect(page.getByRole("button", { name: "Buscar editais" }).isVisible()).resolves.toBe(
       true
     );
-    await expect(page.locator("#faq details").count()).resolves.toBe(14);
+    await expect(page.locator("#faq details").count()).resolves.toBe(15);
     await context.close();
   });
 
@@ -115,11 +115,12 @@ describe("rendered landing page", () => {
   it("opens and closes an FAQ answer natively", async () => {
     const page = await browser.newPage();
     await page.goto(baseUrl);
-    const question = page.locator("#faq summary").first();
-    await question.click();
     await expect(page.locator("#faq details").first().getAttribute("open")).resolves.toBe("");
+    const question = page.locator("#faq summary").nth(1);
     await question.click();
-    await expect(page.locator("#faq details").first().getAttribute("open")).resolves.toBeNull();
+    await expect(page.locator("#faq details").nth(1).getAttribute("open")).resolves.toBe("");
+    await question.click();
+    await expect(page.locator("#faq details").nth(1).getAttribute("open")).resolves.toBeNull();
     await page.close();
   });
 
