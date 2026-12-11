@@ -44,8 +44,10 @@ describe("SearchVariantToggle", () => {
     renderWithHero();
     await userEvent.click(screen.getByRole("radio", { name: "Versão B" }));
     expect(screen.getByTestId("hero")).toHaveAttribute("data-search-variant", "b");
+    expect(screen.getByTestId("hero")).toHaveAttribute("data-tone", "light");
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe("b");
     await userEvent.click(screen.getByRole("radio", { name: "Versão A" }));
     expect(screen.getByTestId("hero")).toHaveAttribute("data-search-variant", "a");
+    expect(screen.getByTestId("hero")).toHaveAttribute("data-tone", "dark");
   });
 });

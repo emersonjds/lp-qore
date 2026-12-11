@@ -12,9 +12,10 @@ const asVariant = (value: string | null): SearchVariant | null =>
   VARIANTS.find((variant) => variant === value) ?? null;
 
 const applyVariant = (variant: SearchVariant) => {
-  document
-    .querySelectorAll<HTMLElement>("[data-search-variant]")
-    .forEach((hero) => hero.setAttribute("data-search-variant", variant));
+  document.querySelectorAll<HTMLElement>("[data-search-variant]").forEach((hero) => {
+    hero.setAttribute("data-search-variant", variant);
+    hero.setAttribute("data-tone", variant === "b" ? "light" : "dark");
+  });
   window.localStorage.setItem(STORAGE_KEY, variant);
 };
 

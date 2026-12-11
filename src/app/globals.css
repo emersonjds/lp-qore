@@ -380,16 +380,31 @@ html {
   display: none;
 }
 
-[data-search-variant="b"] .hero-search-band::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -2.25rem;
-  left: -100vw;
-  right: -100vw;
-  height: 400vh;
-  background: linear-gradient(to bottom, transparent, var(--color-background) 2.25rem);
-  pointer-events: none;
+#busca-editais[data-search-variant="b"] {
+  --color-snow: var(--color-ink-900);
+  --color-snow-muted: #475569;
+  --color-luz-soft: var(--color-primary);
+  --color-luz: #059669;
+  --gradient-luz: linear-gradient(100deg, #047857 0%, #059669 45%, #65a30d 100%);
+  background: #ffffff;
+}
+
+[data-search-variant="b"] [data-hero-notifications] {
+  --color-snow: #e8f0fa;
+  --color-snow-muted: #a3b3c7;
+}
+
+[data-search-variant="b"] :is(.bg-grain, .hero-scrim) {
+  display: none;
+}
+
+[data-search-variant="b"] .results-panel {
+  --color-card: #f8fafc;
+  --color-surface-low: #f1f5f9;
+  --color-primary-foreground: #ffffff;
+  --color-destructive-text: #be123c;
+  background: rgb(255 255 255 / 0.86);
+  box-shadow: 0 20px 48px -20px rgb(11 28 48 / 0.22);
 }
 
 [data-search-variant="b"] .hero-search {
@@ -404,7 +419,6 @@ html {
   background: var(--color-surface-low);
 }
 
-[data-search-variant="b"] .hero-after-search,
 [data-search-variant="b"] #cobertura {
   --color-snow: var(--color-ink-900);
   --color-snow-muted: #475569;

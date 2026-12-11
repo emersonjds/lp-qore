@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { marketStats } from "@/config/market-data";
+import { marketContent, marketStats } from "@/config/market-data";
 import { MarketData } from "../market-data";
 
 describe("MarketData", () => {
@@ -25,7 +25,7 @@ describe("MarketData", () => {
     values.slice(1).forEach((value) => expect(value).not.toHaveClass("text-display-stat"));
   });
 
-  it("numbers every stat and lists the sources once under the grid", () => {
+  it("shows each stat without footnote marks and cites the source once", () => {
     const { container } = render(<MarketData />);
     const figures = [...container.querySelectorAll("figure")];
     expect(figures).toHaveLength(marketStats.length);
@@ -33,26 +33,19 @@ describe("MarketData", () => {
       const stat = marketStats[index];
       expect(figure).toHaveTextContent(stat?.value ?? "missing");
       expect(figure).toHaveTextContent(stat?.label ?? "missing");
-      expect(figure.querySelector("sup")).toHaveTextContent(String(index + 1));
-      expect(figure.querySelector("a")).toBeNull();
+      expect(figure.querySelector("sup")).toBeNull();
     });
-    const footnoteLists = container.querySelectorAll("[data-market-footnotes]");
-    expect(footnoteLists).toHaveLength(1);
-    const notes = [...(footnoteLists[0]?.querySelectorAll("li") ?? [])];
-    expect(notes).toHaveLength(marketStats.length);
-    notes.forEach((note, index) => {
-      expect(note).toHaveTextContent(marketStats[index]?.source ?? "missing");
-      expect(note.querySelector("a")).toHaveAttribute("href", marketStats[index]?.sourceUrl);
-    });
+    expect(container.querySelector("[data-market-footnotes]")).toBeNull();
+    expect(screen.getByRole("link", { name: marketContent.source })).toHaveAttribute(
+      "href",
+      marketContent.sourceUrl
+    );
   });
 
-  it("closes with the SP scope and a link to the search", () => {
-    render(<MarketData />);
-    expect(
-      screen.getByText(
-        "Os números são do país inteiro. A Qore começa por São Paulo e cresce daqui."
-      )
-    ).toBeInTheDocument();
+  it("drops the legal-date lead and the SP closing line, keeping the search link", () => {
+    const { container } = render(<MarketData />);
+    expect(container).not.toHaveTextContent("Desde 30/12/2023");
+    expect(container).not.toHaveTextContent("Os números são do país inteiro");
     expect(screen.getByRole("link", { name: "Ver editais abertos" })).toHaveAttribute(
       "href",
       "#busca"

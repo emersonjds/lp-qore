@@ -1,4 +1,8 @@
+import { plans } from "@/config/plans";
+import { formatPrice } from "@/lib/plan-pricing";
 import type { FAQItem } from "@/types";
+
+const [essencial, profissional, consultoria] = plans;
 
 export const faqContent = {
   eyebrow: "Dúvidas",
@@ -60,8 +64,7 @@ export const faqItems: readonly FAQItem[] = [
   },
   {
     question: "Quanto custa a Qore?",
-    answer:
-      "Essencial R$ 199/mês, Profissional R$ 399/mês e Consultoria R$ 199 por CNPJ (mínimo de 5). Contratos fechados até 30/06/2027 têm 20% de desconto por 12 meses.",
+    answer: `Essencial ${formatPrice(essencial?.listPrice ?? 0)}/mês, Profissional ${formatPrice(profissional?.listPrice ?? 0)}/mês e Consultoria ${formatPrice(consultoria?.listPrice ?? 0)} por CNPJ (mínimo de 5). Contratos fechados até 30/06/2027 têm 20% de desconto por 12 meses.`,
   },
   {
     question: "A Qore garante a habilitação da minha empresa?",
