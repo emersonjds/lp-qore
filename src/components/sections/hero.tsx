@@ -33,7 +33,7 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
         <span aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-[60vh] [mask-image:linear-gradient(to_bottom,#000_60%,transparent)] opacity-90 lg:inset-x-auto lg:top-24 lg:right-0 lg:h-[min(100svh,940px)] lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent,#000_16%)] lg:opacity-100"
+          className="hero-map absolute inset-x-0 top-0 -z-10 h-[60vh] [mask-image:linear-gradient(to_bottom,#000_60%,transparent)] opacity-90 lg:inset-x-auto lg:top-24 lg:right-0 lg:h-[min(100svh,940px)] lg:w-[62%] lg:[mask-image:linear-gradient(to_right,transparent,#000_16%)] lg:opacity-100"
         >
           <HeroSceneLoader />
         </div>

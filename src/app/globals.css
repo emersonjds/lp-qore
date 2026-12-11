@@ -346,6 +346,13 @@ html {
   box-shadow: 0 0 0 1px var(--color-border);
 }
 
+@media (min-width: 64rem) {
+  [data-search-variant="b"] .hero-map {
+    top: 4rem;
+    height: 34rem;
+  }
+}
+
 @layer components {
   .scroll-progress {
     visibility: hidden;
