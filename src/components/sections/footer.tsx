@@ -45,8 +45,8 @@ export const Footer = ({
           {footerContent.coverage}
         </p>
         <div className="flex flex-wrap gap-3">
-          <AppBadge store="appStore" tone="inverse" />
-          <AppBadge store="googlePlay" tone="inverse" />
+          <AppBadge store="appStore" />
+          <AppBadge store="googlePlay" />
         </div>
       </div>
       <nav

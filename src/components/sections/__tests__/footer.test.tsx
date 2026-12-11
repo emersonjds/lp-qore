@@ -83,10 +83,10 @@ describe("Footer", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows both store badges as coming soon on the light-on-dark surface", () => {
+  it("shows both official store badges, opening the trial dialog until the links exist", () => {
     render(<Footer year={2026} legal={emptyLegal} />);
-    ["App Store, em breve", "Google Play, em breve"].forEach((name) =>
-      expect(screen.getByRole("img", { name })).toHaveClass("bg-white/10")
+    ["Baixe na App Store", "Disponível no Google Play"].forEach((name) =>
+      expect(screen.getByRole("button", { name })).toHaveClass("bg-black")
     );
   });
 });
