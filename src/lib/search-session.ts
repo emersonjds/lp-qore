@@ -109,6 +109,14 @@ export const lastSearchHref = (): string => {
   return typeof href === "string" && href.startsWith("/?") ? href : "/";
 };
 
+export const clearLastSearch = (): void => {
+  try {
+    window.sessionStorage.removeItem(LAST_SEARCH_KEY);
+  } catch {
+    // Storage blocked: nothing was saved.
+  }
+};
+
 export const readGateEmail = (): string => {
   const email = read(GATE_EMAIL_KEY);
   return typeof email === "string" ? email : "";

@@ -25,7 +25,6 @@ interface CompanyResultsProps {
   appUrl: string | null;
   isSlow: boolean;
   listRef: RefObject<HTMLOListElement | null>;
-  onRefine: () => void;
   onRetry: () => void;
   onSearchByProduct: () => void;
   onOpenTender: (event: MouseEvent<HTMLOListElement>) => void;
@@ -85,7 +84,6 @@ export const CompanyResults = ({
   appUrl,
   isSlow,
   listRef,
-  onRefine,
   onRetry,
   onSearchByProduct,
   onOpenTender,
@@ -100,16 +98,6 @@ export const CompanyResults = ({
 
   return (
     <div className="flex flex-col gap-4">
-      {stage.kind === "results" && (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 tabIndex={-1} className="text-title-md break-words text-foreground">
-            {cnpjCopy.resultCount(company.name, stage.tenders.length)}
-          </h2>
-          <Button type="button" variant="ghost" size="sm" onClick={onRefine}>
-            {resultsCopy.refine}
-          </Button>
-        </div>
-      )}
       <CompanyCard company={company} />
       <p className="text-caption text-muted-foreground">{cnpjCopy.source}</p>
       {(stage.kind === "results" || stage.kind === "loading") && (

@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { lastSearchHref } from "@/lib/search-session";
+import { installMatchMediaMock } from "@/test-utils/browser-mocks";
 import { TenderSearch } from "../tender-search";
 import active from "./fixtures/brasilapi-active.json";
 import inactive from "./fixtures/brasilapi-inactive.json";
@@ -141,8 +142,9 @@ describe("TenderSearch", () => {
     await user.click(screen.getByRole("button", { name: "Ver mais 10 editais" }));
     expect(await screen.findByText("Refine o termo para ver outros editais.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Ver mais 10 editais" })).not.toBeInTheDocument();
-    await user.click(screen.getAllByRole("button", { name: "Refinar busca" })[1]!);
+    await user.click(screen.getByRole("button", { name: "Refinar busca" }));
     expect(screen.getByRole("searchbox")).toHaveFocus();
+    expect(screen.queryByRole("list", { name: "Editais encontrados" })).not.toBeInTheDocument();
   });
 
   it("keeps loaded cards when loading more fails", async () => {
@@ -313,6 +315,89 @@ describe("TenderSearch", () => {
       await Promise.resolve();
     });
     expect(screen.getByRole("alert")).toHaveTextContent("Não conseguimos consultar o PNCP agora.");
+  });
+});
+
+describe("TenderSearch results panel", () => {
+  const renderInHero = () =>
+    render(
+      <>
+        <TenderSearch />
+        <div id="hero-results" data-testid="hero-results" />
+      </>
+    );
+
+  it("opens the results in the hero panel and focuses its heading", async () => {
+    fetchMock.mockReturnValue(json(page(1, 2, 2)));
+    renderInHero();
+    await search("limpeza");
+    const heading = await screen.findByRole("heading", {
+      name: "2 editais abertos em SP para “limpeza”",
+    });
+    const host = screen.getByTestId("hero-results");
+    expect(host).toContainElement(heading);
+    expect(within(host).getByRole("region", { name: /limpeza/ })).toBeInTheDocument();
+    await waitFor(() => expect(heading).toHaveFocus());
+  });
+
+  it("closes with the X, keeps the query, forgets the search and offers to reopen", async () => {
+    fetchMock.mockReturnValue(json(page(1, 2, 2)));
+    renderInHero();
+    const user = await search("limpeza");
+    await screen.findByRole("heading", { name: /limpeza/ });
+    expect(window.sessionStorage.getItem("qore:last-search")).not.toBeNull();
+    await user.click(screen.getByRole("button", { name: "Fechar resultados" }));
+    expect(screen.getByTestId("hero-results")).toBeEmptyDOMElement();
+    const field = screen.getByRole("searchbox");
+    expect(field).toHaveFocus();
+    expect(field).toHaveValue("limpeza");
+    expect(window.sessionStorage.getItem("qore:last-search")).toBeNull();
+    expect(lastSearchHref()).toBe("/");
+    expect(window.location.search).toBe("");
+    await user.click(screen.getByRole("button", { name: "Ver resultados (2)" }));
+    expect(
+      within(screen.getByTestId("hero-results")).getByRole("heading", { name: /limpeza/ })
+    ).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("closes on Escape inside the panel", async () => {
+    fetchMock.mockReturnValue(json(page(1, 2, 2)));
+    renderInHero();
+    const user = await search("limpeza");
+    const heading = await screen.findByRole("heading", { name: /limpeza/ });
+    await waitFor(() => expect(heading).toHaveFocus());
+    await user.keyboard("{Escape}");
+    expect(screen.getByTestId("hero-results")).toBeEmptyDOMElement();
+    expect(screen.getByRole("searchbox")).toHaveFocus();
+    expect(screen.getByRole("searchbox")).toHaveValue("limpeza");
+  });
+
+  it("starts over with Nova busca", async () => {
+    fetchMock.mockReturnValue(json(page(1, 2, 2)));
+    renderInHero();
+    const user = await search("limpeza");
+    await screen.findByRole("heading", { name: /limpeza/ });
+    await user.click(screen.getByRole("button", { name: "Nova busca" }));
+    expect(screen.getByTestId("hero-results")).toBeEmptyDOMElement();
+    expect(screen.getByRole("searchbox")).toHaveValue("");
+    expect(screen.getByRole("searchbox")).toHaveFocus();
+  });
+
+  it("opens a full-screen dialog on small screens and returns focus on close", async () => {
+    installMatchMediaMock(["(width < 64rem)"]);
+    fetchMock.mockReturnValue(json(page(1, 2, 2)));
+    render(<TenderSearch />);
+    const user = await search("limpeza");
+    const dialog = await screen.findByRole("dialog", { name: /limpeza/ });
+    expect(
+      await within(dialog).findByRole("list", { name: "Editais encontrados" })
+    ).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("searchbox")).toHaveFocus());
+    expect(window.sessionStorage.getItem("qore:last-search")).toBeNull();
+    expect(screen.getByRole("button", { name: "Ver resultados (2)" })).toBeInTheDocument();
   });
 });
 
