@@ -21,7 +21,7 @@ const completeLegal: LegalIdentity = {
 const emptyLegal: LegalIdentity = { ...completeLegal, companyName: "" };
 const exampleBlock: PlaceholderBlock<{ quote: string }> = {
   placeholder: true,
-  items: [{ quote: "Depoimento de exemplo" }],
+  items: [{ quote: "Citação de exemplo" }],
 };
 const realBlock: PlaceholderBlock<{ quote: string }> = {
   placeholder: false,
@@ -109,7 +109,7 @@ describe("placeholder content", () => {
   });
 
   it("lists the strings of example blocks only", () => {
-    expect(placeholderStrings([exampleBlock, realBlock])).toEqual(["Depoimento de exemplo"]);
+    expect(placeholderStrings([exampleBlock, realBlock])).toEqual(["Citação de exemplo"]);
   });
 });
 

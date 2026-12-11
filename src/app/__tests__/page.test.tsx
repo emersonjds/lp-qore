@@ -8,13 +8,29 @@ import PrivacyPage from "../privacidade/page";
 const MASCULINE_BRAND = /\b(o|ao|do|no|pelo) Qore\b/i;
 
 describe("HomePage", () => {
-  it("keeps the home to search, how it works, FAQ and the closing call", () => {
+  it("orders the sections as the marketing home spec, each named by its heading", () => {
     const { container } = render(<HomePage />);
-    const sectionIds = [...container.querySelectorAll("main > section[id]")].map(
-      (section) => section.id
-    );
-    expect(sectionIds).toEqual(["busca-editais", "como-funciona", "faq", "comecar"]);
+    const sections = [...container.querySelectorAll<HTMLElement>("main > section[id]")];
+    expect(sections.map((section) => section.id)).toEqual([
+      "busca-editais",
+      "cobertura",
+      "funcionalidades",
+      "como-funciona",
+      "mercado",
+      "faq",
+      "comecar",
+    ]);
+    sections.forEach((section) => {
+      const headingId = section.getAttribute("aria-labelledby") ?? "";
+      expect(container.querySelector(`#${headingId}`)?.tagName).toMatch(/^H[12]$/);
+    });
     expect(container.querySelectorAll("h1")).toHaveLength(1);
+  });
+
+  it("ships no example content without the preview flag", () => {
+    const { container } = render(<HomePage />);
+    expect(container.querySelector("[data-placeholder]")).toBeNull();
+    expect(container.querySelector("#planos")).toBeNull();
   });
 
   it("publishes the five FAQ answers as structured data", () => {

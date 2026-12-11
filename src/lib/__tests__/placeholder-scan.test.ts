@@ -10,7 +10,7 @@ describe("findPlaceholderLeaks", () => {
 
   it("reports the frame attribute, the badge and every fake string found", () => {
     const leakyHtml =
-      '<div data-placeholder="true"><span>Exemplo: depoimento fictício</span><p>Mariana Teixeira Ramos</p></div>';
+      '<div data-placeholder="true"><span>Exemplo: pessoa fictícia</span><p>Mariana Teixeira Ramos</p></div>';
     expect(findPlaceholderLeaks(leakyHtml, ["Mariana Teixeira Ramos", ""], "Exemplo:")).toEqual([
       "data-placeholder",
       "Exemplo:",
