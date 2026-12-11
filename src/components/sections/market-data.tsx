@@ -35,14 +35,14 @@ export const MarketData = () => (
               isLead && "lg:row-span-2"
             )}
           >
-            <figure className="flex h-full flex-col p-5 md:p-7">
+            <figure className="flex h-full flex-col p-4 md:p-7">
               <div className="flex items-start gap-1">
                 <p
                   data-stat-value
                   className={
                     isLead
                       ? "text-gradient-luz font-display text-display-stat tabular-nums"
-                      : "font-display text-[clamp(2.25rem,1.6rem+2vw,3.5rem)] leading-none font-extrabold tracking-tight text-snow tabular-nums"
+                      : "font-display text-[clamp(1.75rem,1.2rem+2.4vw,3.5rem)] leading-none font-extrabold tracking-tight text-snow tabular-nums"
                   }
                 >
                   <CountUp value={stat.value} />
@@ -64,11 +64,11 @@ export const MarketData = () => (
     </div>
     <ol
       data-market-footnotes
-      className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-1 text-center text-label-md text-snow-muted"
+      className="mx-auto mt-10 flex max-w-3xl flex-col gap-1 text-label-md text-snow-muted md:items-center md:text-center"
     >
       {marketStats.map((stat, index) => (
-        <li key={stat.value}>
-          <sup className="mr-1">{index + 1}</sup>
+        <li key={stat.value} className="flex gap-1 md:justify-center">
+          <sup className="mt-1.5">{index + 1}</sup>
           <a
             href={stat.sourceUrl}
             className="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-luz-soft"

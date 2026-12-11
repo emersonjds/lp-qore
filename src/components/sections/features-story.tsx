@@ -82,7 +82,7 @@ export const FeaturesStory = ({ steps }: FeaturesStoryProps) => {
       <div className="hidden lg:motion-safe:col-span-7 lg:motion-safe:block">
         <div
           data-story-window
-          className="grid h-[min(640px,80vh)] grid-rows-[minmax(0,1fr)] rounded-2xl p-3 shadow-float bg-mesh-dark lg:sticky lg:top-24"
+          className="grid max-h-[min(640px,80vh)] overflow-hidden rounded-2xl p-3 shadow-float bg-mesh-dark lg:sticky lg:top-24"
         >
           {steps.map((step, index) => {
             const Screen = featureScreens[step.id];
