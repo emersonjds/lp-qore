@@ -8,12 +8,7 @@ import { cn } from "@/lib/utils";
 import { SearchFocusLink } from "./search-focus-link";
 
 export const MarketData = () => (
-  <SectionWrapper
-    id="mercado"
-    aria-labelledby="market-title"
-    tone="dark"
-    className="section-deferred hairline-luz"
-  >
+  <SectionWrapper id="mercado" aria-labelledby="market-title" tone="dark" className="hairline-luz">
     <SectionHeader
       id="market-title"
       tone="dark"

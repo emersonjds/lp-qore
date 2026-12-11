@@ -190,6 +190,7 @@
 
 @utility bg-mesh-dark {
   background: var(--gradient-mesh-dark);
+  background-color: var(--color-ink-950);
 }
 
 @utility bg-mesh-forest {
