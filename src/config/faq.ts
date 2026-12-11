@@ -58,6 +58,11 @@ export const faqItems: readonly FAQItem[] = [
       "Você conta o porte da empresa e quantas licitações disputa por mês. Nosso time libera a licença de teste de 7 dias e acompanha os primeiros passos, em horário comercial.",
   },
   {
+    question: "Quanto custa a Qore?",
+    answer:
+      "Essencial R$ 199/mês, Profissional R$ 399/mês e Consultoria R$ 199 por CNPJ (mínimo de 5). Contratos fechados até 30/06/2027 têm 20% de desconto por 12 meses.",
+  },
+  {
     question: "A Qore garante a habilitação da minha empresa?",
     answer:
       "Não. A Qore mostra os documentos que o edital exige e os riscos que encontra, como uma certidão perto de vencer. Quem decide a habilitação é a comissão de contratação.",

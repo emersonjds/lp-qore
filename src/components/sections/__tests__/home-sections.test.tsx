@@ -79,15 +79,27 @@ describe("HowItWorks", () => {
 });
 
 describe("Faq", () => {
-  it("answers fourteen questions, glossary included, and opens the trial dialog instead of navigating", () => {
+  it("answers fifteen questions, price and glossary included, and points to the contact page", () => {
     const { container } = render(<Faq />);
-    expect(container.querySelectorAll("details")).toHaveLength(14);
+    const items = container.querySelectorAll("details");
+    expect(items).toHaveLength(15);
+    expect(items[0]).toHaveAttribute("open");
+    expect([...items].slice(1).some((item) => item.hasAttribute("open"))).toBe(false);
     expect(screen.getByText("Por que só São Paulo?")).toBeInTheDocument();
-    expect(screen.getByText("Como funciona a licença de teste de 7 dias?")).toBeInTheDocument();
+    expect(screen.getByText("Quanto custa a Qore?")).toBeInTheDocument();
     expect(screen.getByText("Existe aplicativo para celular?")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Fale com nosso time" })).toHaveAttribute(
-      "data-cta",
-      "faq"
+    expect(screen.getByRole("link", { name: "Fale com nosso time" })).toHaveAttribute(
+      "href",
+      "/contato/"
+    );
+  });
+
+  it("centers the header, the list and the closing line", () => {
+    const { container } = render(<Faq />);
+    expect(screen.getByRole("heading", { level: 2 }).parentElement).toHaveClass("text-center");
+    expect(container.querySelector("details")?.parentElement).toHaveClass("mx-auto", "max-w-3xl");
+    expect(screen.getByRole("link", { name: "Fale com nosso time" }).parentElement).toHaveClass(
+      "text-center"
     );
   });
 });
