@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { jobOpenings } from "@/config/careers";
+import { CAREERS_HREF } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { absoluteUrl } from "@/lib/site-url";
 
@@ -25,6 +27,18 @@ const sitemap = (): MetadataRoute.Sitemap => {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: absoluteUrl(siteConfig.url, CAREERS_HREF),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    ...jobOpenings.map((opening) => ({
+      url: absoluteUrl(siteConfig.url, `${CAREERS_HREF}${opening.slug}/`),
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.5,
+    })),
   ];
 };
 

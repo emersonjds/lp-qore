@@ -20,12 +20,16 @@ const SEARCH_AND_AI_CRAWLERS = [
 ];
 
 describe("sitemap", () => {
-  it("lists the home, contact and privacy pages, never the tender preview", () => {
-    expect(sitemap().map((entry) => entry.url)).toEqual([
+  it("lists the home, contact, privacy and careers pages, never the tender preview", () => {
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls.slice(0, 4)).toEqual([
       "https://qore.com.br/",
       "https://qore.com.br/contato/",
       "https://qore.com.br/privacidade/",
+      "https://qore.com.br/carreiras/",
     ]);
+    expect(urls).toHaveLength(14);
+    expect(urls).toContain("https://qore.com.br/carreiras/forward-deployed-engineer/");
   });
 
   it("dates every entry with a valid lastmod", () => {
