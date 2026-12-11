@@ -290,19 +290,6 @@ html {
     display: none;
   }
 
-  .placeholder-frame {
-    border: 2px dashed var(--color-warning-text);
-    border-radius: 0.75rem;
-  }
-
-  .placeholder-bar {
-    background: var(--color-warning-tint);
-    color: var(--color-warning-text);
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
   details[data-faq] > summary {
     list-style: none;
   }

@@ -1,9 +1,8 @@
 import { render } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import ContactPage from "../contato/page";
 import TenderPage, { metadata as tenderMetadata } from "../edital/page";
 import HomePage from "../page";
-import { testimonialsContent } from "@/config/testimonials";
 import PrivacyPage from "../privacidade/page";
 
 const MASCULINE_BRAND = /\b(o|ao|do|no|pelo) Qore\b/i;
@@ -17,6 +16,8 @@ describe("HomePage", () => {
       "funcionalidades",
       "como-funciona",
       "mercado",
+      "depoimentos",
+      "planos",
       "app",
       "quem-somos",
       "faq",
@@ -29,39 +30,21 @@ describe("HomePage", () => {
     expect(container.querySelectorAll("h1")).toHaveLength(1);
   });
 
-  it("ships no example content without the preview flag", () => {
+  it("ships testimonials, plans and team with no preview gate", () => {
     const { container } = render(<HomePage />);
     expect(container.querySelector("[data-placeholder]")).toBeNull();
-    expect(container.querySelector("#planos")).toBeNull();
+    expect(container.textContent).not.toContain("Exemplo");
   });
 
-  it("previews testimonials, plans and team behind the flag, each badged as an example", () => {
-    vi.stubEnv("NEXT_PUBLIC_SHOW_PLACEHOLDERS", "true");
-    const { container } = render(<HomePage />);
-    const ids = [...container.querySelectorAll<HTMLElement>("main section[id]")].map(
-      (section) => section.id
-    );
-    expect(ids.slice(4, 9)).toEqual([
-      "mercado",
-      testimonialsContent.id,
-      "planos",
-      "app",
-      "quem-somos",
-    ]);
-    expect(container.querySelectorAll("[data-placeholder]")).toHaveLength(3);
-    container
-      .querySelectorAll("[data-placeholder]")
-      .forEach((block) => expect(block.textContent).toContain("Exemplo:"));
-    vi.unstubAllEnvs();
-  });
-
-  it("publishes every FAQ answer, glossary included, as structured data", () => {
+  it("publishes every FAQ answer, glossary included, and the plan offers as structured data", () => {
     const { container } = render(<HomePage />);
     const jsonLd = container.querySelector('script[type="application/ld+json"]')?.textContent;
     const graph: unknown = JSON.parse(jsonLd ?? "{}");
     expect(JSON.stringify(graph)).toContain("Por que só São Paulo?");
-    expect(jsonLd?.match(/"@type":"Question"/g)).toHaveLength(14);
+    expect(jsonLd?.match(/"@type":"Question"/g)).toHaveLength(15);
     expect(JSON.stringify(graph)).toContain("O que é pregão?");
+    expect(jsonLd?.match(/"@type":"Offer"/g)).toHaveLength(3);
+    expect(jsonLd).not.toMatch(/aggregateRating|"review"/);
   });
 
   it("drops the removed radar, tour and contact sections", () => {

@@ -1,7 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { placeholderBlocks, placeholderStrings } from "../../src/config/placeholders";
 
 const OUT_DIRECTORY = join(process.cwd(), "out");
 const SEO_FILES = ["llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml"];
@@ -27,12 +26,6 @@ beforeAll(() => {
 describe("SEO and LLM files", () => {
   it.each(SEO_FILES)("exports %s at the site root", (file) => {
     expect(existsSync(join(OUT_DIRECTORY, file))).toBe(true);
-  });
-
-  it.each(SEO_FILES)("keeps example content out of %s", (file) => {
-    if (process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true") return;
-    const text = readOut(file);
-    expect(placeholderStrings(placeholderBlocks).filter((fake) => text.includes(fake))).toEqual([]);
   });
 
   it("lets AI crawlers in once launched, keeps everyone out before, and dates every sitemap entry", () => {

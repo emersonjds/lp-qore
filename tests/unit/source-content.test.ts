@@ -5,13 +5,6 @@ import { describe, expect, it } from "vitest";
 import { FORBIDDEN_TERMS } from "../forbidden-terms";
 
 const SOURCE_DIRECTORY = join(process.cwd(), "src");
-const ALLOWED_IN: Readonly<Record<string, RegExp>> = {
-  depoimento:
-    /\/(testimonials|testimonials-carousel)\.(ts|tsx)$|\/__tests__\/testimonials\.test\.tsx$/,
-  "Exemplo:":
-    /\/config\/(placeholders|plans|about|testimonials)\.ts$|\/__tests__\/(page|marketing-sections|testimonials|placeholder-scan)\.test\.tsx?$/,
-};
-
 const listSourceFiles = (): string[] =>
   readdirSync(SOURCE_DIRECTORY, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && /\.(ts|tsx|css)$/.test(entry.name))
@@ -19,12 +12,24 @@ const listSourceFiles = (): string[] =>
 
 describe("source content", () => {
   it.each(FORBIDDEN_TERMS)("never mentions %s", (term) => {
-    const offenders = listSourceFiles().filter(
-      (file) =>
-        readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase()) &&
-        !ALLOWED_IN[term]?.test(file)
+    const offenders = listSourceFiles().filter((file) =>
+      readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase())
     );
     expect(offenders).toEqual([]);
+  });
+
+  it("keeps no preview gate for example content", () => {
+    const root = process.cwd();
+    expect(existsSync(join(SOURCE_DIRECTORY, "components", "layout", "placeholder-gate.tsx"))).toBe(
+      false
+    );
+    expect(existsSync(join(SOURCE_DIRECTORY, "config", "placeholders.ts"))).toBe(false);
+    expect(
+      listSourceFiles().filter((file) =>
+        readFileSync(file, "utf8").includes("NEXT_PUBLIC_SHOW_PLACEHOLDERS")
+      )
+    ).toEqual([]);
+    expect(readFileSync(join(root, "next.config.ts"), "utf8")).not.toContain("PLACEHOLDERS");
   });
 
   it("keeps no panel screenshots nor their capture script", () => {
@@ -52,12 +57,11 @@ describe("source content", () => {
     expect(existsSync(join(SOURCE_DIRECTORY, "app", "login"))).toBe(false);
   });
 
-  it("publishes no offer, rating or review in structured data", () => {
+  it("publishes no rating or review in structured data", () => {
     const structuredData = readFileSync(
       join(SOURCE_DIRECTORY, "lib", "structured-data.ts"),
       "utf8"
     );
-    expect(structuredData).not.toMatch(/aggregateRating|"review"/);
-    expect(structuredData).not.toContain("Offer");
+    expect(structuredData).not.toMatch(/aggregateRating|"review"|Review/);
   });
 });

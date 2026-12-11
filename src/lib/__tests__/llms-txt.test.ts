@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { faqItems } from "@/config/faq";
 import { marketStats } from "@/config/market-data";
-import { placeholderBlocks, placeholderStrings } from "@/config/placeholders";
 import { buildLlmsFullTxt, buildLlmsTxt } from "../llms-txt";
 
 const SITE_URL = "https://preview.qore.com.br";
@@ -55,12 +54,7 @@ describe("buildLlmsFullTxt", () => {
 });
 
 describe("llms files", () => {
-  it("never carry example content (testimonials, plans, team)", () => {
-    const fakeStrings = placeholderStrings(placeholderBlocks);
-    expect(fakeStrings.length).toBeGreaterThan(0);
-    [summary, full].forEach((text) =>
-      expect(fakeStrings.filter((fake) => text.includes(fake))).toEqual([])
-    );
-    expect(full).not.toMatch(/Exemplo|Planos/);
+  it("never carry example content", () => {
+    [summary, full].forEach((text) => expect(text).not.toMatch(/Exemplo/));
   });
 });
