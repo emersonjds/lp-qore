@@ -78,9 +78,9 @@ describe("HowItWorks", () => {
 });
 
 describe("Faq", () => {
-  it("answers ten questions and opens the trial dialog instead of navigating", () => {
+  it("answers fourteen questions, glossary included, and opens the trial dialog instead of navigating", () => {
     const { container } = render(<Faq />);
-    expect(container.querySelectorAll("details")).toHaveLength(10);
+    expect(container.querySelectorAll("details")).toHaveLength(14);
     expect(screen.getByText("Por que só São Paulo?")).toBeInTheDocument();
     expect(screen.getByText("Como funciona a licença de teste de 7 dias?")).toBeInTheDocument();
     expect(screen.getByText("Existe aplicativo para celular?")).toBeInTheDocument();
