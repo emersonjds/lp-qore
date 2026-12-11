@@ -18,8 +18,9 @@ describe("Hero", () => {
 
   it("offers the team as a secondary call with the trial terms", () => {
     render(<Hero appUrl={null} />);
-    const team = screen.getByRole("link", { name: "Fale com nosso time" });
-    expect(team).toHaveAttribute("href", "/contato/");
+    const team = screen.getByRole("button", { name: "Fale com nosso time" });
+    expect(team).toHaveAttribute("aria-haspopup", "dialog");
+    expect(team).toHaveAttribute("data-cta", "hero");
     expect(team).toHaveAttribute("data-variant", "outline");
     expect(screen.getByText("7 dias grátis, sem cartão de crédito")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Criar conta" })).not.toBeInTheDocument();
@@ -77,37 +78,43 @@ describe("HowItWorks", () => {
 });
 
 describe("Faq", () => {
-  it("answers five questions and links to the contact page", () => {
+  it("answers ten questions and opens the trial dialog instead of navigating", () => {
     const { container } = render(<Faq />);
-    expect(container.querySelectorAll("details")).toHaveLength(5);
+    expect(container.querySelectorAll("details")).toHaveLength(10);
     expect(screen.getByText("Por que só São Paulo?")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Falar com a gente" })).toHaveAttribute(
-      "href",
-      "/contato/"
+    expect(screen.getByText("Como funciona a licença de teste de 7 dias?")).toBeInTheDocument();
+    expect(screen.getByText("Existe aplicativo para celular?")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fale com nosso time" })).toHaveAttribute(
+      "data-cta",
+      "faq"
     );
   });
 });
 
 describe("EndCta", () => {
-  it("sends the visitor back to the search field", async () => {
+  it("names the section by its heading and holds the inline trial form", () => {
+    const { container } = render(<EndCta />);
+    const section = container.querySelector("section#licenca-de-teste");
+    expect(section).toHaveAttribute("aria-labelledby", "end-cta-title");
+    expect(
+      screen.getByRole("heading", { name: "Qual edital está aberto para a sua empresa hoje?" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Radar montado a partir do CNPJ")).toBeInTheDocument();
+    expect(container.querySelector('form[name="licenca-teste"]')).not.toBeNull();
+    expect(screen.getByRole("button", { name: "Pedir licença de teste" })).toBeInTheDocument();
+  });
+
+  it("lets the visitor go back to the search first", async () => {
     render(
       <>
         <input id="busca" aria-label="campo" />
-        <EndCta appUrl={null} />
+        <EndCta />
       </>
     );
-    const primary = screen.getByRole("link", { name: "Buscar editais" });
-    expect(primary).toHaveAttribute("href", "#busca");
-    await userEvent.setup().click(primary);
+    const search = screen.getByRole("link", { name: "Buscar editais" });
+    expect(search).toHaveAttribute("href", "#busca");
+    expect(search).toHaveAttribute("data-variant", "outline");
+    await userEvent.setup().click(search);
     expect(screen.getByLabelText("campo")).toHaveFocus();
-    expect(screen.getByRole("button", { name: "Receber acesso" })).toBeInTheDocument();
-  });
-
-  it("offers account creation when the panel is reachable", () => {
-    render(<EndCta appUrl="https://app.qore.com.br" />);
-    expect(screen.getByRole("link", { name: "Criar conta" })).toHaveAttribute(
-      "href",
-      "https://app.qore.com.br/signup"
-    );
   });
 });

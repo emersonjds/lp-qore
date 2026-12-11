@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { TRIAL_FORM_FIELDS } from "@/lib/trial-form";
 import { Footer } from "../footer";
 
 const emptyLegal = {
@@ -54,5 +55,23 @@ describe("Footer", () => {
     expect(form).toHaveAttribute("hidden");
     const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
     expect(fields).toEqual(["email", "tender_id", "tender_object", "cnpj", "consent", "bot-field"]);
+  });
+
+  it("ships the hidden licenca-teste twin with the trial form fields", () => {
+    const { container } = render(<Footer year={2026} legal={emptyLegal} />);
+    const form = container.querySelector('form[name="licenca-teste"]');
+    expect(form).toHaveAttribute("data-netlify", "true");
+    expect(form).toHaveAttribute("hidden");
+    const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
+    expect(fields).toEqual([...TRIAL_FORM_FIELDS]);
+  });
+
+  it("states that the qualification decision belongs to the procurement board", () => {
+    render(<Footer year={2026} legal={emptyLegal} />);
+    expect(
+      screen.getByText(
+        "A Qore informa riscos e prazos. A decisão de habilitação é da comissão de contratação."
+      )
+    ).toBeInTheDocument();
   });
 });

@@ -1,9 +1,8 @@
 import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
 import { heroContent, trialContent } from "@/config/home-content";
-import { CONTACT_HREF } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { HeroVisual } from "./hero-visual";
+import { TrialButton } from "./trial-button";
 import { TenderSearch } from "./tender-search";
 
 interface HeroProps {
@@ -34,11 +33,9 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => (
           <TenderSearch appUrl={appUrl} />
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Button asChild variant="outline" className="px-4">
-            <a href={CONTACT_HREF} data-cta="hero">
-              {heroContent.secondaryCta}
-            </a>
-          </Button>
+          <TrialButton source="hero" variant="outline" className="px-4">
+            {heroContent.secondaryCta}
+          </TrialButton>
           <span className="text-caption text-muted-foreground">{trialContent.terms}</span>
           {appUrl && (
             <span className="text-body-md text-muted-foreground">

@@ -18,7 +18,7 @@ describe("HomePage", () => {
       "como-funciona",
       "mercado",
       "faq",
-      "comecar",
+      "licenca-de-teste",
     ]);
     sections.forEach((section) => {
       const headingId = section.getAttribute("aria-labelledby") ?? "";
@@ -33,12 +33,12 @@ describe("HomePage", () => {
     expect(container.querySelector("#planos")).toBeNull();
   });
 
-  it("publishes the five FAQ answers as structured data", () => {
+  it("publishes the ten FAQ answers as structured data", () => {
     const { container } = render(<HomePage />);
     const jsonLd = container.querySelector('script[type="application/ld+json"]')?.textContent;
     const graph: unknown = JSON.parse(jsonLd ?? "{}");
     expect(JSON.stringify(graph)).toContain("Por que só São Paulo?");
-    expect(jsonLd?.match(/"@type":"Question"/g)).toHaveLength(5);
+    expect(jsonLd?.match(/"@type":"Question"/g)).toHaveLength(10);
   });
 
   it("drops the removed radar, tour and contact sections", () => {

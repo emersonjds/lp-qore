@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { headerCopy } from "@/config/home-content";
-import { CONTACT_HREF } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { TrialButton } from "./trial-button";
 
 interface HeaderProps {
   appUrl?: string | null;
@@ -41,11 +41,9 @@ export const Header = ({ appUrl = siteConfig.appUrl }: HeaderProps) => (
               </Button>
             </>
           )}
-          <Button asChild variant="outline" className="px-3 md:px-4">
-            <a href={CONTACT_HREF} data-cta="header">
-              {headerCopy.contactTeam}
-            </a>
-          </Button>
+          <TrialButton source="header" variant="outline" className="px-3 md:px-4">
+            {headerCopy.contactTeam}
+          </TrialButton>
         </div>
       </div>
     </Container>

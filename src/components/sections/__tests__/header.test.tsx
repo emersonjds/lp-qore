@@ -10,8 +10,9 @@ describe("Header", () => {
       "href",
       "/"
     );
-    const team = within(banner).getByRole("link", { name: "Fale com nosso time" });
-    expect(team).toHaveAttribute("href", "/contato/");
+    const team = within(banner).getByRole("button", { name: "Fale com nosso time" });
+    expect(team).toHaveAttribute("aria-haspopup", "dialog");
+    expect(team).toHaveAttribute("data-cta", "header");
     expect(team).toHaveAttribute("data-variant", "outline");
     expect(within(banner).queryByRole("link", { name: "Entrar" })).not.toBeInTheDocument();
     expect(within(banner).queryByRole("link", { name: "Criar conta" })).not.toBeInTheDocument();
@@ -27,6 +28,6 @@ describe("Header", () => {
     const signUp = screen.getByRole("link", { name: "Criar conta" });
     expect(signUp).toHaveAttribute("href", "https://app.qore.com.br/signup");
     expect(signUp).toHaveClass("hidden", "md:inline-flex");
-    expect(screen.getByRole("link", { name: "Fale com nosso time" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fale com nosso time" })).toBeInTheDocument();
   });
 });

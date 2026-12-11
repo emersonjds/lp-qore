@@ -66,7 +66,7 @@ describe("rendered landing page", () => {
     await expect(page.getByRole("button", { name: "Buscar editais" }).isVisible()).resolves.toBe(
       true
     );
-    await expect(page.locator("#faq details").count()).resolves.toBe(5);
+    await expect(page.locator("#faq details").count()).resolves.toBe(10);
     await context.close();
   });
 
@@ -85,17 +85,17 @@ describe("rendered landing page", () => {
     await page.close();
   });
 
-  it("opens the access gate on demand", async () => {
+  it("opens the trial dialog on demand and keeps the typed search", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
     await page.getByRole("searchbox").fill("ab");
     await page.getByRole("button", { name: "Buscar editais" }).click();
     await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
-    await page.getByRole("button", { name: "Receber acesso" }).first().click();
-    await page
-      .getByRole("dialog", { name: "Receba o acesso com este edital" })
-      .getByLabel("E-mail")
-      .waitFor({ state: "visible", timeout: 10_000 });
+    await page.getByRole("button", { name: "Fale com nosso time" }).first().click();
+    const dialog = page.getByRole("dialog", { name: "Fale com nosso time" });
+    await dialog.getByLabel(/^Nome/).waitFor({ state: "visible", timeout: 10_000 });
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("searchbox").inputValue()).resolves.toBe("ab");
     await page.close();
   });
 

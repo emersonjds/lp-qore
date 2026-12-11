@@ -4,7 +4,7 @@ export const faqContent = {
   eyebrow: "Dúvidas",
   title: "Perguntas frequentes",
   contactPrompt: "Não achou sua dúvida?",
-  contactLabel: "Falar com a gente",
+  contactLabel: "Fale com nosso time",
 } as const;
 
 export const faqItems: readonly FAQItem[] = [
@@ -31,5 +31,29 @@ export const faqItems: readonly FAQItem[] = [
     question: "Como vocês usam meus dados?",
     answer:
       "O e-mail serve para criar sua conta e avisar sobre os editais que você acompanha. Os detalhes estão na Política de Privacidade.",
+  },
+  {
+    question: "Como funciona a licença de teste de 7 dias?",
+    answer:
+      "Você conta o porte da empresa e quantas licitações disputa por mês. Nosso time libera a licença de teste de 7 dias e acompanha os primeiros passos, em horário comercial.",
+  },
+  {
+    question: "A Qore garante a habilitação da minha empresa?",
+    answer:
+      "Não. A Qore mostra os documentos que o edital exige e os riscos que encontra, como uma certidão perto de vencer. Quem decide a habilitação é a comissão de contratação.",
+  },
+  {
+    question: "O resumo do edital é feito por IA?",
+    answer:
+      "Sim. Todo resumo mostra que foi gerado por IA, a fonte (o edital, com a página) e a data de geração. Confira o edital antes de decidir.",
+  },
+  {
+    question: "A Qore cobre outros estados?",
+    answer: "Hoje a cobertura é o estado de São Paulo.",
+  },
+  {
+    question: "Existe aplicativo para celular?",
+    answer:
+      "O aplicativo para iOS e Android está em desenvolvimento. O painel já funciona no navegador do celular.",
   },
 ];

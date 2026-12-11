@@ -54,15 +54,22 @@ export const howItWorksContent: {
 
 export const endCtaContent = {
   title: "Qual edital está aberto para a sua empresa hoje?",
-  body: "Busque em SP agora. Para acompanhar prazos, crie uma conta.",
-  primary: "Buscar editais",
-  secondaryA: "Criar conta",
-  secondaryB: "Receber acesso",
+  body: "Peça a licença de teste de 7 dias e veja a Qore com os dados da sua empresa.",
+  reasons: [
+    "Radar montado a partir do CNPJ",
+    "Resumo com a página citada",
+    "Prazos e certidões no mesmo lugar",
+  ],
+  note: "A licença de teste de 7 dias é liberada pelo nosso time.",
+  searchPrompt: "Prefere buscar primeiro?",
+  searchLabel: "Buscar editais",
 } as const;
 
 export const footerContent = {
   slogan: "Editais abertos em SP, em um só lugar.",
   coverage: "Cobertura: estado de São Paulo.",
+  disclaimer:
+    "A Qore informa riscos e prazos. A decisão de habilitação é da comissão de contratação.",
 } as const;
 
 export const contactContent = {

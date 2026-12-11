@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { faqContent, faqItems } from "@/config/faq";
-import { CONTACT_HREF } from "@/config/navigation";
+import { TrialButton } from "./trial-button";
 
 export const Faq = () => (
   <SectionWrapper id="faq" aria-labelledby="faq-title" className="bg-surface-low">
@@ -34,12 +34,9 @@ export const Faq = () => (
     </div>
     <p className="mt-8 text-body-md text-muted-foreground">
       {faqContent.contactPrompt}{" "}
-      <a
-        href={CONTACT_HREF}
-        className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
-      >
+      <TrialButton source="faq" variant="link" className="px-0 underline">
         {faqContent.contactLabel}
-      </a>
+      </TrialButton>
     </p>
   </SectionWrapper>
 );
