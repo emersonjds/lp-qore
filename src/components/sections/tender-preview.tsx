@@ -42,7 +42,7 @@ interface TenderPreviewProps {
 const readId = (): string => new URLSearchParams(window.location.search).get("id") ?? "";
 
 const HEADING_CLASS =
-  "font-display text-headline-lg-mobile text-pretty text-snow outline-none md:text-headline-lg";
+  "font-display text-headline-lg-mobile text-pretty text-snow outline-none focus-visible:shadow-none! md:text-headline-lg";
 
 const LONG_TITLE_LENGTH = 160;
 
@@ -174,7 +174,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
       aria-busy={view.kind === "loading"}
       className="min-h-[80svh] pb-32 lg:pb-16"
     >
-      <section className="relative isolate overflow-hidden bg-mesh-dark text-snow">
+      <section data-tone="dark" className="relative isolate overflow-hidden bg-mesh-dark text-snow">
         <span aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
         <span
           aria-hidden="true"
