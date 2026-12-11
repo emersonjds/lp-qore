@@ -23,7 +23,7 @@ export const searchCopy = {
 export const cnpjCopy = {
   placeholder: "O que vende? Ou o CNPJ da empresa",
   helper:
-    "Dados do PNCP, o portal oficial de contratações públicas. Cobertura: só São Paulo. Digite o CNPJ para ver editais que combinam com a atividade da empresa.",
+    "Começando por São Paulo: os 645 municípios e os órgãos do estado. Digite o CNPJ para ver os editais da sua empresa.",
   errorCnpjLength: "O CNPJ tem 14 caracteres. Confira os números.",
   errorCpf: "Isso parece um CPF. Digite o CNPJ da empresa.",
   errorCnpjInvalid: "Esse CNPJ não parece certo. Confira os números.",

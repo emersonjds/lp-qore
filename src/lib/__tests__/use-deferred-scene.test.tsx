@@ -30,12 +30,11 @@ describe("useDeferredScene", () => {
     expect(result.current).toBe(true);
   });
 
-  it("never mounts under reduced motion", () => {
+  it("still mounts under reduced motion, where the scene paints one static frame", () => {
     installMatchMediaMock([DESKTOP_SCENE_QUERY, "(prefers-reduced-motion: reduce)"]);
     const { result } = renderHook(() => useDeferredScene());
-    act(() => window.dispatchEvent(new Event("scroll")));
-    act(() => vi.advanceTimersByTime(5000));
-    expect(result.current).toBe(false);
+    act(() => vi.advanceTimersByTime(2000));
+    expect(result.current).toBe(true);
   });
 
   it("never mounts with Save-Data on", () => {

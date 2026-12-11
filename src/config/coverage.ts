@@ -2,7 +2,8 @@ import type { CoverageMunicipality } from "@/types";
 
 export const coverageContent = {
   eyebrow: "Cobertura",
-  title: "Lemos o que estes municípios publicam no PNCP",
+  title: "Todas as cidades têm licitações esperando pela sua proposta",
+  subtitle: "Começando pelos 645 municípios de São Paulo",
   caption:
     "Alguns dos municípios com editais publicados no PNCP. A Qore cobre os demais municípios do estado.",
   sources:

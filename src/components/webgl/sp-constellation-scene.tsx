@@ -2,11 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion-preferences";
-import { SP_ASPECT, SP_MUNICIPALITY_POINTS, SP_POINT_GRID } from "./sp-points";
+import { SP_ASPECT, SP_POINT_GRID, SP_POINTS } from "./sp-points";
 
-const MATCH_COUNT = 24;
-const PUBLISH_EVERY_S = 0.6;
-const PULSE_S = 1.6;
+const MATCH_SHARE = 0.025;
+const PUBLISH_MIN_S = 0.2;
+const PUBLISH_SPREAD_S = 0.1;
+const PULSE_S = 1.8;
+const AFTERGLOW_S = 5.0;
+const RIPPLE_PX = 56;
 const PARALLAX_PX = 8;
 
 const VERTEX_SHADER = `
@@ -23,6 +26,7 @@ uniform float uTime;
 varying float vCore;
 varying float vPulse;
 varying float vMatch;
+varying float vLit;
 varying float vAlpha;
 
 void main() {
@@ -34,11 +38,13 @@ void main() {
 
   float age = uTime - aPulseStart;
   vPulse = age >= 0.0 && age < ${PULSE_S.toFixed(1)} ? age / ${PULSE_S.toFixed(1)} : -1.0;
+  float afterglow = age >= 0.0 && age < ${AFTERGLOW_S.toFixed(1)} ? 1.0 - age / ${AFTERGLOW_S.toFixed(1)} : 0.0;
   vMatch = aMatch;
-  vAlpha = aMatch > 0.5 ? 1.0 : mix(1.0, 0.15, uScroll);
-  float base = (2.0 + aSeed * 2.0) * uPixelRatio;
-  float size = vPulse >= 0.0 ? base * 4.0 : aMatch > 0.5 ? base * 3.0 : base;
-  vCore = base / size;
+  vLit = max(aMatch, afterglow);
+  vAlpha = mix(1.0, 0.2, uScroll * (1.0 - vLit));
+  float core = (2.4 + aSeed * 1.6) * uPixelRatio * (1.0 + 0.5 * vLit);
+  float size = vPulse >= 0.0 ? ${RIPPLE_PX.toFixed(1)} * uPixelRatio : vLit > 0.0 ? core * 4.0 : core;
+  vCore = core / size;
   gl_PointSize = size;
 }
 `;
@@ -48,22 +54,25 @@ precision mediump float;
 varying float vCore;
 varying float vPulse;
 varying float vMatch;
+varying float vLit;
 varying float vAlpha;
 
 void main() {
   float distanceToCenter = length(gl_PointCoord - 0.5);
   float coreRadius = vCore * 0.5;
-  float core = 1.0 - smoothstep(coreRadius * 0.55, coreRadius, distanceToCenter);
-  vec3 coreColor = mix(vec3(0.91, 0.94, 0.98) * 0.35, vec3(0.75, 0.95, 0.39), vMatch);
-  vec3 color = coreColor * core;
-  float alpha = core * mix(0.35, 1.0, vMatch);
-  float glow = vMatch * exp(-distanceToCenter * distanceToCenter * 24.0) * 0.45;
-  color += vec3(0.75, 0.95, 0.39) * glow;
+  float core = 1.0 - smoothstep(coreRadius * 0.5, coreRadius, distanceToCenter);
+  vec3 litColor = mix(vec3(0.2, 0.83, 0.6), vec3(0.75, 0.95, 0.39), vMatch);
+  vec3 color = mix(vec3(0.91, 0.94, 0.98) * 0.6, litColor, vLit) * core;
+  float alpha = core * mix(0.6, 1.0, vLit);
+  float halo = distanceToCenter / max(coreRadius * 2.4, 0.001);
+  float glow = vLit * exp(-halo * halo) * (1.0 - smoothstep(0.38, 0.5, distanceToCenter)) * 0.6;
+  color += litColor * glow;
   alpha += glow;
   if (vPulse >= 0.0) {
-    float ringRadius = mix(coreRadius, 0.48, vPulse);
-    float ring = (1.0 - smoothstep(0.0, 0.06, abs(distanceToCenter - ringRadius))) * (1.0 - vPulse);
-    color += vec3(0.2, 0.83, 0.6) * ring;
+    float ringRadius = mix(coreRadius, 0.47, vPulse);
+    float fade = (1.0 - vPulse) * (1.0 - vPulse);
+    float ring = (1.0 - smoothstep(0.0, 0.05, abs(distanceToCenter - ringRadius))) * fade;
+    color += vec3(0.43, 0.91, 0.72) * ring;
     alpha += ring;
   }
   gl_FragColor = vec4(color * vAlpha, min(alpha, 1.0) * vAlpha);
@@ -101,24 +110,16 @@ const createProgram = (gl: WebGLRenderingContext) => {
 
 const buildAttributes = (count: number) => {
   const random = seededRandom(35);
-  const positions = new Float32Array(count * 2);
-  const seeds = new Float32Array(count);
-  const matches = new Float32Array(count);
-  SP_MUNICIPALITY_POINTS.forEach((value, index) => {
-    positions[index] = value / SP_POINT_GRID;
-  });
-  seeds.forEach((_, index) => {
-    seeds[index] = random();
-  });
-  let lit = 0;
-  while (lit < MATCH_COUNT) {
-    const index = Math.floor(random() * count);
-    if (matches[index] === 0) {
-      matches[index] = 1;
-      lit += 1;
-    }
-  }
-  return { positions, seeds, matches, pulseStarts: new Float32Array(count).fill(-100) };
+  const positions = Float32Array.from(SP_POINTS, (value) => value / SP_POINT_GRID);
+  const seeds = Float32Array.from({ length: count }, () => random());
+  const matches = Float32Array.from({ length: count }, () => (random() < MATCH_SHARE ? 1 : 0));
+  // The first frame already shows a state mid-publication: pulses at every stage of their afterglow.
+  const pulseStarts = Float32Array.from({ length: count }, () =>
+    random() < AFTERGLOW_S / (PUBLISH_MIN_S + PUBLISH_SPREAD_S / 2) / count
+      ? -random() * AFTERGLOW_S
+      : -100
+  );
+  return { positions, seeds, matches, pulseStarts };
 };
 
 export const SpConstellationScene = () => {
@@ -133,7 +134,7 @@ export const SpConstellationScene = () => {
     const program = createProgram(gl);
     if (!program) return;
 
-    const count = SP_MUNICIPALITY_POINTS.length / 2;
+    const count = SP_POINTS.length / 2;
     const attributes = buildAttributes(count);
     const buffers: WebGLBuffer[] = [];
     const bind = (name: string, data: Float32Array, size: number, usage: number) => {
@@ -175,7 +176,7 @@ export const SpConstellationScene = () => {
       canvas.height = Math.max(1, Math.round(height * pixelRatio));
       gl.viewport(0, 0, canvas.width, canvas.height);
       const fitsHeight = canvas.width / canvas.height > SP_ASPECT;
-      const frameWidth = fitsHeight ? canvas.height * 0.8 * SP_ASPECT : canvas.width * 0.86;
+      const frameWidth = fitsHeight ? canvas.height * 0.9 * SP_ASPECT : canvas.width * 0.92;
       const frameHeight = frameWidth / SP_ASPECT;
       gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
       gl.uniform4f(
@@ -201,7 +202,7 @@ export const SpConstellationScene = () => {
     const render = () => {
       const time = (performance.now() - start) / 1000;
       if (time >= nextPublish && pulseBuffer) {
-        nextPublish = time + PUBLISH_EVERY_S;
+        nextPublish = time + PUBLISH_MIN_S + random() * PUBLISH_SPREAD_S;
         gl.bindBuffer(gl.ARRAY_BUFFER, pulseBuffer);
         gl.bufferSubData(
           gl.ARRAY_BUFFER,

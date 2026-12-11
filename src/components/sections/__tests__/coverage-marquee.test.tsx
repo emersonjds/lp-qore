@@ -26,6 +26,14 @@ const OWNER_ORDER = [
 ];
 
 describe("CoverageMarquee", () => {
+  it("opens with the promise and states the current coverage on a second line", () => {
+    render(<CoverageMarquee />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Todas as cidades têm licitações esperando pela sua proposta"
+    );
+    expect(screen.getByText("Começando pelos 645 municípios de São Paulo")).toBeInTheDocument();
+  });
+
   it("announces the 15 brasões once and hides the duplicate track", () => {
     const { container } = render(<CoverageMarquee />);
     const strip = screen.getByRole("region", { name: "Municípios de SP com editais no PNCP" });

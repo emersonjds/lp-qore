@@ -1,16 +1,18 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { EndCta } from "../end-cta";
 import { Faq } from "../faq";
 import { Hero } from "../hero";
 import { HowItWorks } from "../how-it-works";
 
 describe("Hero", () => {
-  it("states SP in the only h1, in three lines that paint without an opacity animation", () => {
+  it("states the promise in the only h1, in three lines that paint without an opacity animation", () => {
     const { container } = render(<Hero appUrl={null} />);
     const title = screen.getByRole("heading", { level: 1 });
-    expect(title).toHaveTextContent("Os editais de SP que combinam com a sua empresa.");
+    expect(title).toHaveTextContent(
+      "O governo compra todo dia. A Qore mostra o que a sua empresa pode vender."
+    );
     expect(title.querySelectorAll(":scope > span")).toHaveLength(3);
     expect(title.lastElementChild).toHaveClass("text-gradient-luz");
     expect(
@@ -19,6 +21,29 @@ describe("Hero", () => {
     expect(screen.getByRole("search")).toBeInTheDocument();
     expect(container.querySelector("#busca")).not.toBeNull();
     expect(container.querySelector("canvas")).toBeNull();
+    expect(
+      screen.getByText(
+        "Começando por São Paulo: os 645 municípios e os órgãos do estado. Digite o CNPJ para ver os editais da sua empresa."
+      )
+    ).toBeInTheDocument();
+  });
+
+  it("renders search variant A and offers the A/B picker before launch", () => {
+    const { container } = render(<Hero appUrl={null} />);
+    expect(container.querySelector("section#busca-editais")).toHaveAttribute(
+      "data-search-variant",
+      "a"
+    );
+    const picker = screen.getByRole("group", { name: "Versão da busca" });
+    expect(within(picker).getByRole("radio", { name: "Versão A" })).toBeChecked();
+    expect(within(picker).getByRole("radio", { name: "Versão B" })).not.toBeChecked();
+  });
+
+  it("hides the A/B picker once launched", () => {
+    vi.stubEnv("QORE_LAUNCH", "true");
+    render(<Hero appUrl={null} />);
+    expect(screen.queryByRole("group", { name: "Versão da busca" })).not.toBeInTheDocument();
+    vi.unstubAllEnvs();
   });
 
   it("offers the 7-day trial as the secondary call with its two checks", () => {
