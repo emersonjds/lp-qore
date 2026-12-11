@@ -278,6 +278,10 @@ html {
     animation: notify-in 500ms var(--ease-out-expo) 600ms backwards;
   }
 
+  [data-screen-row] {
+    animation: card-rise 280ms var(--ease-out-expo) calc(var(--order) * 50ms) backwards;
+  }
+
   [data-tender-card] {
     animation: card-rise 280ms var(--ease-out-expo) calc(var(--order) * 50ms) backwards;
   }
