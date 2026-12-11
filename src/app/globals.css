@@ -384,18 +384,47 @@ html {
   --color-snow: var(--color-ink-900);
   --color-snow-muted: #475569;
   --color-luz-soft: var(--color-primary);
-  --color-luz: #059669;
-  --gradient-luz: linear-gradient(100deg, #047857 0%, #059669 45%, #65a30d 100%);
+  --color-luz: var(--color-primary);
+  --gradient-luz: linear-gradient(100deg, var(--color-primary-deep), var(--color-primary));
   background: #ffffff;
 }
 
 [data-search-variant="b"] [data-hero-notifications] {
-  --color-snow: #e8f0fa;
-  --color-snow-muted: #a3b3c7;
+  --color-sol: var(--color-primary);
 }
 
-[data-search-variant="b"] :is(.bg-grain, .hero-scrim) {
+[data-search-variant="b"] [data-hero-notifications] li {
+  background: rgb(255 255 255 / 0.9);
+  border-color: var(--color-primary-tint-strong);
+  box-shadow:
+    0 1px 2px rgb(11 28 48 / 0.06),
+    0 16px 40px -16px rgb(11 28 48 / 0.18);
+}
+
+[data-search-variant="b"] .bg-grain {
   display: none;
+}
+
+[data-search-variant="b"] .hero-scrim {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.7) 30%,
+    rgb(255 255 255 / 0.7) 55%,
+    transparent 80%
+  );
+}
+
+@media (min-width: 64rem) {
+  [data-search-variant="b"] .hero-scrim {
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      rgb(255 255 255 / 0.85) 40%,
+      rgb(255 255 255 / 0.2) 58%,
+      transparent 70%
+    );
+  }
 }
 
 [data-search-variant="b"] .results-panel {
@@ -428,13 +457,6 @@ html {
 
 [data-search-variant="b"] #cobertura figure {
   box-shadow: 0 0 0 1px var(--color-border);
-}
-
-@media (min-width: 64rem) {
-  [data-search-variant="b"] .hero-map {
-    top: 4rem;
-    height: 34rem;
-  }
 }
 
 @layer components {
