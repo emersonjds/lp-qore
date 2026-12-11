@@ -7,6 +7,7 @@ export const ACCESS_FORM_FIELDS = [
   "email",
   "tender_id",
   "tender_object",
+  "cnpj",
   "consent",
   "bot-field",
 ] as const;
@@ -31,8 +32,16 @@ const nextQuery = (tenderId: string | undefined): string =>
     ? `?next=${encodeURIComponent(`/tenders/detail?id=${encodeURIComponent(tenderId)}`)}`
     : "";
 
-export const buildSignupUrl = (appUrl: string, tenderId: string | undefined, email: string) =>
-  `${appUrl}/signup${nextQuery(tenderId)}#email=${encodeURIComponent(email.trim())}`;
+const cnpjFragment = (cnpj: string | undefined): string =>
+  cnpj ? `&cnpj=${encodeURIComponent(cnpj)}` : "";
+
+export const buildSignupUrl = (
+  appUrl: string,
+  tenderId: string | undefined,
+  email: string,
+  cnpj?: string
+) =>
+  `${appUrl}/signup${nextQuery(tenderId)}#email=${encodeURIComponent(email.trim())}${cnpjFragment(cnpj)}`;
 
 export const buildSigninUrl = (appUrl: string, tenderId: string | undefined) =>
   `${appUrl}/signin${nextQuery(tenderId)}`;
@@ -47,14 +56,21 @@ interface AccessLead {
   email: string;
   tenderId?: string;
   tenderObject?: string;
+  cnpj?: string;
 }
 
-export const encodeAccessLead = ({ email, tenderId = "", tenderObject = "" }: AccessLead) =>
+export const encodeAccessLead = ({
+  email,
+  tenderId = "",
+  tenderObject = "",
+  cnpj = "",
+}: AccessLead) =>
   new URLSearchParams({
     "form-name": ACCESS_FORM_NAME,
     email: toSpreadsheetSafe(email.trim()),
     tender_id: tenderId,
     tender_object: toSpreadsheetSafe(tenderObject),
+    cnpj,
     consent: "sim",
     "bot-field": "",
   }).toString();

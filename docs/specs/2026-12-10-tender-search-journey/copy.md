@@ -17,15 +17,15 @@ header.close: "Fechar"
 hero.eyebrow: "Editais abertos em São Paulo"
 hero.h1: "Encontre editais abertos em SP para sua empresa"
 hero.subhead: "Veja editais reais do PNCP em segundos. Sem cadastro."
-hero.search.label: "Buscar editais"
-hero.search.placeholder: "O que a sua empresa vende? Ex.: uniforme escolar"
+hero.search.label: "Buscar editais ou CNPJ"   // QORE-242
+hero.search.placeholder: "O que vende? Ou o CNPJ da empresa"   // QORE-242: the old 47-char string clipped at 375 px
 hero.search.submit: "Buscar editais"
 hero.search.submitLoading: "Buscando…"
 hero.search.errorEmpty: "Digite o que a sua empresa vende."
 hero.search.errorShort: "Digite pelo menos 3 letras."
 hero.chips.label: "Experimente"
 hero.chips: ["uniforme escolar", "limpeza", "software", "obras", "material de escritório", "alimentação escolar"]
-hero.helper: "Dados do PNCP, o portal oficial de contratações públicas. Cobertura: só São Paulo."
+hero.helper: "Dados do PNCP, o portal oficial de contratações públicas. Cobertura: só São Paulo. Digite o CNPJ para ver editais que combinam com a atividade da empresa."   // QORE-242
 
 howItWorks.title: "Como funciona"
 howItWorks.step1.title: "Busque"
@@ -35,6 +35,8 @@ howItWorks.step2.body: "Veja órgão, valor e prazo antes de decidir."
 howItWorks.step3.title: "Acompanhe os prazos"
 howItWorks.step3.body: "Crie uma conta e receba aviso antes de vencer."
 ```
+
+CNPJ mode (QORE-242): the same field accepts a CNPJ (numeric or alphanumeric). The company card, preview states and gate strings (`cnpjCopy`, `cnpjGateCopy`) live in `cnpj-preview.md` section 3 and `src/config/tender-search.ts`.
 
 ## 2. Results
 

@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { PRIVACY_HREF } from "@/config/navigation";
-import { gateCopy } from "@/config/tender-search";
+import { cnpjGateCopy, gateCopy } from "@/config/tender-search";
 import { postNetlifyForm } from "@/lib/contact-form";
 import { clearGateEmail, lastSearchHref, readGateEmail, saveGateEmail } from "@/lib/search-session";
 import {
@@ -30,6 +30,11 @@ export interface GateTender {
   agency: string;
 }
 
+export interface GateCompany {
+  value: string;
+  name: string;
+}
+
 type GateStatus = "idle" | "sending" | "redirecting" | "success" | "failed" | "offline";
 
 interface AccessGateProps {
@@ -37,6 +42,7 @@ interface AccessGateProps {
   onOpenChange: (open: boolean) => void;
   appUrl: string | null;
   tender?: GateTender;
+  cnpj?: GateCompany;
   navigate?: (url: string) => void;
 }
 
@@ -66,6 +72,7 @@ export const AccessGate = ({
   onOpenChange,
   appUrl,
   tender,
+  cnpj,
   navigate = assignLocation,
 }: AccessGateProps) => {
   const [email, setEmail] = useState(readGateEmail);
@@ -75,7 +82,10 @@ export const AccessGate = ({
   const [backHref, setBackHref] = useState("/");
   const fieldRef = useRef<HTMLInputElement>(null);
   const successTitleRef = useRef<HTMLHeadingElement>(null);
-  const copy = appUrl ? gateCopy.a : gateCopy.b;
+  const baseCopy = appUrl ? gateCopy.a : gateCopy.b;
+  const companyCopy = appUrl ? cnpjGateCopy.a : cnpjGateCopy.b;
+  const copy = cnpj ? companyCopy : baseCopy;
+  const successCopy = cnpj ? cnpjGateCopy.b : gateCopy.b;
   const isBusy = status === "sending" || status === "redirecting";
 
   useEffect(() => {
@@ -101,12 +111,17 @@ export const AccessGate = ({
     const trimmed = email.trim();
     if (appUrl) {
       setStatus("redirecting");
-      navigate(buildSignupUrl(appUrl, tender?.id, trimmed));
+      navigate(buildSignupUrl(appUrl, tender?.id, trimmed, cnpj?.value));
       return;
     }
     setStatus("sending");
     const isSent = await postNetlifyForm(
-      encodeAccessLead({ email: trimmed, tenderId: tender?.id, tenderObject: tender?.object })
+      encodeAccessLead({
+        email: trimmed,
+        tenderId: tender?.id,
+        tenderObject: tender?.object,
+        cnpj: cnpj?.value,
+      })
     );
     if (!isSent) {
       setStatus(navigator.onLine === false ? "offline" : "failed");
@@ -145,9 +160,9 @@ export const AccessGate = ({
             </span>
             <div role="status" className="flex flex-col gap-2">
               <DialogTitle ref={successTitleRef} tabIndex={-1}>
-                {gateCopy.b.successTitle}
+                {successCopy.successTitle}
               </DialogTitle>
-              <DialogDescription>{gateCopy.b.successBody(submittedEmail)}</DialogDescription>
+              <DialogDescription>{successCopy.successBody(submittedEmail)}</DialogDescription>
             </div>
             <Button asChild variant="outline">
               <a href={backHref}>{gateCopy.b.successCta}</a>
@@ -169,7 +184,15 @@ export const AccessGate = ({
                       )}
                     </span>
                   )}
-                  <span className="block">{appUrl ? gateCopy.a.next : gateCopy.b.sub}</span>
+                  {cnpj && (
+                    <span className="block border-l-2 border-primary pl-3 text-foreground">
+                      {cnpjGateCopy.recap(cnpj.name)}
+                      <span className="block text-caption text-muted-foreground">
+                        {cnpjGateCopy.cnpjNote}
+                      </span>
+                    </span>
+                  )}
+                  <span className="block">{"next" in copy ? copy.next : copy.sub}</span>
                 </div>
               </DialogDescription>
             </DialogHeader>

@@ -1,0 +1,13 @@
+{
+  "cnpj": "11222333000181",
+  "razao_social": "ACME UNIFORMES LTDA",
+  "nome_fantasia": "",
+  "situacao_cadastral": 8,
+  "descricao_situacao_cadastral": "BAIXADA",
+  "porte": "DEMAIS",
+  "municipio": "SANTOS",
+  "uf": "SP",
+  "cnae_fiscal_descricao": "Comércio varejista de artigos do vestuário e acessórios",
+  "cnaes_secundarios": [],
+  "qsa": [{ "nome_socio": "MARIA DA SILVA" }]
+}

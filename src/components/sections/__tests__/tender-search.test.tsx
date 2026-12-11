@@ -1,7 +1,13 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { lastSearchHref } from "@/lib/search-session";
 import { TenderSearch } from "../tender-search";
+import active from "./fixtures/brasilapi-active.json";
+import inactive from "./fixtures/brasilapi-inactive.json";
+import mei from "./fixtures/brasilapi-mei.json";
+import pncpEmpty from "./fixtures/pncp-empty.json";
+import pncpPrimary from "./fixtures/pncp-primary.json";
 
 const makeItem = (index: number) => ({
   title: `Edital ${index}`,
@@ -38,7 +44,7 @@ afterEach(() => {
 
 const search = async (term: string) => {
   const user = userEvent.setup();
-  const field = screen.getByRole("searchbox", { name: "Buscar editais" });
+  const field = screen.getByRole("searchbox", { name: "Buscar editais ou CNPJ" });
   await user.clear(field);
   await user.type(field, `${term}{Enter}`);
   return user;
@@ -48,9 +54,9 @@ describe("TenderSearch", () => {
   it("renders a labelled search form with example chips", () => {
     render(<TenderSearch />);
     const form = screen.getByRole("search");
-    expect(within(form).getByRole("searchbox", { name: "Buscar editais" })).toHaveAttribute(
+    expect(within(form).getByRole("searchbox", { name: "Buscar editais ou CNPJ" })).toHaveAttribute(
       "placeholder",
-      "O que a sua empresa vende? Ex.: uniforme escolar"
+      "O que vende? Ou o CNPJ da empresa"
     );
     expect(screen.getByRole("button", { name: "limpeza" })).toHaveAttribute("type", "button");
     expect(screen.queryByRole("heading", { level: 2 })).not.toBeInTheDocument();
@@ -307,5 +313,336 @@ describe("TenderSearch", () => {
       await Promise.resolve();
     });
     expect(screen.getByRole("alert")).toHaveTextContent("Não conseguimos consultar o PNCP agora.");
+  });
+});
+
+describe("TenderSearch by CNPJ", () => {
+  const ACME = "11222333000181";
+  const MEI = "11444777000161";
+  const noTermsCompany = {
+    ...mei,
+    cnae_fiscal_descricao:
+      "Outras atividades de serviços prestados principalmente às empresas não especificadas anteriormente",
+  };
+
+  const route = (
+    company: () => Promise<Response>,
+    pncp: () => Promise<Response> = () => json(pncpPrimary)
+  ) =>
+    fetchMock.mockImplementation((url: string) =>
+      String(url).includes("brasilapi.com.br") ? company() : pncp()
+    );
+  const callsTo = (host: string) =>
+    fetchMock.mock.calls.filter(([url]) => String(url).includes(host)).length;
+  const typeQuery = (value: string) => {
+    const field = screen.getByRole("searchbox");
+    fireEvent.change(field, { target: { value } });
+    fireEvent.submit(field.closest("form")!);
+  };
+  const flush = () =>
+    act(async () => {
+      await vi.advanceTimersByTimeAsync(1_000);
+    });
+
+  it.each([
+    ["11.222.333/0001-82", "Esse CNPJ não parece certo. Confira os números."],
+    ["123.456.789-09", "Isso parece um CPF. Digite o CNPJ da empresa."],
+    ["1122233300018", "O CNPJ tem 14 caracteres. Confira os números."],
+  ])("rejects %j before any request", async (value, message) => {
+    render(<TenderSearch />);
+    await search(value);
+    const field = screen.getByRole("searchbox");
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(document.getElementById(field.getAttribute("aria-describedby")!)).toHaveTextContent(
+      message
+    );
+    expect(field).toHaveFocus();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("validates a CNPJ on blur", async () => {
+    render(<TenderSearch />);
+    const user = userEvent.setup();
+    await user.type(screen.getByRole("searchbox"), "11222333000182");
+    await user.tab();
+    expect(screen.getByText("Esse CNPJ não parece certo. Confira os números.")).toBeInTheDocument();
+  });
+
+  it("shows the company, 5 tenders and the locked count, in reading order", async () => {
+    route(() => json(active));
+    const { container } = render(<TenderSearch />);
+    await search("11.222.333/0001-81");
+    const region = container.querySelector("#resultados")!;
+    const heading = await screen.findByRole("heading", {
+      name: "Empresa encontrada: ACME UNIFORMES. 5 editais abertos em SP.",
+    });
+    expect(region).toHaveAttribute("aria-busy", "false");
+    expect(screen.getByRole("searchbox")).toHaveValue("11.222.333/0001-81");
+    expect(window.location.search).toBe(`?cnpj=${ACME}`);
+    const card = screen.getByRole("region", { name: "Empresa consultada" });
+    expect(card).toHaveTextContent("11.222.333/0001-81");
+    expect(card).toHaveTextContent("Comércio varejista de artigos do vestuário e acessórios");
+    expect(card).toHaveTextContent("Pequena empresa · Sao Jose dos Campos/SP");
+    expect(card).toHaveTextContent("Situação cadastral: Ativa");
+    const source = screen.getByText(/^Fonte: Receita Federal, via BrasilAPI/);
+    const disclaimer = screen.getByText(/^Prévia por CNAE/);
+    const list = screen.getByRole("list", { name: "Editais encontrados" });
+    expect(within(list).getAllByRole("link")).toHaveLength(5);
+    const locked = screen.getByText("Pelo menos 32 outros editais abertos em SP").closest("div")!;
+    expect(locked).not.toHaveTextContent("Uniformes escolares lote 6");
+    expect(locked.querySelectorAll("[aria-hidden='true']").length).toBeGreaterThanOrEqual(2);
+    const order = [heading, card, source, disclaimer, list, locked];
+    order
+      .slice(1)
+      .forEach((element, index) =>
+        expect(
+          order[index]!.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING
+        ).toBeTruthy()
+      );
+    expect(
+      [...container.querySelectorAll("[class]")].some((element) =>
+        /(^|\s)(\w+:)?order-/.test(element.getAttribute("class") ?? "")
+      )
+    ).toBe(false);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Empresa encontrada: ACME UNIFORMES. 5 editais abertos em SP."
+    );
+    const stored = JSON.stringify({ ...window.sessionStorage });
+    expect(stored).toContain(ACME);
+    expect(stored).not.toContain("qsa");
+    expect(stored).not.toContain("MARIA");
+    expect(JSON.stringify({ ...window.localStorage })).not.toContain(ACME);
+  });
+
+  it("opens the gate with the company recap", async () => {
+    route(() => json(active));
+    render(<TenderSearch />);
+    const user = await search(ACME);
+    await user.click(await screen.findByRole("button", { name: "Quero acesso e a lista" }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent("Empresa: ACME UNIFORMES");
+  });
+
+  it("uses the panel wording in state A", async () => {
+    route(() => json(active));
+    render(<TenderSearch appUrl="https://app.qore.com.br" />);
+    await search(ACME);
+    expect(
+      await screen.findByRole("button", { name: "Criar conta e ver a lista" })
+    ).toBeInTheDocument();
+  });
+
+  it("strips the owner CPF of an MEI and offers alerts when nothing is open", async () => {
+    route(
+      () => json(mei),
+      () => json(pncpEmpty)
+    );
+    render(<TenderSearch />);
+    await search(MEI);
+    expect(
+      await screen.findByRole("heading", {
+        name: "Nenhum edital aberto em SP combina com a atividade desta empresa agora.",
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Empresa consultada" })).toHaveTextContent(
+      "JOAO PEREIRA"
+    );
+    expect(document.body).not.toHaveTextContent("12345678909");
+    expect(
+      screen.getByRole("button", { name: "Receber aviso de novos editais" })
+    ).toBeInTheDocument();
+  });
+
+  it("says when the activity gives no search, and sends the visitor to the field", async () => {
+    route(() => json(noTermsCompany));
+    render(<TenderSearch />);
+    const user = await search(MEI);
+    expect(
+      await screen.findByText("Não conseguimos montar uma busca com a atividade desta empresa.", {
+        ignore: "[role=status]",
+      })
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Buscar pelo que a empresa vende" }));
+    expect(screen.getByRole("searchbox")).toHaveFocus();
+    expect(callsTo("pncp.gov.br")).toBe(0);
+  });
+
+  it("shows an inactive company without searching PNCP", async () => {
+    route(() => json(inactive));
+    render(<TenderSearch />);
+    await search(ACME);
+    expect(
+      await screen.findByText("Este CNPJ não está ativo na Receita Federal.", {
+        ignore: "[role=status]",
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Empresa consultada" })).toHaveTextContent(
+      "Situação cadastral: Baixada"
+    );
+    expect(callsTo("pncp.gov.br")).toBe(0);
+  });
+
+  it("reports an unknown CNPJ without the server message", async () => {
+    route(() => json({ message: "CNPJ 11222333000181 inexistente na base" }, 404));
+    render(<TenderSearch />);
+    await search(ACME);
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Não encontramos esse CNPJ.");
+    expect(document.body).not.toHaveTextContent("inexistente");
+    expect(screen.queryByRole("region", { name: "Empresa consultada" })).not.toBeInTheDocument();
+  });
+
+  it("retries the CNPJ lookup when BrasilAPI is down", async () => {
+    fetchMock
+      .mockReturnValueOnce(json({ message: "Too many requests" }, 429))
+      .mockReturnValueOnce(json(mei))
+      .mockReturnValue(json(pncpPrimary));
+    render(<TenderSearch />);
+    const user = await search(MEI);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Não conseguimos consultar o CNPJ agora."
+    );
+    expect(document.body).not.toHaveTextContent("Too many requests");
+    await user.click(screen.getByRole("button", { name: "Buscar pelo que a empresa vende" }));
+    expect(screen.getByRole("searchbox")).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    expect(
+      await screen.findByRole("heading", { name: /Empresa encontrada: JOAO PEREIRA/ })
+    ).toBeInTheDocument();
+    expect(callsTo("brasilapi.com.br")).toBe(2);
+  });
+
+  it("keeps the company when PNCP fails and retries only PNCP", async () => {
+    let pncpCalls = 0;
+    route(
+      () => json(mei),
+      () => {
+        pncpCalls += 1;
+        return pncpCalls === 1 ? json({ message: "PNCP fora" }, 500) : json(pncpPrimary);
+      }
+    );
+    render(<TenderSearch />);
+    const user = await search(MEI);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Não conseguimos buscar os editais agora."
+    );
+    expect(screen.getByRole("region", { name: "Empresa consultada" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Ver no portal do PNCP/ })).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent("PNCP fora");
+    await user.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    expect(await screen.findByRole("heading", { name: /Empresa encontrada/ })).toBeInTheDocument();
+    expect(callsTo("brasilapi.com.br")).toBe(1);
+  });
+
+  it("tells the visitor when offline and retries when the connection returns", async () => {
+    const onLine = vi.spyOn(window.navigator, "onLine", "get").mockReturnValue(false);
+    route(() => json(mei));
+    render(<TenderSearch />);
+    await search(MEI);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Você está sem conexão.");
+    onLine.mockReturnValue(true);
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    expect(await screen.findByRole("heading", { name: /Empresa encontrada/ })).toBeInTheDocument();
+    onLine.mockRestore();
+  });
+
+  it("shows partial results silently and announces slow lookups", async () => {
+    vi.useFakeTimers();
+    let pncpCalls = 0;
+    route(
+      () => json(active),
+      () => {
+        pncpCalls += 1;
+        return pncpCalls === 2 ? json(page(1, 2, 2)) : json({}, 500);
+      }
+    );
+    render(<TenderSearch />);
+    typeQuery(ACME);
+    expect(screen.getByRole("status")).toHaveTextContent("Consultando o CNPJ…");
+    await flush();
+    await flush();
+    await flush();
+    expect(
+      screen.getByRole("heading", {
+        name: "Empresa encontrada: ACME UNIFORMES. 2 editais abertos em SP.",
+      })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByText(/^Esses são todos os editais/)).toBeInTheDocument();
+  });
+
+  it("warns when the CNPJ lookup is slow", async () => {
+    vi.useFakeTimers();
+    route(() => new Promise<Response>(() => undefined));
+    render(<TenderSearch />);
+    typeQuery(ACME);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_500);
+    });
+    expect(
+      screen.getAllByText("A consulta está demorando. Continuamos tentando.").length
+    ).toBeGreaterThan(0);
+  });
+
+  it("keeps only the latest submit", async () => {
+    route(
+      () => json(mei),
+      () => json(pncpPrimary)
+    );
+    fetchMock.mockImplementationOnce(
+      (_url: string, init: RequestInit) =>
+        new Promise((_resolve, reject) =>
+          init.signal?.addEventListener("abort", () =>
+            reject(new DOMException("aborted", "AbortError"))
+          )
+        )
+    );
+    render(<TenderSearch />);
+    typeQuery(ACME);
+    typeQuery(MEI);
+    expect(await screen.findByRole("heading", { name: /JOAO PEREIRA/ })).toBeInTheDocument();
+    expect(screen.queryByText(/ACME/)).not.toBeInTheDocument();
+  });
+
+  it("follows ?cnpj= on load, over ?q=, and drops it on a keyword search", async () => {
+    route(() => json(active));
+    window.history.replaceState(null, "", `/?q=limpeza&cnpj=${ACME}`);
+    render(<TenderSearch />);
+    expect(await screen.findByRole("heading", { name: /ACME UNIFORMES/ })).toBeInTheDocument();
+    expect(screen.getByRole("searchbox")).toHaveValue("11.222.333/0001-81");
+    expect(callsTo("brasilapi.com.br")).toBe(1);
+    fetchMock.mockReturnValue(json(page(1, 1, 1)));
+    await search("limpeza");
+    expect(await screen.findByRole("heading", { name: /para “limpeza”/ })).toBeInTheDocument();
+    expect(window.location.search).toBe("?q=limpeza");
+    route(() => json(active));
+    act(() => {
+      window.history.replaceState(null, "", `/?cnpj=${ACME}`);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(await screen.findByRole("heading", { name: /ACME UNIFORMES/ })).toBeInTheDocument();
+  });
+
+  it("ignores an invalid ?cnpj=", () => {
+    window.history.replaceState(null, "", "/?cnpj=11222333000182");
+    render(<TenderSearch />);
+    expect(screen.getByRole("searchbox")).toHaveValue("");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("restores the preview from the session cache when coming back", async () => {
+    route(() => json(active));
+    const { unmount } = render(<TenderSearch />);
+    await search(ACME);
+    await userEvent.setup().click((await screen.findAllByRole("link", { name: /Ver edital/ }))[0]!);
+    unmount();
+    fetchMock.mockClear();
+    render(<TenderSearch />);
+    expect(await screen.findByRole("heading", { name: /ACME UNIFORMES/ })).toBeInTheDocument();
+    expect(screen.getByText("Pelo menos 32 outros editais abertos em SP")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(lastSearchHref()).toBe(`/?cnpj=${ACME}`);
   });
 });
