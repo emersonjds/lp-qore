@@ -1,6 +1,6 @@
 import type { Server } from "node:http";
 import { join } from "node:path";
-import { chromium, type Browser } from "playwright";
+import { chromium, type Browser, type Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startStaticServer } from "./static-server";
 
@@ -128,5 +128,117 @@ describe("rendered landing page", () => {
     const response = await page.goto(`${baseUrl}/nao-existe`);
     expect(response?.status()).toBe(404);
     await page.close();
+  });
+  it("fits the search placeholder inside the field at 375px", async () => {
+    const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+    await page.goto(baseUrl);
+    const room = await page.getByRole("searchbox").evaluate((field: HTMLInputElement) => {
+      const style = getComputedStyle(field);
+      const context = document.createElement("canvas").getContext("2d")!;
+      context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const usable =
+        field.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      return usable - context.measureText(field.placeholder).width;
+    });
+    expect(room).toBeGreaterThan(0);
+    await page.close();
+  });
+
+  describe("CNPJ preview", () => {
+    const longName = "COMERCIO DE UNIFORMES ESCOLARES E PROFISSIONAIS DO INTERIOR LTDA";
+    const company = {
+      cnpj: "11222333000181",
+      razao_social: longName,
+      nome_fantasia: "",
+      descricao_situacao_cadastral: "ATIVA",
+      porte: "EMPRESA DE PEQUENO PORTE",
+      municipio: "SAO JOSE DO RIO PRETO",
+      uf: "SP",
+      cnae_fiscal_descricao:
+        "Confecção, sob medida, de roupas profissionais, uniformes escolares e peças do vestuário em geral",
+      cnaes_secundarios: [],
+      qsa: [{ nome_socio: "SOCIO" }],
+    };
+    const tenders = {
+      total: 12,
+      items: Array.from({ length: 10 }, (_, index) => ({
+        description: `Aquisição de uniformes escolares para a rede municipal, lote ${index + 1}`,
+        orgao_nome: "Prefeitura Municipal",
+        municipio_nome: "Campinas",
+        modalidade_licitacao_nome: "Pregão - Eletrônico",
+        valor_global: 480000,
+        data_fim_vigencia: "2099-01-01T23:59:59",
+        numero_controle_pncp: `45749819000194-1-${String(index + 1).padStart(6, "0")}/2026`,
+      })),
+    };
+
+    const mockApis = async (page: Page) => {
+      await page.route("https://brasilapi.com.br/**", (route) => route.fulfill({ json: company }));
+      await page.route("https://pncp.gov.br/**", (route) => route.fulfill({ json: tenders }));
+    };
+
+    it.each([375, 1024, 1280, 1440])(
+      "lays out the preview without clipping at %ipx",
+      async (width) => {
+        const page = await browser.newPage({ viewport: { width, height: 900 } });
+        await mockApis(page);
+        await page.goto(baseUrl);
+        await page.getByRole("searchbox").fill("11.222.333/0001-81");
+        await page.getByRole("searchbox").press("Enter");
+        await page
+          .getByText("Pelo menos 7 outros editais abertos em SP")
+          .waitFor({ timeout: 10_000 });
+        const problems = await page.evaluate(() => {
+          const issues: string[] = [];
+          if (document.documentElement.scrollWidth > window.innerWidth) issues.push("page scrolls");
+          const region = document.getElementById("resultados")!;
+          region.querySelectorAll<HTMLElement>("*").forEach((element) => {
+            const style = getComputedStyle(element);
+            const isScreenReaderOnly = element.classList.contains("sr-only");
+            if (
+              !isScreenReaderOnly &&
+              element.scrollWidth > element.clientWidth + 1 &&
+              style.overflowX !== "visible"
+            )
+              issues.push(`${element.tagName}.${element.className} clips`);
+            if (element.getBoundingClientRect().right > window.innerWidth + 1)
+              issues.push(`${element.tagName} overflows`);
+          });
+          region.querySelectorAll<HTMLElement>("button, a").forEach((element) => {
+            if (element.getBoundingClientRect().height < 44)
+              issues.push(`${element.textContent} is short`);
+          });
+          return issues;
+        });
+        expect(problems).toEqual([]);
+        await page.close();
+      }
+    );
+
+    it("carries the CNPJ through the gate", async () => {
+      const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+      await mockApis(page);
+      let posted = "";
+      await page.route(`${baseUrl}/`, (route) => {
+        if (route.request().method() !== "POST") return route.continue();
+        posted = route.request().postData() ?? "";
+        return route.fulfill({ status: 200, body: "" });
+      });
+      await page.goto(`${baseUrl}/?cnpj=11222333000181`);
+      const isStateA = Boolean(process.env.NEXT_PUBLIC_APP_URL?.trim());
+      const cta = page.getByRole("button", {
+        name: isStateA ? "Criar conta e ver a lista" : "Quero acesso e a lista",
+      });
+      await cta.click({ timeout: 10_000 });
+      const dialog = page.getByRole("dialog");
+      await dialog.getByText(`Empresa: ${longName}`).waitFor({ timeout: 10_000 });
+      if (!isStateA) {
+        await dialog.getByLabel("E-mail").fill("ana@empresa.com.br");
+        await dialog.getByRole("button", { name: "Quero acesso e a lista" }).click();
+        await dialog.getByText("Pronto, guardamos o seu CNPJ").waitFor({ timeout: 10_000 });
+        expect(new URLSearchParams(posted).get("cnpj")).toBe("11222333000181");
+      }
+      await page.close();
+    });
   });
 });
