@@ -20,6 +20,8 @@ export const privacyContent = {
         "Mensagem, se você escrever",
       ],
       processor: "O envio é processado pelo Netlify, serviço que hospeda este site.",
+      trial:
+        "No pedido de licença de teste, recebemos nome, e-mail, telefone ou WhatsApp (se você informar), empresa ou CNPJ, porte da empresa, licitações por mês, o plano de interesse e o botão que abriu o pedido. Usamos esses dados apenas para liberar e acompanhar a sua licença de teste de 7 dias.",
       search:
         "Na busca de editais, o termo digitado é consultado direto do seu navegador no PNCP (Portal Nacional de Contratações Públicas). Se você pedir acesso a partir de um edital, recebemos o seu e-mail e o edital escolhido.",
     },

@@ -30,6 +30,7 @@ const PrivacyPage = () => (
         ))}
       </ul>
       <p>{collectedData.processor}</p>
+      <p>{collectedData.trial}</p>
       <p>{collectedData.search}</p>
 
       <h2 className={SECTION_TITLE_CLASS}>{legalBasis.title}</h2>
