@@ -13,14 +13,14 @@ export const About = () => (
     tone="light"
     className="section-deferred"
   >
+    <SectionHeader
+      id="about-title"
+      eyebrow={aboutContent.eyebrow}
+      title={aboutContent.title}
+      className="max-w-3xl"
+    />
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-5">
-        <SectionHeader
-          id="about-title"
-          eyebrow={aboutContent.eyebrow}
-          title={aboutContent.title}
-          className="mb-6 md:mb-8"
-        />
         <p className="text-body-lg text-muted-foreground">{aboutContent.mission}</p>
         <p className="mt-2 text-body-md text-muted-foreground">{aboutContent.coverage}</p>
         <ul className="mt-8 flex flex-col gap-5">
@@ -45,7 +45,7 @@ export const About = () => (
       </div>
       <ul
         aria-label={aboutContent.teamLabel}
-        className="grid grid-cols-2 gap-3 self-center md:gap-5 lg:col-span-7"
+        className="grid grid-cols-2 gap-3 self-start md:gap-5 lg:col-span-7"
       >
         {team.map((member, index) => (
           <li
