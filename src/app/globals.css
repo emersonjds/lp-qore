@@ -160,6 +160,23 @@ html {
     transform: translateY(16px);
   }
 
+  .section-deferred {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+
+  .marquee-track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .marquee-track[aria-hidden="true"],
+  .marquee-toggle {
+    display: none;
+  }
+
   .placeholder-frame {
     border: 2px dashed var(--color-warning-text);
     border-radius: 0.75rem;
@@ -204,6 +221,61 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   :root {
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --reveal-distance: 24px;
+    --duration-reveal: 700ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-index, 0) * 4%) entry
+        calc(35% + var(--reveal-index, 0) * 4%);
+    }
+
+    .grow-x {
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .reveal-enabled .reveal[data-reveal]:not([data-revealed]) {
+      opacity: 0;
+      transform: translateY(var(--reveal-distance));
+    }
+
+    .reveal[data-reveal] {
+      transition:
+        opacity var(--duration-reveal) var(--ease-out-expo),
+        transform var(--duration-reveal) var(--ease-out-expo);
+    }
+  }
+
+  .marquee-track {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding-right: 0.75rem;
+    animation: marquee 70s linear infinite;
+  }
+
+  .marquee-track[aria-hidden="true"] {
+    display: flex;
+  }
+
+  .marquee-toggle {
+    display: inline-flex;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee[data-paused="true"] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  [data-notify-card] {
+    animation: notify-in 500ms var(--ease-out-expo) 600ms backwards;
   }
 
   [data-tender-card] {
@@ -253,6 +325,46 @@ html {
 
     [data-slot="dialog-content"][data-state="closed"] {
       animation-name: dialog-out;
+    }
+  }
+
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(var(--reveal-distance));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes notify-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 

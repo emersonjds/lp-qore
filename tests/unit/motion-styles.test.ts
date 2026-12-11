@@ -69,4 +69,34 @@ describe("motion styles", () => {
   ])("runs the %s entrance only for users who accept motion", (selector) => {
     expect(motionAllowedBlocks).toContain(selector);
   });
+
+  it.each(["reveal-up", "grow-x", "marquee", "notify-in"])("defines the %s keyframes", (name) => {
+    expect(stylesheet).toMatch(new RegExp(`@keyframes ${name}\\s*\\{`));
+  });
+
+  it.each([
+    "--reveal-distance: 24px",
+    "--duration-reveal: 700ms",
+    "animation-timeline: view()",
+    ".marquee-track",
+    '.marquee[data-paused="true"] .marquee-track',
+    ".marquee:hover .marquee-track",
+    ".marquee-toggle",
+  ])("keeps %s for users who accept motion only", (rule) => {
+    expect(motionAllowedBlocks).toContain(rule);
+  });
+
+  it("shows the brasões as a static wrapped grid with no duplicate track and no toggle by default", () => {
+    const [components] = blocksOf(/@layer components\s*/g);
+    expect(components).toMatch(/\.marquee-track\s*\{[^}]*flex-wrap: wrap/);
+    expect(components).toMatch(
+      /\.marquee-track\[aria-hidden="true"\],\s*\.marquee-toggle\s*\{[^}]*display: none/
+    );
+  });
+
+  it("defers rendering of sections below the hero", () => {
+    expect(stylesheet).toMatch(
+      /\.section-deferred\s*\{[^}]*content-visibility: auto;[^}]*contain-intrinsic-size: auto 600px/
+    );
+  });
 });
