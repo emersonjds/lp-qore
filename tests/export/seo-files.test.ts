@@ -36,8 +36,8 @@ describe("SEO and LLM files", () => {
     expect(readOut("index.html").includes('content="noindex, nofollow"')).toBe(!launched);
     expect(readOut("index.html")).not.toContain("<canvas");
     const sitemap = readOut("sitemap.xml");
-    expect(sitemap.match(/<url>/g)).toHaveLength(3);
-    expect(sitemap.match(/<lastmod>/g)).toHaveLength(3);
+    expect(sitemap.match(/<url>/g)).toHaveLength(14);
+    expect(sitemap.match(/<lastmod>/g)).toHaveLength(14);
   });
 });
 

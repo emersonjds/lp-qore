@@ -43,14 +43,39 @@ export interface MarketStat {
   checkedOn: string;
 }
 
+export interface CompanyBrand {
+  name: string;
+  monogram: string;
+  color: string;
+}
+
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
   city: string;
   avatar: string;
+  company: CompanyBrand;
   tenureMonths: number;
   rating: 5;
+}
+
+export type JobAreaId =
+  "engenharia" | "dados-ia" | "licitacoes-juridico" | "produto-design" | "clientes";
+export type WorkModelId = "remoto" | "hibrido-sp";
+
+export interface JobOpening {
+  slug: string;
+  title: string;
+  area: JobAreaId;
+  level: string;
+  model: WorkModelId;
+  contract: "CLT" | "PJ";
+  summary: string;
+  about: string;
+  responsibilities: readonly string[];
+  requirements: readonly string[];
+  niceToHave: readonly string[];
 }
 
 export type PlanId = "essencial" | "profissional" | "consultoria";

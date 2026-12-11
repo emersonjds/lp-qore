@@ -5,17 +5,50 @@ import { Reveal } from "@/components/motion/reveal";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { testimonials, testimonialsContent } from "@/config/testimonials";
 import { formatTenure } from "@/lib/testimonials";
-import type { Testimonial } from "@/types";
+import type { CompanyBrand, Testimonial } from "@/types";
+
+const CompanyMark = ({ company }: { company: CompanyBrand }) => (
+  <p className="relative flex min-w-0 items-center gap-2">
+    <svg
+      role="img"
+      aria-label={testimonialsContent.labels.brand(company.name)}
+      viewBox="0 0 32 32"
+      className="size-8 shrink-0"
+    >
+      <rect width="32" height="32" rx="8" fill={company.color} />
+      <path d="M6 25h20" stroke="#fff" strokeOpacity="0.45" strokeWidth="2" strokeLinecap="round" />
+      <text
+        x="16"
+        y="20.5"
+        textAnchor="middle"
+        fill="#fff"
+        fontSize="15"
+        fontWeight="800"
+        fontFamily="inherit"
+      >
+        {company.monogram}
+      </text>
+    </svg>
+    <span
+      aria-hidden="true"
+      style={{ color: company.color }}
+      className="text-label-md leading-tight font-bold tracking-tight"
+    >
+      {company.name}
+    </span>
+  </p>
+);
 
 const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
   <SpotlightCard
     tone="light"
     className="flex h-full flex-col rounded-xl border border-border/60 bg-card p-6 shadow-sm md:p-7"
   >
+    <CompanyMark company={testimonial.company} />
     <div
       role="img"
       aria-label={testimonialsContent.labels.rating(testimonial.rating)}
-      className="relative flex gap-0.5"
+      className="relative mt-4 flex gap-0.5"
     >
       {Array.from({ length: testimonial.rating }, (_, position) => (
         <Star key={position} aria-hidden="true" className="size-4 fill-sol text-sol" />

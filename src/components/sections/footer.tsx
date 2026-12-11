@@ -5,6 +5,7 @@ import { accessibleLabels } from "@/config/accessible-labels";
 import { footerContent } from "@/config/home-content";
 import { footerColumns } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { APPLICATION_FORM_FIELDS, APPLICATION_FORM_NAME } from "@/lib/careers";
 import { hasFooterLegalLine } from "@/lib/legal";
 import { ACCESS_FORM_FIELDS, ACCESS_FORM_NAME } from "@/lib/tender-access";
 import { TRIAL_FORM_FIELDS, TRIAL_FORM_NAME } from "@/lib/trial-form";
@@ -35,6 +36,7 @@ export const Footer = ({
   <footer data-tone="dark" className="hairline-luz bg-ink-950 text-snow-muted">
     <DetectionForm name={ACCESS_FORM_NAME} fields={ACCESS_FORM_FIELDS} />
     <DetectionForm name={TRIAL_FORM_NAME} fields={TRIAL_FORM_FIELDS} />
+    <DetectionForm name={APPLICATION_FORM_NAME} fields={APPLICATION_FORM_FIELDS} />
     <Container className="grid gap-12 py-16 md:py-20 lg:grid-cols-12">
       <div className="flex flex-col gap-5 lg:col-span-5">
         <Logo variant="inverse" />

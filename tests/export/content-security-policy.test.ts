@@ -75,16 +75,21 @@ describe("Content-Security-Policy from netlify.toml", () => {
     expect(contentSecurityPolicy).toContain("default-src 'self'");
   });
 
-  it.each(["/", "/contato/", "/edital/", "/privacidade/", "/pagina-inexistente"])(
-    "renders %s without violations",
-    async (path) => {
-      const { page, violations } = await openWithViolationLog(path);
-      await page.mouse.wheel(0, 20_000);
-      await page.waitForTimeout(500);
-      expect(violations).toEqual([]);
-      await page.close();
-    }
-  );
+  it.each([
+    "/",
+    "/contato/",
+    "/edital/",
+    "/privacidade/",
+    "/carreiras/",
+    "/carreiras/forward-deployed-engineer/",
+    "/pagina-inexistente",
+  ])("renders %s without violations", async (path) => {
+    const { page, violations } = await openWithViolationLog(path);
+    await page.mouse.wheel(0, 20_000);
+    await page.waitForTimeout(500);
+    expect(violations).toEqual([]);
+    await page.close();
+  });
 
   it("searches, opens a tender and posts the acesso form", async () => {
     const { page, violations } = await openWithViolationLog("/");
@@ -126,6 +131,31 @@ describe("Content-Security-Policy from netlify.toml", () => {
     await page.waitForFunction(() =>
       document.body.innerText.includes("Recebemos seu contato, João Silva")
     );
+    expect(violations).toEqual([]);
+    await page.close();
+  });
+
+  it("filters the careers board from the URL and posts the candidatura form", async () => {
+    const board = await openWithViolationLog("/carreiras/?area=engenharia");
+    await board.page.getByRole("button", { name: "Engenharia", pressed: true }).waitFor();
+    expect(board.violations).toEqual([]);
+    await board.page.close();
+
+    const { page, violations } = await openWithViolationLog(
+      "/carreiras/forward-deployed-engineer/"
+    );
+    const posts: string[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST") posts.push(request.postData() ?? "");
+    });
+    await page.fill("#application-name", "Ana Souza");
+    await page.fill("#application-email", "ana@exemplo.com.br");
+    await page.fill("#application-linkedin", "linkedin.com/in/ana-souza");
+    await page.locator('form[name="candidatura"] button[type="submit"]').click();
+    await page.waitForFunction(() => document.body.innerText.includes("Recebemos sua candidatura"));
+    const body = new URLSearchParams(posts[0]);
+    expect(body.get("form-name")).toBe("candidatura");
+    expect(body.get("vaga")).toBe("forward-deployed-engineer");
     expect(violations).toEqual([]);
     await page.close();
   });

@@ -31,6 +31,7 @@ describe("Footer", () => {
     expect(screen.getByText(/© 2026 Qore/)).toBeInTheDocument();
     expect(screen.queryByText(/CNPJ/)).not.toBeInTheDocument();
     expect(screen.queryByText("Falar com a gente")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Carreiras" })).toHaveAttribute("href", "/carreiras/");
     expect(screen.getByRole("link", { name: "Buscar editais" })).toHaveAttribute(
       "href",
       "/#busca-editais"
@@ -72,6 +73,15 @@ describe("Footer", () => {
     expect(form).toHaveAttribute("hidden");
     const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
     expect(fields).toEqual([...TRIAL_FORM_FIELDS]);
+  });
+
+  it("ships the hidden candidatura twin with the application fields", () => {
+    const { container } = render(<Footer year={2026} legal={emptyLegal} />);
+    const form = container.querySelector('form[name="candidatura"]');
+    expect(form).toHaveAttribute("data-netlify", "true");
+    expect(form).toHaveAttribute("hidden");
+    const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
+    expect(fields).toEqual(["name", "email", "linkedin", "phone", "vaga", "message", "bot-field"]);
   });
 
   it("states that the qualification decision belongs to the procurement board", () => {
