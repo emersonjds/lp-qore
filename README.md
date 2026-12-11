@@ -214,7 +214,7 @@ Gera `public/og.png` (1200×630, usada ao compartilhar o link) e `src/app/apple-
 
 ### Fontes
 
-Inter (pesos 400 a 600) e Hanken Grotesk (600 a 700) ficam em `src/app/fonts/`, em subconjunto só com os caracteres usados em português. O resultado tem cerca de 41 KB no total. As licenças SIL OFL 1.1 estão em `Inter-OFL.txt` e `HankenGrotesk-OFL.txt`, e as fontes originais completas em `assets/fonts/`.
+Inter (pesos 400 a 600) e Hanken Grotesk (600 a 800) ficam em `src/app/fonts/`, em subconjunto só com os caracteres usados em português. O resultado tem cerca de 41 KB no total. As licenças SIL OFL 1.1 estão em `Inter-OFL.txt` e `HankenGrotesk-OFL.txt`, e as fontes originais completas em `assets/fonts/`.
 
 Para regerar, com o [uv](https://docs.astral.sh/uv/) instalado (a ferramenta `fonttools` não entra no `package.json`):
 
@@ -226,7 +226,7 @@ subset () {
   uvx --from fonttools --with brotli pyftsubset "/tmp/$1.ttf" --unicodes="$UNICODES" --layout-features="$FEATURES" --flavor=woff2 --output-file="src/app/fonts/$1.woff2"
 }
 subset inter-latin 400:600
-subset hanken-grotesk-latin 600:700
+subset hanken-grotesk-latin 600:800
 ```
 
 Se algum texto novo usar um caractere fora desse intervalo, o `pnpm test:export` falha. Nesse caso, amplie `UNICODES` e a lista do teste juntos.
