@@ -19,6 +19,17 @@ describe("PrivacyPage", () => {
     expect(collected).toHaveTextContent("Licitações por mês");
   });
 
+  it("names the data account creation and job applications collect and what it is for", () => {
+    const { container } = render(<PrivacyPage />);
+    expect(container.textContent).toContain(
+      "Ao criar a conta, recebemos nome, e-mail, CNPJ (se você informar), o plano de interesse e o botão que abriu o cadastro. A senha não sai do seu navegador por este site."
+    );
+    expect(container.textContent).toContain(
+      "Usamos esses dados apenas para liberar e acompanhar a sua licença de teste de 7 dias."
+    );
+    expect(container.textContent).toContain("perfil do LinkedIn");
+  });
+
   it("names PNCP as the service the tender search queries from the browser", () => {
     const { container } = render(<PrivacyPage />);
     expect(container.textContent).not.toContain("BrasilAPI");

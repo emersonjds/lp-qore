@@ -3,46 +3,91 @@ import type { HowItWorksStep } from "@/types";
 export const headerCopy = {
   signIn: "Entrar",
   signUp: "Criar conta",
-  requestAccess: "Receber acesso",
+  trialShort: "Testar grátis",
+  menu: "Menu",
+} as const;
+
+export const trialContent = {
+  terms: "7 dias grátis, sem cartão de crédito",
 } as const;
 
 export const heroContent = {
-  eyebrow: "Editais abertos em São Paulo",
-  title: "Encontre editais abertos em SP para sua empresa",
-  subtitle: "Veja editais reais do PNCP em segundos. Sem cadastro.",
+  eyebrow: "Licitações públicas · dados oficiais do PNCP",
+  titleLines: ["O governo compra todo dia.", "A Qore mostra o que", "a sua empresa pode vender."],
+  subtitle:
+    "Encontre os editais certos para a sua empresa, entenda cada um com a página citada e não perca nenhum prazo.",
+  trialCta: "Testar 7 dias grátis",
+  trialChecks: ["Sem cartão de crédito", "Acesso liberado pelo nosso time"],
+  notifications: [
+    {
+      label: "Novo edital",
+      title: "Pregão eletrônico · Material de escritório",
+      meta: "Aderência 92",
+    },
+    { label: "Prazo em 3 dias", title: "Sessão pública · Manutenção predial", meta: "Prazo" },
+    { label: "Certidão vence em 7 dias", title: "CND federal", meta: "Certidão" },
+  ],
+  searchVariants: {
+    legend: "Versão da busca",
+    options: [
+      { value: "a", label: "Versão A" },
+      { value: "b", label: "Versão B" },
+    ],
+  },
 } as const;
 
 export const howItWorksContent: {
+  eyebrow: string;
   title: string;
+  description: string;
+  cta: string;
   steps: readonly HowItWorksStep[];
 } = {
-  title: "Como funciona",
+  eyebrow: "Como funciona",
+  title: "Do CNPJ à proposta em três passos",
+  description: "A Qore prepara. A decisão de disputar é da sua equipe.",
+  cta: "Buscar editais agora",
   steps: [
-    { number: "1", title: "Busque", description: "Digite o que a sua empresa vende." },
+    {
+      number: "1",
+      title: "Digite o CNPJ",
+      description:
+        "A Qore descobre o que a sua empresa vende e monta o radar. Sem formulário: o CNPJ é público.",
+    },
     {
       number: "2",
-      title: "Escolha um edital",
-      description: "Veja órgão, valor e prazo antes de decidir.",
+      title: "Receba o radar",
+      description: "Só os editais abertos que combinam com a empresa, cada um com a sua aderência.",
     },
     {
       number: "3",
-      title: "Acompanhe os prazos",
-      description: "Crie uma conta e receba aviso antes de vencer.",
+      title: "Decida e responda",
+      description:
+        "Leia o resumo com a página citada, confira a habilitação e revise a proposta já montada.",
     },
   ],
 };
 
 export const endCtaContent = {
+  eyebrow: "Licença de teste",
+  trust: "Seus dados são usados só para liberar a licença.",
   title: "Qual edital está aberto para a sua empresa hoje?",
-  body: "Busque em SP agora. Para acompanhar prazos, crie uma conta.",
-  primary: "Buscar editais",
-  secondaryA: "Criar conta",
-  secondaryB: "Receber acesso",
+  body: "7 dias com os dados da sua empresa. Sem cartão de crédito.",
+  reasons: [
+    "Radar montado a partir do CNPJ",
+    "Resumo com a página citada",
+    "Prazos e certidões no mesmo lugar",
+  ],
+  cta: "Criar conta grátis",
+  checks: ["7 dias grátis", "Sem cartão de crédito"],
+  searchPrompt: "Prefere buscar primeiro?",
+  searchLabel: "Buscar editais",
 } as const;
 
 export const footerContent = {
-  slogan: "Editais abertos em SP, em um só lugar.",
-  coverage: "Cobertura: estado de São Paulo.",
+  pitch: "Os editais que combinam com os produtos da sua empresa, em um só lugar.",
+  disclaimer:
+    "A Qore informa riscos e prazos. A decisão de habilitação é da comissão de contratação.",
 } as const;
 
 export const contactContent = {

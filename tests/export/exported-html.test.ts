@@ -68,12 +68,36 @@ describe("exported HTML", () => {
     expect(uncovered).toEqual([]);
   });
 
-  it.each(["index.html", "privacidade/index.html", "contato/index.html", "edital/index.html"])(
-    'calls the brand "a Qore" in %s, metadata included',
-    (file) => {
-      expect(readOut(file)).not.toMatch(/\b(o|ao|do|no|pelo) Qore\b/i);
-    }
-  );
+  it("exports the careers board and one page per opening with its JobPosting and form", () => {
+    const board = readOut("carreiras/index.html");
+    expect(board).toContain("Construa a Qore com a gente");
+    const detailDirectories = readdirSync(join(OUT_DIRECTORY, "carreiras"), {
+      withFileTypes: true,
+    }).filter((entry) => entry.isDirectory());
+    expect(detailDirectories).toHaveLength(10);
+    const detail = readOut("carreiras/forward-deployed-engineer/index.html");
+    expect(detail).toContain('"@type":"JobPosting"');
+    expect(detail).toContain('"datePosted":"2026-12-11"');
+    expect(detail).not.toContain("baseSalary");
+    const form = detail.match(/<form[^>]*name="candidatura"[^>]*>[\s\S]*?<\/form>/)?.[0] ?? "";
+    expect(form).toContain('data-netlify="true"');
+    ["name", "email", "linkedin", "phone", "vaga", "message", "bot-field"].forEach((field) =>
+      expect(form).toContain(`name="${field}"`)
+    );
+    expect(readOut("index.html")).toMatch(/<form[^>]*name="candidatura"/);
+    expect(readOut("sitemap.xml")).toContain("/carreiras/forward-deployed-engineer/");
+  });
+
+  it.each([
+    "index.html",
+    "privacidade/index.html",
+    "contato/index.html",
+    "edital/index.html",
+    "carreiras/index.html",
+    "carreiras/forward-deployed-engineer/index.html",
+  ])('calls the brand "a Qore" in %s, metadata included', (file) => {
+    expect(readOut(file)).not.toMatch(/\b(o|ao|do|no|pelo) Qore\b/i);
+  });
 
   it("ships the contact Netlify form on the contact page", () => {
     const contact = readOut("contato/index.html");
@@ -89,7 +113,7 @@ describe("exported HTML", () => {
     const form = home.match(/<form[^>]*name="acesso"[^>]*>[\s\S]*?<\/form>/)?.[0] ?? "";
     expect(form).toContain('data-netlify="true"');
     expect(form).toContain('netlify-honeypot="bot-field"');
-    ["email", "tender_id", "tender_object", "cnpj", "consent", "bot-field"].forEach((field) =>
+    ["nome", "email", "cnpj", "plano", "origem", "bot-field"].forEach((field) =>
       expect(form).toContain(`name="${field}"`)
     );
   });

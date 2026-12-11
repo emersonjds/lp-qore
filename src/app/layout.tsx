@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import { RevealObserver } from "@/components/layout/reveal-observer";
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
 import { accessibleLabels } from "@/config/accessible-labels";
@@ -18,7 +17,7 @@ const inter = localFont({
 
 const hankenGrotesk = localFont({
   src: "./fonts/hanken-grotesk-latin.woff2",
-  weight: "600 700",
+  weight: "600 800",
   display: "swap",
   variable: "--font-hanken-grotesk",
 });
@@ -32,7 +31,7 @@ export const metadata: Metadata = buildRootMetadata({
   siteUrl: siteConfig.url,
 });
 
-export const viewport: Viewport = { themeColor: "#047857" };
+export const viewport: Viewport = { themeColor: "#04111f" };
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -50,7 +49,6 @@ const RootLayout = ({ children }: RootLayoutProps) => (
       <Header />
       {children}
       <Footer />
-      <RevealObserver />
     </body>
   </html>
 );

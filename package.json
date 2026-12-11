@@ -1,6 +1,6 @@
 {
   "name": "lpqore",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -12,7 +12,7 @@
     "test:coverage": "vitest run --coverage",
     "brand:assets": "node scripts/generate-brand-assets.mjs",
     "test:export": "vitest run --config vitest.export.config.ts",
-    "lhci": "lhci autorun --config=./lighthouserc.mobile.json && lhci autorun --config=./lighthouserc.desktop.json",
+    "lhci": "lhci autorun --config=./lighthouserc.mobile.js && lhci autorun --config=./lighthouserc.desktop.js",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm test:export && pnpm lhci",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

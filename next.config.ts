@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { assertLaunchPolicy } from "./src/config/launch-guard";
+
+assertLaunchPolicy();
 
 const nextConfig: NextConfig = {
   output: "export",

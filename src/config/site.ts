@@ -1,6 +1,7 @@
 import { resolveSiteUrl } from "@/lib/site-url";
 import { resolveAppUrl } from "@/lib/tender-access";
 import type { LegalIdentity } from "@/types";
+import { legalIdentity } from "./legal-identity";
 
 interface SiteConfig {
   name: string;
@@ -19,18 +20,11 @@ export const siteConfig: SiteConfig = {
   slogan: "Editais abertos em SP, em um só lugar.",
   title: "Qore | Editais abertos em SP, direto do PNCP",
   description:
-    "Busque editais abertos em SP publicados no PNCP, sem cadastro. Escolha um e acompanhe prazos e riscos de habilitação na Qore.",
+    "Encontre os editais certos para a sua empresa, entenda cada um com a página citada e não perca nenhum prazo. Teste 7 dias grátis.",
   ogTitle: "Qore: encontre editais abertos em SP",
   ogDescription:
     "Busca grátis nos editais do PNCP. Acompanhe prazos e riscos de habilitação com uma conta.",
   url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   appUrl: resolveAppUrl(process.env.NEXT_PUBLIC_APP_URL),
-  legal: {
-    companyName: "",
-    taxId: "",
-    city: "",
-    state: "",
-    contactEmail: "",
-    dataProtectionOfficer: "",
-  },
+  legal: legalIdentity,
 };

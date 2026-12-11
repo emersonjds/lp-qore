@@ -7,6 +7,8 @@ export interface Tender {
   city: string;
   modality: string;
   value: number | null;
+  publishedAt?: string | undefined;
+  opensAt?: string | undefined;
   closesAt: string | null;
   pncpUrl: string;
 }
@@ -142,6 +144,11 @@ export const searchTenders = async (
   }
 };
 
+const readDate = (record: Record<string, unknown>, key: string): string | undefined => {
+  const value = readString(record, key);
+  return value && !Number.isNaN(parsePncpDate(value).getTime()) ? value : undefined;
+};
+
 const toConsultaTender = (id: string, body: unknown): Tender | null => {
   if (!isRecord(body)) return null;
   const object = readString(body, "objetoCompra");
@@ -153,6 +160,8 @@ const toConsultaTender = (id: string, body: unknown): Tender | null => {
     city: isRecord(body.unidadeOrgao) ? readString(body.unidadeOrgao, "municipioNome") : "",
     modality: readString(body, "modalidadeNome"),
     value: readPositiveNumber(body, "valorTotalEstimado"),
+    publishedAt: readDate(body, "dataPublicacaoPncp"),
+    opensAt: readDate(body, "dataAberturaProposta"),
     closesAt: readString(body, "dataEncerramentoProposta") || null,
     pncpUrl: buildPncpUrl(id) ?? PNCP_PAGE,
   };
@@ -205,6 +214,19 @@ const parsePncpDate = (value: string): Date => {
   const hasZone = /(Z|[+-]\d{2}:\d{2})$/.test(value);
   return new Date(hasZone ? value : `${value}${SAO_PAULO_OFFSET}`);
 };
+
+const fullDate = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: TIME_ZONE,
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+export const formatTenderDate = (value: string): string => fullDate.format(parsePncpDate(value));
+
+export const tenderDateTime = (value: string): string => calendarDay.format(parsePncpDate(value));
+
+export const tenderTimestamp = (value: string): number => parsePncpDate(value).getTime();
 
 export const describeDeadline = (closesAt: string | null, now: Date = new Date()): Deadline => {
   const closing = closesAt ? parsePncpDate(closesAt) : null;
