@@ -1,0 +1,55 @@
+export const authDialogCopy = {
+  benefit: "Veja a lista completa com a aderência de cada edital.",
+  tabs: { signup: "Criar conta", signin: "Entrar" },
+  google: "Continuar com Google",
+  divider: "ou com e-mail",
+  labels: {
+    name: "Nome",
+    email: "E-mail",
+    cnpj: "CNPJ",
+    password: "Senha",
+    passwordConfirmation: "Repetir senha",
+    identifier: "E-mail ou CNPJ",
+  },
+  rules: {
+    length: "8 caracteres ou mais",
+    uppercase: "Uma letra maiúscula",
+    lowercase: "Uma letra minúscula",
+    number: "Um número",
+    symbol: "Um símbolo (!@#$…)",
+  },
+  strength: ["Fraca", "Razoável", "Boa", "Forte"],
+  errors: {
+    name: "Digite seu nome.",
+    email: "Digite um e-mail válido.",
+    cnpj: "Confira o CNPJ: os dígitos não batem.",
+    password: "A senha não cumpre as regras acima.",
+    passwordConfirmation: "As senhas não são iguais.",
+    identifier: "Digite seu e-mail ou CNPJ.",
+    passwordRequired: "Digite sua senha.",
+  },
+  submit: {
+    signup: { idle: "Criar conta grátis", loading: "Criando conta…" },
+    signin: { idle: "Entrar", loading: "Entrando…" },
+  },
+  forgotPassword: {
+    link: "Esqueci minha senha",
+    submit: "Enviar link",
+    sent: "Se existir uma conta, enviamos um link para redefinir a senha.",
+  },
+  success: {
+    signup: {
+      title: "Conta criada",
+      body: "Seu teste de 7 dias começou. Vamos montar o radar da sua empresa.",
+      back: "Voltar aos editais",
+    },
+    signin: { title: "Tudo certo" },
+  },
+  legal: {
+    lead: "Ao criar a conta, você concorda com os",
+    terms: "Termos",
+    connector: "e a",
+    privacy: "Política de Privacidade",
+    href: "/privacidade/",
+  },
+} as const;
