@@ -71,21 +71,21 @@ void main() {
   vec3 baseColor = vec3(0.91, 0.94, 0.98) * 0.6;
   float baseAlpha = 0.6;
   if (uLight > 0.5) {
-    litColor = mix(vec3(0.02, 0.37, 0.27), vec3(0.3, 0.49, 0.06), vMatch);
-    baseColor = mix(vec3(0.43, 0.91, 0.72), vec3(0.02, 0.47, 0.34), vShade);
+    litColor = mix(vec3(0.0, 0.365, 0.259), vec3(0.024, 0.373, 0.275), vMatch);
+    baseColor = mix(vec3(0.431, 0.906, 0.718), vec3(0.016, 0.471, 0.341), vShade);
     baseAlpha = 0.9;
   }
   vec3 color = mix(baseColor, litColor, vLit) * core;
   float alpha = core * mix(baseAlpha, 1.0, vLit);
   float halo = distanceToCenter / max(coreRadius * 2.4, 0.001);
   float glow = vLit * exp(-halo * halo) * (1.0 - smoothstep(0.38, 0.5, distanceToCenter)) * mix(0.6, 0.3, uLight);
-  color += litColor * glow;
+  color += (uLight > 0.5 ? vec3(0.204, 0.827, 0.6) : litColor) * glow;
   alpha += glow;
   if (vPulse >= 0.0) {
     float ringRadius = mix(coreRadius, 0.47, vPulse);
     float fade = (1.0 - vPulse) * (1.0 - vPulse);
     float ring = (1.0 - smoothstep(0.0, 0.05, abs(distanceToCenter - ringRadius))) * fade;
-    color += (uLight > 0.5 ? vec3(0.02, 0.59, 0.41) : vec3(0.43, 0.91, 0.72)) * ring;
+    color += (uLight > 0.5 ? vec3(0.016, 0.471, 0.341) : vec3(0.43, 0.91, 0.72)) * ring;
     alpha += ring;
   }
   gl_FragColor = vec4(color * vAlpha, min(alpha, 1.0) * vAlpha);
@@ -182,7 +182,7 @@ export const SpConstellationScene = () => {
     gl.clearColor(0, 0, 0, 0);
 
     const pixelRatio = Math.min(window.devicePixelRatio, 1.25);
-    canvas.style.cssText = "width:100%;height:100%;opacity:0;transition:opacity 1.6s ease";
+    canvas.style.cssText = "width:100%;height:100%;opacity:0;transition:opacity 0.6s ease";
     container.appendChild(canvas);
 
     const layout = () => {

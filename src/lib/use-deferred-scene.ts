@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export const DESKTOP_SCENE_QUERY = "(min-width: 768px) and (pointer: fine)";
-const DESKTOP_DELAY_MS = 2000;
+const DESKTOP_DELAY_MS = 300;
 const SCROLL_IDLE_MS = 400;
 const INTERACTIONS = ["scroll", "pointerdown", "touchstart", "keydown"] as const;
 
@@ -15,7 +15,7 @@ const wantsLessData = (): boolean =>
   Boolean((navigator as NavigatorWithConnection).connection?.saveData);
 
 // The WebGL scene never mounts during the first paint or in the middle of a scroll: desktop waits
-// 2 s, mobile the first interaction, and each interaction pushes the mount 400 ms past the last one.
+// 300 ms, mobile the first interaction, and each interaction pushes the mount 400 ms past the last one.
 // Under reduced motion it still mounts: the scene then paints a single static frame.
 export const useDeferredScene = (): boolean => {
   const [ready, setReady] = useState(false);
