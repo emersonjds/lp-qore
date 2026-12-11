@@ -9,14 +9,21 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
-import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { SEARCH_FIELD_ID } from "@/config/navigation";
 import { cnpjCopy, resultsCopy, searchCopy } from "@/config/tender-search";
+import { classifyQuery, formatCnpj, isValidCnpj, normalizeCnpj } from "@/lib/cnpj";
+import { fetchCompany, searchByCnpjTerms, type Company } from "@/lib/cnpj-preview";
 import { prefersReducedMotion } from "@/lib/motion-preferences";
-import { readSearch, saveSearch, saveTender } from "@/lib/search-session";
+import {
+  readCompanySearch,
+  readSearch,
+  saveCompanySearch,
+  saveSearch,
+  saveTender,
+} from "@/lib/search-session";
 import {
   MAX_QUERY_LENGTH,
   MAX_RESULTS,
@@ -27,6 +34,12 @@ import {
   type Tender,
   type TenderSearchResult,
 } from "@/lib/tender-search";
+import {
+  CompanyResults,
+  PncpPortalLink,
+  SkeletonCards,
+  type CompanyStage,
+} from "./company-results";
 import { TenderCard } from "./tender-card";
 
 type Phase =
@@ -34,23 +47,61 @@ type Phase =
   | { kind: "loading"; query: string }
   | { kind: "results"; query: string; tenders: Tender[]; total: number }
   | { kind: "empty"; query: string }
-  | { kind: "error"; query: string; reason: FailureReason };
+  | { kind: "error"; query: string; reason: FailureReason }
+  | { kind: "company-loading"; cnpj: string }
+  | { kind: "company-missing"; cnpj: string }
+  | { kind: "company-error"; cnpj: string; reason: FailureReason }
+  | { kind: "company"; company: Company; stage: CompanyStage };
+
+type UrlSearch = { kind: "keyword"; query: string } | { kind: "cnpj"; cnpj: string } | null;
 
 type MoreStatus = "idle" | "loading" | "error";
+
+interface TenderSearchProps {
+  appUrl?: string | null;
+}
+
+interface RunOptions {
+  push: boolean;
+  scroll: boolean;
+}
 
 const SLOW_AFTER_MS = 1_500;
 const TIMEOUT_MS = 8_000;
 const FIELD_ERROR_ID = `${SEARCH_FIELD_ID}-erro`;
 
-const readQueryFromUrl = (): string => {
-  const query = new URLSearchParams(window.location.search).get("q")?.trim() ?? "";
-  return query.length >= MIN_QUERY_LENGTH ? query.slice(0, MAX_QUERY_LENGTH) : "";
+const readSearchFromUrl = (): UrlSearch => {
+  const params = new URLSearchParams(window.location.search);
+  const cnpj = params.get("cnpj");
+  if (cnpj !== null) {
+    const normalized = normalizeCnpj(cnpj);
+    return isValidCnpj(normalized) ? { kind: "cnpj", cnpj: normalized } : null;
+  }
+  const query = params.get("q")?.trim() ?? "";
+  return query.length >= MIN_QUERY_LENGTH
+    ? { kind: "keyword", query: query.slice(0, MAX_QUERY_LENGTH) }
+    : null;
 };
 
 const validateQuery = (query: string): string => {
   if (!query) return searchCopy.errorEmpty;
   if (query.length < MIN_QUERY_LENGTH) return searchCopy.errorShort;
   return "";
+};
+
+const validateInput = (raw: string): string => {
+  const input = classifyQuery(raw);
+  if (input.kind === "keyword") return validateQuery(input.query);
+  if (input.kind === "cpf") return cnpjCopy.errorCpf;
+  if (input.kind === "malformed") return cnpjCopy.errorCnpjLength;
+  return isValidCnpj(input.cnpj) ? "" : cnpjCopy.errorCnpjInvalid;
+};
+
+const loadingKey = (phase: Phase): string | null => {
+  if (phase.kind === "loading") return phase.query;
+  if (phase.kind === "company-loading") return phase.cnpj;
+  if (phase.kind === "company" && phase.stage.kind === "loading") return phase.company.cnpj;
+  return null;
 };
 
 const searchWithTimeout = async (
@@ -64,15 +115,7 @@ const searchWithTimeout = async (
   return result;
 };
 
-const SkeletonCards = ({ count }: { count: number }) => (
-  <ul aria-hidden="true" className="flex flex-col gap-3">
-    {Array.from({ length: count }, (_, index) => (
-      <li key={index} className="h-44 rounded-xl bg-surface-low" data-skeleton />
-    ))}
-  </ul>
-);
-
-export const TenderSearch = () => {
+export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
   const [value, setValue] = useState("");
   const [fieldError, setFieldError] = useState("");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
@@ -89,6 +132,27 @@ export const TenderSearch = () => {
   const focusIndexRef = useRef<number | null>(null);
 
   phaseRef.current = phase;
+
+  const startRequest = useCallback(() => {
+    controllerRef.current?.abort();
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    setFieldError("");
+    setMoreStatus("idle");
+    setIsSlow(false);
+    return controller;
+  }, []);
+
+  const watchSlow = useCallback((message: string) => {
+    const timer = window.setTimeout(() => {
+      setIsSlow(true);
+      setLiveMessage(message);
+    }, SLOW_AFTER_MS);
+    return () => {
+      window.clearTimeout(timer);
+      setIsSlow(false);
+    };
+  }, []);
 
   const showResult = useCallback((query: string, result: TenderSearchResult) => {
     if (result.status === "error") {
@@ -107,13 +171,8 @@ export const TenderSearch = () => {
   }, []);
 
   const runSearch = useCallback(
-    async (query: string, { push, scroll }: { push: boolean; scroll: boolean }) => {
-      controllerRef.current?.abort();
-      const controller = new AbortController();
-      controllerRef.current = controller;
-      setFieldError("");
-      setMoreStatus("idle");
-      setIsSlow(false);
+    async (query: string, { push, scroll }: RunOptions) => {
+      const controller = startRequest();
       if (push) window.history.pushState(null, "", `/?q=${encodeURIComponent(query)}`);
       pendingScrollRef.current = scroll;
 
@@ -127,17 +186,86 @@ export const TenderSearch = () => {
 
       setPhase({ kind: "loading", query });
       setLiveMessage(resultsCopy.loadingLive);
-      const slowTimer = window.setTimeout(() => {
-        setIsSlow(true);
-        setLiveMessage(resultsCopy.slow);
-      }, SLOW_AFTER_MS);
+      const stopSlow = watchSlow(resultsCopy.slow);
       const result = await searchWithTimeout(query, 1, controller);
-      window.clearTimeout(slowTimer);
+      stopSlow();
       if (controllerRef.current !== controller) return;
-      setIsSlow(false);
       showResult(query, result);
     },
-    [showResult]
+    [showResult, startRequest, watchSlow]
+  );
+
+  const loadCompanyTenders = useCallback(
+    async (company: Company, controller: AbortController) => {
+      setPhase({ kind: "company", company, stage: { kind: "loading" } });
+      setLiveMessage(cnpjCopy.loadingTenders);
+      const stopSlow = watchSlow(cnpjCopy.slow);
+      const result = await searchByCnpjTerms(company.terms, { signal: controller.signal });
+      stopSlow();
+      if (controllerRef.current !== controller) return;
+      if (result.status === "error") {
+        setPhase({ kind: "company", company, stage: { kind: "error", reason: result.reason } });
+        setLiveMessage("");
+        return;
+      }
+      if (result.tenders.length === 0) {
+        setPhase({ kind: "company", company, stage: { kind: "empty" } });
+        setLiveMessage(cnpjCopy.emptyTitle);
+        return;
+      }
+      const { tenders, lockedCount } = result;
+      setPhase({ kind: "company", company, stage: { kind: "results", tenders, lockedCount } });
+      setLiveMessage(cnpjCopy.resultCount(company.name, tenders.length));
+      saveCompanySearch({ company, tenders, lockedCount, scrollY: 0 });
+    },
+    [watchSlow]
+  );
+
+  const runCompany = useCallback(
+    async (cnpj: string, { push, scroll }: RunOptions) => {
+      const controller = startRequest();
+      if (push) window.history.pushState(null, "", `/?cnpj=${cnpj}`);
+      pendingScrollRef.current = scroll;
+
+      const cached = readCompanySearch(cnpj);
+      if (cached) {
+        const { company, tenders, lockedCount } = cached;
+        restoreScrollRef.current = scroll ? null : cached.scrollY;
+        setPhase({ kind: "company", company, stage: { kind: "results", tenders, lockedCount } });
+        setLiveMessage(cnpjCopy.resultCount(company.name, tenders.length));
+        return;
+      }
+
+      setPhase({ kind: "company-loading", cnpj });
+      setLiveMessage(cnpjCopy.loadingCompany);
+      const stopSlow = watchSlow(cnpjCopy.slow);
+      const result = await fetchCompany(cnpj, { signal: controller.signal });
+      stopSlow();
+      if (controllerRef.current !== controller) return;
+      if (result.status !== "found") {
+        setPhase(
+          result.status === "not-found"
+            ? { kind: "company-missing", cnpj }
+            : { kind: "company-error", cnpj, reason: result.reason }
+        );
+        setLiveMessage("");
+        return;
+      }
+      const { company } = result;
+      if (company.status !== "ATIVA" || company.terms.length === 0) {
+        const isActive = company.status === "ATIVA";
+        setPhase({ kind: "company", company, stage: { kind: isActive ? "no-terms" : "inactive" } });
+        setLiveMessage(isActive ? cnpjCopy.noTermsTitle : cnpjCopy.inactiveTitle);
+        return;
+      }
+      await loadCompanyTenders(company, controller);
+    },
+    [loadCompanyTenders, startRequest, watchSlow]
+  );
+
+  const retryCompanyTenders = useCallback(
+    (company: Company) => void loadCompanyTenders(company, startRequest()),
+    [loadCompanyTenders, startRequest]
   );
 
   const reset = useCallback(() => {
@@ -151,18 +279,31 @@ export const TenderSearch = () => {
 
   useEffect(() => {
     const syncWithUrl = () => {
-      const query = readQueryFromUrl();
-      if (!query) {
+      const search = readSearchFromUrl();
+      if (!search) {
         reset();
         return;
       }
-      setValue(query);
-      void runSearch(query, { push: false, scroll: false });
+      if (search.kind === "cnpj") {
+        setValue(formatCnpj(search.cnpj));
+        void runCompany(search.cnpj, { push: false, scroll: false });
+        return;
+      }
+      setValue(search.query);
+      void runSearch(search.query, { push: false, scroll: false });
     };
     const retryWhenOnline = () => {
       const current = phaseRef.current;
       if (current.kind === "error" && current.reason === "offline")
         void runSearch(current.query, { push: false, scroll: false });
+      if (current.kind === "company-error" && current.reason === "offline")
+        void runCompany(current.cnpj, { push: false, scroll: false });
+      if (
+        current.kind === "company" &&
+        current.stage.kind === "error" &&
+        current.stage.reason === "offline"
+      )
+        retryCompanyTenders(current.company);
     };
     syncWithUrl();
     window.addEventListener("popstate", syncWithUrl);
@@ -172,10 +313,11 @@ export const TenderSearch = () => {
       window.removeEventListener("online", retryWhenOnline);
       controllerRef.current?.abort();
     };
-  }, [reset, runSearch]);
+  }, [reset, retryCompanyTenders, runCompany, runSearch]);
 
   useEffect(() => {
-    if (phase.kind === "loading" || phase.kind === "idle") return;
+    if (loadingKey(phase) !== null && phase.kind !== "company") return;
+    if (phase.kind === "idle") return;
     if (pendingScrollRef.current) {
       pendingScrollRef.current = false;
       regionRef.current?.scrollIntoView({
@@ -201,15 +343,21 @@ export const TenderSearch = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (phase.kind === "loading") return;
-    const query = value.trim();
-    const error = validateQuery(query);
+    const error = validateInput(value);
     if (error) {
       setFieldError(error);
       fieldRef.current?.focus();
       return;
     }
-    void runSearch(query, { push: true, scroll: true });
+    const input = classifyQuery(value);
+    const key = input.kind === "cnpj" ? input.cnpj : value.trim();
+    if (loadingKey(phase) === key) return;
+    if (input.kind === "cnpj") {
+      setValue(formatCnpj(input.cnpj));
+      void runCompany(input.cnpj, { push: true, scroll: true });
+      return;
+    }
+    void runSearch(key, { push: true, scroll: true });
   };
 
   const handleChip = (chip: string) => {
@@ -218,8 +366,7 @@ export const TenderSearch = () => {
   };
 
   const handleBlur = () => {
-    const query = value.trim();
-    setFieldError(query ? validateQuery(query) : "");
+    setFieldError(value.trim() ? validateInput(value) : "");
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -264,20 +411,25 @@ export const TenderSearch = () => {
   };
 
   const rememberOpenedTender = (event: MouseEvent<HTMLOListElement>) => {
-    if (phase.kind !== "results" || !(event.target instanceof Element)) return;
+    if (!(event.target instanceof Element)) return;
     const id = event.target.closest("a[data-tender-id]")?.getAttribute("data-tender-id");
-    const tender = phase.tenders.find((candidate) => candidate.id === id);
-    if (!tender) return;
-    saveTender(tender);
-    saveSearch({
-      query: phase.query,
-      tenders: phase.tenders,
-      total: phase.total,
-      scrollY: window.scrollY,
-    });
+    const scrollY = window.scrollY;
+    if (phase.kind === "results") {
+      const tender = phase.tenders.find((candidate) => candidate.id === id);
+      if (!tender) return;
+      saveTender(tender);
+      saveSearch({ query: phase.query, tenders: phase.tenders, total: phase.total, scrollY });
+    }
+    if (phase.kind === "company" && phase.stage.kind === "results") {
+      const { tenders, lockedCount } = phase.stage;
+      const tender = tenders.find((candidate) => candidate.id === id);
+      if (!tender) return;
+      saveTender(tender);
+      saveCompanySearch({ company: phase.company, tenders, lockedCount, scrollY });
+    }
   };
 
-  const isLoading = phase.kind === "loading";
+  const isLoading = loadingKey(phase) !== null;
 
   return (
     <div className="flex flex-col gap-5">
@@ -442,18 +594,57 @@ export const TenderSearch = () => {
               >
                 {resultsCopy.retry}
               </Button>
-              <a
-                href={resultsCopy.pncpPortalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-label-md text-primary underline underline-offset-4"
-              >
-                {resultsCopy.pncpPortal}
-                <span className="sr-only">{` (${accessibleLabels.newTab})`}</span>
-                <ExternalLink aria-hidden="true" className="size-4" />
-              </a>
+              <PncpPortalLink />
             </div>
           </div>
+        )}
+
+        {phase.kind === "company-loading" && (
+          <div className="flex flex-col gap-3">
+            <div aria-hidden="true" className="h-36 rounded-xl bg-surface-low" data-skeleton />
+            <SkeletonCards count={3} />
+            {isSlow && <p className="text-body-md text-muted-foreground">{cnpjCopy.slow}</p>}
+          </div>
+        )}
+
+        {phase.kind === "company-missing" && (
+          <div role="alert" className="flex flex-col items-start gap-2">
+            <p className="text-title-md text-foreground">{cnpjCopy.notFoundTitle}</p>
+            <p className="text-body-md text-muted-foreground">{cnpjCopy.notFoundHint}</p>
+          </div>
+        )}
+
+        {phase.kind === "company-error" && (
+          <div role="alert" className="flex flex-col items-start gap-3">
+            <p className="text-title-md text-foreground">
+              {phase.reason === "offline" ? resultsCopy.offline : cnpjCopy.downTitle}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                type="button"
+                onClick={() => void runCompany(phase.cnpj, { push: false, scroll: false })}
+              >
+                {cnpjCopy.retry}
+              </Button>
+              <Button type="button" variant="outline" onClick={focusField}>
+                {cnpjCopy.searchByProduct}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {phase.kind === "company" && (
+          <CompanyResults
+            company={phase.company}
+            stage={phase.stage}
+            appUrl={appUrl}
+            isSlow={isSlow}
+            listRef={listRef}
+            onRefine={refine}
+            onRetry={() => retryCompanyTenders(phase.company)}
+            onSearchByProduct={focusField}
+            onOpenTender={rememberOpenedTender}
+          />
         )}
       </div>
     </div>

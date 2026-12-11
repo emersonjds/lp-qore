@@ -13,4 +13,6 @@ export const FORBIDDEN_TERMS: readonly string[] = [
   "assine",
   "assinar",
   "assinatura",
+  "habilitada",
+  "chance de vitória",
 ];
