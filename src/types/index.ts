@@ -21,6 +21,7 @@ export interface HowItWorksStep {
   number: string;
   title: string;
   description: string;
+  why?: string;
 }
 
 export interface PlaceholderBlock<T> {
