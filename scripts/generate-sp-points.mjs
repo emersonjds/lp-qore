@@ -2,53 +2,110 @@
 // Run once with `node scripts/generate-sp-points.mjs`; the output is committed and the build never hits the network.
 import { writeFileSync } from "node:fs";
 
-const SOURCE_URL =
-  "https://servicodados.ibge.gov.br/api/v3/malhas/estados/35?intrarregiao=municipio&formato=application/vnd.geo+json&qualidade=minima";
+const SOURCE_URLS = [
+  "https://servicodados.ibge.gov.br/api/v3/malhas/estados/35?intrarregiao=municipio&formato=application/vnd.geo+json&qualidade=minima",
+  // Mirror of the same IBGE municipal mesh, used when the IBGE API is down.
+  "https://raw.githubusercontent.com/tbrugz/geodata-br/master/geojson/geojs-35-mun.json",
+];
 const OUTPUT = new URL("../src/components/webgl/sp-points.ts", import.meta.url);
 const EXPECTED_MUNICIPALITIES = 645;
-const GRID = 4095;
+const GRID = 1023;
 
-const ringCentroid = (ring) => {
+const MIN_POINTS_PER_MUNICIPALITY = 2;
+const AREA_POINTS = 3600;
+
+const seededRandom = (seed) => {
+  let state = seed;
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+};
+
+const ringArea = (ring) => {
   let area = 0;
-  let x = 0;
-  let y = 0;
   for (let index = 0; index < ring.length - 1; index += 1) {
     const [x0, y0] = ring[index];
     const [x1, y1] = ring[index + 1];
-    const cross = x0 * y1 - x1 * y0;
-    area += cross;
-    x += (x0 + x1) * cross;
-    y += (y0 + y1) * cross;
+    area += x0 * y1 - x1 * y0;
   }
-  return { area: area / 2, x: x / (3 * area), y: y / (3 * area) };
+  return Math.abs(area / 2);
 };
 
-const featureCentroid = ({ geometry }) => {
-  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-  const outerRings = polygons.map((polygon) => ringCentroid(polygon[0]));
-  const largest = outerRings.reduce((best, ring) =>
-    Math.abs(ring.area) > Math.abs(best.area) ? ring : best
+const insideRing = ([x, y], ring) => {
+  let inside = false;
+  for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index++) {
+    const [xi, yi] = ring[index];
+    const [xj, yj] = ring[previous];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+
+const outerRings = ({ geometry }) =>
+  (geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates).map(
+    (polygon) => polygon[0]
   );
-  return [largest.x, largest.y];
+
+// Every municipality gets a few points and the rest are spread by area, so the field draws the
+// state's outline at an even density and the small metropolitan municipalities stay visible.
+const samplePoints = (rings, count, random) => {
+  const all = rings.flat();
+  const xs = all.map(([x]) => x);
+  const ys = all.map(([, y]) => y);
+  const [minX, maxX, minY, maxY] = [
+    Math.min(...xs),
+    Math.max(...xs),
+    Math.min(...ys),
+    Math.max(...ys),
+  ];
+  const points = [];
+  for (let attempt = 0; points.length < count && attempt < count * 500; attempt += 1) {
+    const point = [minX + random() * (maxX - minX), minY + random() * (maxY - minY)];
+    if (rings.some((ring) => insideRing(point, ring))) points.push(point);
+  }
+  return points;
 };
 
-const response = await fetch(SOURCE_URL);
-if (!response.ok) throw new Error(`IBGE answered ${response.status}`);
-const { features } = await response.json();
+const fetchMesh = async () => {
+  for (const url of SOURCE_URLS) {
+    const response = await fetch(url).catch(() => null);
+    if (response?.ok) return { url, ...(await response.json()) };
+    console.warn(`${url} answered ${response?.status ?? "no response"}`);
+  }
+  throw new Error("No source for the SP municipal mesh answered");
+};
+const { url: SOURCE_URL, features } = await fetchMesh();
 if (features.length !== EXPECTED_MUNICIPALITIES)
   throw new Error(`Expected ${EXPECTED_MUNICIPALITIES} municipalities, got ${features.length}`);
 
-const centroids = features
-  .map((feature) => ({ code: feature.properties.codarea, point: featureCentroid(feature) }))
-  .sort((first, second) => first.code.localeCompare(second.code));
-const longitudes = centroids.map(({ point }) => point[0]);
-const latitudes = centroids.map(({ point }) => point[1]);
+const municipalities = features
+  .map((feature) => ({
+    code: String(feature.properties.codarea ?? feature.properties.id),
+    rings: outerRings(feature),
+  }))
+  .sort((first, second) => first.code.localeCompare(second.code))
+  .map((municipality) => ({
+    ...municipality,
+    area: municipality.rings.reduce((sum, ring) => sum + ringArea(ring), 0),
+  }));
+const totalArea = municipalities.reduce((sum, { area }) => sum + area, 0);
+const random = seededRandom(35);
+const points = municipalities.flatMap(({ rings, area }) =>
+  samplePoints(
+    rings,
+    MIN_POINTS_PER_MUNICIPALITY + Math.round((area / totalArea) * AREA_POINTS),
+    random
+  )
+);
+const longitudes = points.map(([longitude]) => longitude);
+const latitudes = points.map(([, latitude]) => latitude);
 const [minLon, maxLon] = [Math.min(...longitudes), Math.max(...longitudes)];
 const [minLat, maxLat] = [Math.min(...latitudes), Math.max(...latitudes)];
 const midLatitude = ((minLat + maxLat) / 2) * (Math.PI / 180);
 const aspect = ((maxLon - minLon) * Math.cos(midLatitude)) / (maxLat - minLat);
 
-const values = centroids.flatMap(({ point: [longitude, latitude] }) => [
+const values = points.flatMap(([longitude, latitude]) => [
   Math.round(((longitude - minLon) / (maxLon - minLon)) * GRID),
   Math.round(((maxLat - latitude) / (maxLat - minLat)) * GRID),
 ]);
@@ -59,16 +116,18 @@ for (let index = 0; index < values.length; index += 24)
 
 writeFileSync(
   OUTPUT,
-  `// Centroids of the 645 municipalities of São Paulo, ordered by IBGE code.
-// Source: IBGE, API de malhas geográficas v3 (${SOURCE_URL}), generated by scripts/generate-sp-points.mjs.
+  `// Points inside the 645 municipalities of São Paulo, ordered by IBGE code: ${MIN_POINTS_PER_MUNICIPALITY} per municipality plus ${AREA_POINTS} spread by area.
+// Source: IBGE municipal mesh (${SOURCE_URL}), generated by scripts/generate-sp-points.mjs.
 // Each point is an x, y pair on a ${GRID} grid over the state's bounding box (x east, y south).
 
 export const SP_POINT_GRID = ${GRID};
 export const SP_ASPECT = ${aspect.toFixed(4)};
 
-export const SP_MUNICIPALITY_POINTS: readonly number[] = [
+export const SP_MUNICIPALITY_COUNT = ${municipalities.length};
+
+export const SP_POINTS: readonly number[] = [
 ${lines.join("\n")}
 ];
 `
 );
-console.log(`wrote ${centroids.length} points, aspect ${aspect.toFixed(4)}`);
+console.log(`wrote ${points.length} points, aspect ${aspect.toFixed(4)}`);
