@@ -185,7 +185,7 @@ describe("About", () => {
         .getAllByRole("listitem")
         .map((member) => member.querySelector("p")?.textContent)
     ).toEqual([
-      "Cofundador · FDE / AI Applied Engineer",
+      "FDE / AI Applied Engineer",
       "FDE / AI Applied Engineer",
       "Data & Machine Learning",
       "PO e especialista em licitações",
