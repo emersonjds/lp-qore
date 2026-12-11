@@ -5,7 +5,14 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: "./out",
-      autodiscoverUrlBlocklist: ["/404.html", "/_not-found.html", "/404/index.html"],
+      url: [
+        "http://localhost/",
+        "http://localhost/contato/",
+        "http://localhost/privacidade/",
+        "http://localhost/edital/",
+        "http://localhost/carreiras/",
+        "http://localhost/carreiras/forward-deployed-engineer/",
+      ],
       numberOfRuns: 3,
       settings: {
         skipAudits: launched ? [] : ["is-crawlable"],
