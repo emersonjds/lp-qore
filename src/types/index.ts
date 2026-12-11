@@ -91,6 +91,11 @@ export interface Plan {
   features: readonly string[];
 }
 
+export interface PlanComparisonRow {
+  label: string;
+  values: Record<PlanId, string | boolean>;
+}
+
 export interface TeamMember {
   name: string;
   role: string;

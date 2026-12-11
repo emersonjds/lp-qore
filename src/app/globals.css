@@ -784,3 +784,8 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+[data-billing]:not(:has(input[value="annual"]:checked)) [data-price="annual"],
+[data-billing]:has(input[value="annual"]:checked) [data-price="monthly"] {
+  display: none;
+}

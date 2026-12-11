@@ -20,17 +20,72 @@ describe("Plans", () => {
     expect(
       screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)
     ).toEqual(["Essencial", "Profissional", "Consultoria"]);
-    const struck = [...container.querySelectorAll("s")].map((price) =>
-      price.textContent?.replace(/\s/g, " ")
+    const struck = (period: string) =>
+      [...container.querySelectorAll(`[data-price="${period}"] s`)].map((price) =>
+        price.textContent?.replace(/\s/g, " ")
+      );
+    expect(struck("monthly")).toEqual(["R$ 149,00", "R$ 349,00", "R$ 99,00"]);
+    expect(struck("annual")).toEqual(["R$ 124,17", "R$ 290,83", "R$ 82,50"]);
+    const textOf = (period: string) =>
+      [...container.querySelectorAll(`[data-price="${period}"]`)]
+        .map((block) => block.textContent?.replace(/\s/g, " "))
+        .join(" | ");
+    ["R$ 119,20", "R$ 279,20", "R$ 79,20", "cobrado mensalmente"].forEach((value) =>
+      expect(textOf("monthly")).toContain(value)
     );
-    expect(struck).toEqual(["R$ 199,00", "R$ 399,00", "R$ 199,00"]);
-    const text = container.textContent?.replace(/\s/g, " ") ?? "";
-    ["R$ 159,20", "R$ 319,20"].forEach((price) => expect(text).toContain(price));
-    expect(text).toContain("por CNPJ");
+    [
+      "R$ 99,33",
+      "R$ 232,67",
+      "R$ 66,00",
+      "cobrado anualmente: R$ 1.192,00",
+      "cobrado anualmente: R$ 2.792,00",
+      "cobrado anualmente: R$ 792,00 por CNPJ",
+    ].forEach((value) => expect(textOf("annual")).toContain(value));
+    expect(textOf("monthly")).toContain("por CNPJ por mês");
     expect(screen.getAllByText("-20%")).toHaveLength(3);
     expect(screen.getByText(LAUNCH_CONDITION)).toBeInTheDocument();
     expect(screen.getByText("Mais escolhido")).toBeInTheDocument();
     expect(screen.getByText("Mínimo de 5 CNPJs")).toBeInTheDocument();
+  });
+
+  it("switches billing with a native Mensal / Anual radio group, monthly by default", () => {
+    const { container } = render(<Plans />);
+    const monthly = screen.getByRole("radio", { name: "Mensal" });
+    const annual = screen.getByRole("radio", { name: "Anual -2 meses" });
+    expect(monthly).toBeChecked();
+    expect(annual).not.toBeChecked();
+    expect(monthly).toHaveAttribute("name", annual.getAttribute("name"));
+    expect(screen.getByRole("group", { name: "Cobrança" })).toContainElement(annual);
+    expect(container.querySelector("[data-billing]")).toContainElement(
+      container.querySelector('[data-price="annual"]')
+    );
+  });
+
+  it("compares the plans in a captioned table, collapsible on mobile", () => {
+    const { container } = render(<Plans />);
+    const [table] = screen.getAllByRole("table", { name: "Comparação dos planos" });
+    expect(
+      within(table)
+        .getAllByRole("rowheader")
+        .map((header) => header.textContent)
+    ).toEqual([
+      "CNPJs",
+      "Usuários",
+      "Resumos de edital por mês",
+      "Radar diário",
+      "Checklist de habilitação",
+      "Pasta de proposta",
+      "Papéis da equipe",
+      "Várias empresas num login",
+    ]);
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((header) => header.textContent)
+    ).toEqual(["Recurso", "Essencial", "Profissional", "Consultoria"]);
+    const details = container.querySelector("details");
+    expect(details?.querySelector("summary")).toHaveTextContent("Comparar planos");
+    expect(details?.querySelector("table")).not.toBeNull();
   });
 
   it("opens the trial dialog from each plan with its own label and plan", () => {
