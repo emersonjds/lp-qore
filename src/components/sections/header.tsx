@@ -7,7 +7,7 @@ import { accessibleLabels } from "@/config/accessible-labels";
 import { headerCopy } from "@/config/home-content";
 import { headerNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
-import { TrialButton } from "./trial-button";
+import { AuthButton } from "@/components/auth/auth-button";
 
 interface HeaderProps {
   appUrl?: string | null;
@@ -43,19 +43,21 @@ export const Header = ({ appUrl = siteConfig.appUrl }: HeaderProps) => (
       </nav>
       <div className="flex items-center gap-1 md:gap-2">
         {appUrl && (
-          <a
+          <AuthButton
+            intent="signin"
             href={`${appUrl}/signin`}
+            cta="header-signin"
             className={`${NAV_LINK_CLASS} hidden text-snow md:inline-flex`}
           >
             {headerCopy.signIn}
-          </a>
+          </AuthButton>
         )}
-        <TrialButton
-          source="header"
+        <AuthButton
+          cta="header"
           className="h-11 rounded-lg bg-luz px-4 font-semibold text-ink-950 hover:bg-luz hover:shadow-glow"
         >
           {headerCopy.trialShort}
-        </TrialButton>
+        </AuthButton>
         <details className="md:hidden">
           <summary className="inline-flex size-11 cursor-pointer list-none items-center justify-center rounded-md text-snow [&::-webkit-details-marker]:hidden">
             <Menu aria-hidden="true" className="size-5" />
@@ -72,12 +74,14 @@ export const Header = ({ appUrl = siteConfig.appUrl }: HeaderProps) => (
               ))}
               {appUrl && (
                 <li>
-                  <a
+                  <AuthButton
+                    intent="signin"
                     href={`${appUrl}/signin`}
+                    cta="menu-signin"
                     className={`${NAV_LINK_CLASS} w-full text-body-md text-snow`}
                   >
                     {headerCopy.signIn}
-                  </a>
+                  </AuthButton>
                 </li>
               )}
             </ul>

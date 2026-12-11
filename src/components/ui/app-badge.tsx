@@ -1,4 +1,4 @@
-import { TrialButton } from "@/components/sections/trial-button";
+import { AuthButton } from "@/components/auth/auth-button";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { appShowcaseContent } from "@/config/app-showcase";
 
@@ -64,9 +64,9 @@ export const AppBadge = ({ store }: AppBadgeProps) => {
 
   if (!href)
     return (
-      <TrialButton source="app" className={BADGE_CLASS}>
+      <AuthButton cta="app" className={BADGE_CLASS}>
         {content}
-      </TrialButton>
+      </AuthButton>
     );
 
   return (

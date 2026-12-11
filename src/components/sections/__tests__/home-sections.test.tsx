@@ -137,7 +137,7 @@ describe("Faq", () => {
 });
 
 describe("EndCta", () => {
-  it("names the section by its heading and holds the inline trial form", () => {
+  it("names the section by its heading and opens the signup dialog from its call", () => {
     const { container } = render(<EndCta />);
     const section = container.querySelector("section#licenca-de-teste");
     expect(section).toHaveAttribute("aria-labelledby", "end-cta-title");
@@ -145,8 +145,12 @@ describe("EndCta", () => {
       screen.getByRole("heading", { name: "Qual edital está aberto para a sua empresa hoje?" })
     ).toBeInTheDocument();
     expect(screen.getByText("Radar montado a partir do CNPJ")).toBeInTheDocument();
-    expect(container.querySelector('form[name="licenca-teste"]')).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Testar 7 dias grátis" })).toBeInTheDocument();
+    expect(container.querySelector("form")).toBeNull();
+    const cta = screen.getByRole("button", { name: "Criar conta grátis" });
+    expect(cta).toHaveAttribute("aria-haspopup", "dialog");
+    expect(cta).toHaveAttribute("data-cta", "end");
+    expect(screen.getByText("7 dias grátis")).toBeInTheDocument();
+    expect(screen.getByText("Sem cartão de crédito")).toBeInTheDocument();
     expect(section).toHaveClass("bg-mesh-dark");
     expect(section?.querySelector("h2 .words-reveal")).not.toBeNull();
   });

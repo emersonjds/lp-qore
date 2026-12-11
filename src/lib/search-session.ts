@@ -5,7 +5,6 @@ const SEARCH_PREFIX = "qore:search:";
 const TENDER_PREFIX = "qore:tender:";
 const COMPANY_PREFIX = "qore:search:cnpj:";
 const LAST_SEARCH_KEY = "qore:last-search";
-const GATE_EMAIL_KEY = "qore:gate-email";
 const SEARCH_TTL_MS = 10 * 60 * 1000;
 
 export interface CachedSearch {
@@ -112,21 +111,6 @@ export const lastSearchHref = (): string => {
 export const clearLastSearch = (): void => {
   try {
     window.sessionStorage.removeItem(LAST_SEARCH_KEY);
-  } catch {
-    // Storage blocked: nothing was saved.
-  }
-};
-
-export const readGateEmail = (): string => {
-  const email = read(GATE_EMAIL_KEY);
-  return typeof email === "string" ? email : "";
-};
-
-export const saveGateEmail = (email: string): void => write(GATE_EMAIL_KEY, email);
-
-export const clearGateEmail = (): void => {
-  try {
-    window.sessionStorage.removeItem(GATE_EMAIL_KEY);
   } catch {
     // Storage blocked: nothing was saved.
   }

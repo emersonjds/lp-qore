@@ -113,7 +113,7 @@ describe("exported HTML", () => {
     const form = home.match(/<form[^>]*name="acesso"[^>]*>[\s\S]*?<\/form>/)?.[0] ?? "";
     expect(form).toContain('data-netlify="true"');
     expect(form).toContain('netlify-honeypot="bot-field"');
-    ["email", "tender_id", "tender_object", "cnpj", "consent", "bot-field"].forEach((field) =>
+    ["nome", "email", "cnpj", "plano", "origem", "bot-field"].forEach((field) =>
       expect(form).toContain(`name="${field}"`)
     );
   });

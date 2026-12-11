@@ -77,22 +77,7 @@ export const cnpjCopy = {
 } as const;
 
 export const cnpjGateCopy = {
-  recap: (name: string): string => `Empresa: ${name.length > 90 ? `${name.slice(0, 90)}…` : name}`,
-  a: {
-    title: "Crie sua conta para ver a lista completa",
-    why: "Usamos para criar sua conta e avisar sobre os prazos.",
-    next: "Na próxima tela você define a senha e já encontra os dados da sua empresa.",
-    submit: "Criar conta e ver a lista",
-  },
-  b: {
-    title: "Receba o acesso com a lista da sua empresa",
-    why: "Usamos só para avisar quando seu acesso for liberado.",
-    sub: "Estamos liberando acessos por ordem de chegada. Deixe seu e-mail e guardamos o CNPJ para você.",
-    submit: "Quero acesso e a lista",
-    successTitle: "Pronto, guardamos o seu CNPJ",
-    successBody: (email: string): string => `Avisamos em ${email} quando seu acesso for liberado.`,
-  },
-  cnpjNote: "Seu CNPJ vai junto para a sua conta ficar pronta. Sem ele, você começa do zero.",
+  submit: "Quero acesso e a lista",
 } as const;
 
 export const CNAE_GENERIC_WORDS: ReadonlySet<string> = new Set(
@@ -194,38 +179,6 @@ export const tenderCopy = {
   documentTitle: (object: string): string =>
     `${object.length > 50 ? `${object.slice(0, 50)}…` : object} | Qore`,
   notFoundDocumentTitle: "Edital não encontrado | Qore",
-} as const;
-
-export const gateCopy = {
-  recap: (object: string): string =>
-    `Edital: ${object.length > 90 ? `${object.slice(0, 90)}…` : object}`,
-  emailLabel: "E-mail",
-  emailErrorEmpty: "Informe seu e-mail.",
-  emailErrorInvalid: "Esse e-mail não parece certo. Confira e tente de novo.",
-  privacyPolicy: "Política de Privacidade",
-  a: {
-    title: "Crie sua conta para acompanhar",
-    why: "Usamos para criar sua conta e avisar sobre os prazos.",
-    next: "Na próxima tela você define a senha e volta direto para este edital.",
-    submit: "Criar conta e acompanhar",
-    submitLoading: "Abrindo a Qore…",
-    hasAccount: "Já tenho conta",
-    termsLead: "Ao continuar, você aceita os Termos e a",
-  },
-  b: {
-    title: "Receba o acesso com este edital",
-    why: "Usamos só para avisar quando seu acesso for liberado.",
-    sub: "Estamos liberando acessos por ordem de chegada. Deixe seu e-mail e guardamos este edital para você.",
-    consentLead:
-      "Ao enviar, você concorda em receber e-mails da Qore sobre o seu acesso e aceita a",
-    submit: "Quero acesso e este edital",
-    submitLoading: "Enviando…",
-    successTitle: "Pronto, guardamos este edital",
-    successBody: (email: string): string => `Avisamos em ${email} quando seu acesso for liberado.`,
-    successCta: "Voltar para a busca",
-    error: "Não conseguimos enviar agora. Tente de novo em instantes.",
-    offline: "Você está sem conexão. Confira a internet e tente de novo.",
-  },
 } as const;
 
 export const tenderPageMetadata = {

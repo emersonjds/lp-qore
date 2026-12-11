@@ -147,6 +147,16 @@ const searchWithTimeout = async (
   return result;
 };
 
+const currentSearchUrl = () => `${window.location.pathname}${window.location.search}`;
+
+// Dialogs push a same-URL history entry and pop it on close; that popstate must not reset the search.
+let lastSyncedUrl: string | null = null;
+
+const pushSearchUrl = (url: string) => {
+  window.history.pushState(null, "", url);
+  lastSyncedUrl = currentSearchUrl();
+};
+
 export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
   const [value, setValue] = useState("");
   const [fieldError, setFieldError] = useState("");
@@ -217,7 +227,7 @@ export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
   const runSearch = useCallback(
     async (query: string, { push, scroll }: RunOptions) => {
       const controller = startRequest();
-      if (push) window.history.pushState(null, "", `/?q=${encodeURIComponent(query)}`);
+      if (push) pushSearchUrl(`/?q=${encodeURIComponent(query)}`);
       pendingScrollRef.current = scroll;
 
       const cached = readSearch(query);
@@ -268,7 +278,7 @@ export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
   const runCompany = useCallback(
     async (cnpj: string, { push, scroll }: RunOptions) => {
       const controller = startRequest();
-      if (push) window.history.pushState(null, "", `/?cnpj=${cnpj}`);
+      if (push) pushSearchUrl(`/?cnpj=${cnpj}`);
       pendingScrollRef.current = scroll;
 
       const cached = readCompanySearch(cnpj);
@@ -323,7 +333,10 @@ export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
   }, []);
 
   useEffect(() => {
-    const syncWithUrl = () => {
+    const syncWithUrl = (event?: PopStateEvent) => {
+      const url = currentSearchUrl();
+      if (event && url === lastSyncedUrl) return;
+      lastSyncedUrl = url;
       const search = readSearchFromUrl();
       if (!search) {
         reset();
@@ -395,7 +408,7 @@ export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
   };
 
   const reopen = () => {
-    window.history.pushState(null, "", phaseHref(phase));
+    pushSearchUrl(phaseHref(phase));
     openPanel();
     pendingScrollRef.current = true;
   };
@@ -454,7 +467,7 @@ export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
 
   const clear = () => {
     reset();
-    window.history.pushState(null, "", "/");
+    pushSearchUrl("/");
     fieldRef.current?.focus();
   };
 

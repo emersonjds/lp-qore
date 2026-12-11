@@ -22,7 +22,7 @@ describe("Primary CTAs", () => {
       ...document.body.querySelectorAll('[data-slot="button"][data-variant="default"]'),
     ].filter((button) => button.getAttribute("data-cta") !== "header");
     expect(primaryButtons.map((button) => button.getAttribute("data-cta"))).toEqual(
-      expect.arrayContaining(["hero-primary", "trial-submit", "contact-submit"])
+      expect.arrayContaining(["hero-primary", "end", "contact-submit"])
     );
     primaryButtons.forEach((button) => {
       expect(button).toHaveClass("bg-primary", "text-primary-foreground");

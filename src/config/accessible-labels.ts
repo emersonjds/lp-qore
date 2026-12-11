@@ -12,4 +12,10 @@ export const accessibleLabels = {
   company: "Empresa consultada",
   teaserList: "Recursos com conta",
   coverageStrip: "Municípios de SP com editais no PNCP",
+  showPassword: "Mostrar senha",
+  hidePassword: "Ocultar senha",
+  ruleMet: "atendida",
+  rulePending: "pendente",
+  passwordStrength: "Força da senha",
+  authOptions: "Criar conta ou entrar",
 } as const;

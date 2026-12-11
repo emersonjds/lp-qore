@@ -7,7 +7,7 @@ import { annualMonthlyEquivalent, annualTotal, formatPrice, launchPrice } from "
 import { revealStyle } from "@/lib/stagger-style";
 import { cn } from "@/lib/utils";
 import type { Plan, PlanComparisonRow } from "@/types";
-import { TrialButton } from "./trial-button";
+import { AuthButton } from "@/components/auth/auth-button";
 
 type BillingPeriod = "monthly" | "annual";
 
@@ -207,9 +207,9 @@ const PlanCard = ({ plan, index }: { plan: Plan; index: number }) => {
           </li>
         ))}
       </ul>
-      <TrialButton
-        source="plan"
-        plan={plan.id}
+      <AuthButton
+        cta="plan"
+        context={{ plan: plan.id }}
         className={cn(
           "mt-auto h-12 w-full",
           isFeatured
@@ -218,7 +218,7 @@ const PlanCard = ({ plan, index }: { plan: Plan; index: number }) => {
         )}
       >
         {plan.cta}
-      </TrialButton>
+      </AuthButton>
     </li>
   );
 };
