@@ -10,10 +10,10 @@ afterEach(() => {
 });
 
 describe("useDeferredScene", () => {
-  it("mounts the scene on desktop only after 2 s", () => {
+  it("mounts the scene on desktop 300 ms after the first paint", () => {
     installMatchMediaMock([DESKTOP_SCENE_QUERY]);
     const { result } = renderHook(() => useDeferredScene());
-    act(() => vi.advanceTimersByTime(1999));
+    act(() => vi.advanceTimersByTime(299));
     expect(result.current).toBe(false);
     act(() => vi.advanceTimersByTime(1));
     expect(result.current).toBe(true);
