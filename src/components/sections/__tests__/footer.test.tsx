@@ -15,7 +15,8 @@ const emptyLegal = {
 describe("Footer", () => {
   it("links to contact and privacy and states the coverage", () => {
     render(<Footer year={2026} legal={emptyLegal} />);
-    expect(screen.getByRole("link", { name: "Falar com a gente" })).toHaveAttribute(
+    expect(screen.getByRole("contentinfo")).toHaveClass("bg-ink-950");
+    expect(screen.getByRole("link", { name: "Fale com nosso time" })).toHaveAttribute(
       "href",
       "/contato/"
     );
@@ -23,10 +24,17 @@ describe("Footer", () => {
       "href",
       "/privacidade/"
     );
-    expect(screen.getByText("Editais abertos em SP, em um só lugar.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Editais abertos de SP que combinam com a sua empresa, em um só lugar.")
+    ).toBeInTheDocument();
     expect(screen.getByText("Cobertura: estado de São Paulo.")).toBeInTheDocument();
     expect(screen.getByText(/© 2026 Qore/)).toBeInTheDocument();
     expect(screen.queryByText(/CNPJ/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Falar com a gente")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Buscar editais" })).toHaveAttribute(
+      "href",
+      "/#busca-editais"
+    );
   });
 
   it("prints the legal line once the company is set", () => {

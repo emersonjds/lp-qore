@@ -7,14 +7,16 @@ import { prefersReducedMotion } from "@/lib/motion-preferences";
 
 interface SearchFocusLinkProps {
   label: string;
-  variant?: "default" | "outline";
+  variant?: "default" | "outline" | "link";
   cta?: string;
+  className?: string;
 }
 
 export const SearchFocusLink = ({
   label,
   variant = "default",
   cta = "end-primary",
+  className,
 }: SearchFocusLinkProps) => {
   const focusSearch = (event: MouseEvent<HTMLAnchorElement>) => {
     const field = document.getElementById(SEARCH_FIELD_ID);
@@ -28,7 +30,7 @@ export const SearchFocusLink = ({
   };
 
   return (
-    <Button asChild size="lg" variant={variant}>
+    <Button asChild size="lg" variant={variant} className={className}>
       <a href={`#${SEARCH_FIELD_ID}`} data-cta={cta} onClick={focusSearch}>
         {label}
       </a>

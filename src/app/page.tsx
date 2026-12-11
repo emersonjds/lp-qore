@@ -2,7 +2,6 @@ import { JsonLd } from "@/components/layout/json-ld";
 import { PlaceholderGate } from "@/components/layout/placeholder-gate";
 import { About } from "@/components/sections/about";
 import { AppTeaser } from "@/components/sections/app-teaser";
-import { CoverageMarquee } from "@/components/sections/coverage-marquee";
 import { EndCta } from "@/components/sections/end-cta";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
@@ -29,7 +28,6 @@ const HomePage = () => (
       })}
     />
     <Hero />
-    <CoverageMarquee />
     <Features />
     <HowItWorks />
     <MarketData />

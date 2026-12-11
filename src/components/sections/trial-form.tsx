@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -35,6 +36,8 @@ import {
 
 type TextField = Exclude<TrialFieldName, "consent">;
 type TrialStatus = "idle" | "submitting" | "success" | "error";
+
+const helpers: Partial<Record<TrialFieldName, string>> = trialFormCopy.helpers;
 
 interface TrialFormProps {
   source: TrialSource;
@@ -72,9 +75,11 @@ const Field = ({ id, field, error, children }: FieldProps) => (
         {error}
       </p>
     )}
-    <p id={`${id}-helper`} className="text-caption text-muted-foreground">
-      {trialFormCopy.helpers[field]}
-    </p>
+    {helpers[field] && (
+      <p id={`${id}-helper`} className="text-caption text-muted-foreground">
+        {helpers[field]}
+      </p>
+    )}
   </div>
 );
 
@@ -120,28 +125,37 @@ export const TrialForm = ({ source, plan = "nao-informado", onClose, nameRef }: 
     value: values[field],
     onBlur: () => validateOnBlur(field),
     "aria-invalid": Boolean(errors[field]),
-    "aria-describedby": [errors[field] && `${fieldId(field)}-error`, `${fieldId(field)}-helper`]
+    "aria-describedby": [
+      errors[field] && `${fieldId(field)}-error`,
+      helpers[field] && `${fieldId(field)}-helper`,
+    ]
       .filter(Boolean)
       .join(" "),
   });
 
   const renderSelect = (field: "companySize" | "monthlyTenders", options: readonly string[]) => (
     <Field id={fieldId(field)} field={field} error={errors[field]}>
-      <select
-        {...controlProps(field)}
-        required
-        onChange={(event) => setField(field, event.target.value)}
-        className={CONTROL_CLASS}
-      >
-        <option value="" disabled>
-          {contactFormCopy.selectPlaceholder}
-        </option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
+      <div className="relative">
+        <select
+          {...controlProps(field)}
+          required
+          onChange={(event) => setField(field, event.target.value)}
+          className={`${CONTROL_CLASS} appearance-none pr-10`}
+        >
+          <option value="" disabled>
+            {contactFormCopy.selectPlaceholder}
           </option>
-        ))}
-      </select>
+          {options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+        />
+      </div>
     </Field>
   );
 
@@ -218,6 +232,7 @@ export const TrialForm = ({ source, plan = "nao-informado", onClose, nameRef }: 
           ref={nameRef}
           type="text"
           autoComplete="name"
+          placeholder={trialFormCopy.placeholders.name}
           required
           onChange={(event) => setField("name", event.target.value)}
         />
@@ -228,6 +243,7 @@ export const TrialForm = ({ source, plan = "nao-informado", onClose, nameRef }: 
           type="email"
           inputMode="email"
           autoComplete="email"
+          placeholder={trialFormCopy.placeholders.email}
           required
           onChange={(event) => setField("email", event.target.value)}
         />
@@ -247,6 +263,7 @@ export const TrialForm = ({ source, plan = "nao-informado", onClose, nameRef }: 
           {...controlProps("company")}
           type="text"
           autoComplete="organization"
+          placeholder={trialFormCopy.placeholders.company}
           required
           onChange={(event) => setField("company", event.target.value)}
         />

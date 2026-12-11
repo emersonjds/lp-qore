@@ -7,44 +7,39 @@ import { Hero } from "../hero";
 import { HowItWorks } from "../how-it-works";
 
 describe("Hero", () => {
-  it("states SP in the only h1 and keeps the search field under it", () => {
+  it("states SP in the only h1, in three lines that paint without an opacity animation", () => {
     const { container } = render(<Hero appUrl={null} />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Veja os editais de SP que combinam com a sua empresa"
-    );
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title).toHaveTextContent("Os editais de SP que combinam com a sua empresa.");
+    expect(title.querySelectorAll(":scope > span")).toHaveLength(3);
+    expect(title.lastElementChild).toHaveClass("text-gradient-luz");
+    expect(
+      [title, ...title.querySelectorAll("*")].some((node) => node.classList.contains("opacity-0"))
+    ).toBe(false);
     expect(screen.getByRole("search")).toBeInTheDocument();
     expect(container.querySelector("#busca")).not.toBeNull();
+    expect(container.querySelector("canvas")).toBeNull();
   });
 
-  it("offers the team as a secondary call with the trial terms", () => {
-    render(<Hero appUrl={null} />);
-    const team = screen.getByRole("button", { name: "Fale com nosso time" });
-    expect(team).toHaveAttribute("aria-haspopup", "dialog");
-    expect(team).toHaveAttribute("data-cta", "hero");
-    expect(team).toHaveAttribute("data-variant", "outline");
-    expect(screen.getByText("7 dias grátis, sem cartão de crédito")).toBeInTheDocument();
+  it("offers the 7-day trial as the secondary call with its two checks", () => {
+    render(<Hero appUrl="https://app.qore.com.br" />);
+    const trial = screen.getByRole("button", { name: "Testar 7 dias grátis" });
+    expect(trial).toHaveAttribute("aria-haspopup", "dialog");
+    expect(trial).toHaveAttribute("data-cta", "hero");
+    expect(screen.getByText("Sem cartão de crédito")).toBeInTheDocument();
+    expect(screen.getByText("Acesso liberado pelo nosso time")).toBeInTheDocument();
+    expect(screen.queryByText("Fale com nosso time")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Criar conta" })).not.toBeInTheDocument();
   });
 
-  it("links account creation when the panel is reachable", () => {
-    render(<Hero appUrl="https://app.qore.com.br" />);
-    expect(screen.getByRole("link", { name: "Criar conta" })).toHaveAttribute(
-      "href",
-      "https://app.qore.com.br/signup"
-    );
-  });
-
-  it("shows an illustrative AI summary that never talks about winning chances", () => {
+  it("stacks three decorative notifications on large screens and closes with the coverage band", () => {
     const { container } = render(<Hero appUrl={null} />);
-    const visual = screen.getByRole("figure", { name: "Exemplo ilustrativo de resumo de edital" });
-    expect(visual.querySelectorAll("a, button, input, [tabindex]")).toHaveLength(0);
-    expect(visual).toHaveTextContent("Aderência");
-    expect(visual).toHaveTextContent("Exemplo ilustrativo");
-    expect(visual).toHaveTextContent("Dados fictícios");
-    expect(visual).toHaveTextContent("Resumo gerado por IA");
-    expect(visual).toHaveTextContent("Fonte: edital, p. 12");
-    expect(visual.querySelector("time")).toHaveAttribute("datetime", "2026-12-10");
-    expect(container.textContent).not.toMatch(/chance/i);
+    const stack = container.querySelector("[data-hero-notifications]");
+    expect(stack).toHaveAttribute("aria-hidden", "true");
+    expect(stack).toHaveClass("hidden", "lg:block");
+    expect(stack?.querySelectorAll("li")).toHaveLength(3);
+    expect(container.querySelector("section#busca-editais section#cobertura")).not.toBeNull();
+    expect(container.textContent).not.toMatch(/Exemplo ilustrativo|chance/i);
   });
 });
 
@@ -101,7 +96,9 @@ describe("EndCta", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Radar montado a partir do CNPJ")).toBeInTheDocument();
     expect(container.querySelector('form[name="licenca-teste"]')).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Pedir licença de teste" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Testar 7 dias grátis" })).toBeInTheDocument();
+    expect(section).toHaveClass("bg-mesh-dark");
+    expect(section?.querySelector("h2 .words-reveal")).not.toBeNull();
   });
 
   it("lets the visitor go back to the search first", async () => {
@@ -113,7 +110,7 @@ describe("EndCta", () => {
     );
     const search = screen.getByRole("link", { name: "Buscar editais" });
     expect(search).toHaveAttribute("href", "#busca");
-    expect(search).toHaveAttribute("data-variant", "outline");
+    expect(search).toHaveClass("hidden", "md:inline-flex");
     await userEvent.setup().click(search);
     expect(screen.getByLabelText("campo")).toHaveFocus();
   });

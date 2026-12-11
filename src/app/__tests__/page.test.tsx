@@ -14,7 +14,6 @@ describe("HomePage", () => {
     const sections = [...container.querySelectorAll<HTMLElement>("main > section[id]")];
     expect(sections.map((section) => section.id)).toEqual([
       "busca-editais",
-      "cobertura",
       "funcionalidades",
       "como-funciona",
       "mercado",

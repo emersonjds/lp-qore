@@ -32,6 +32,7 @@ export interface PlaceholderBlock<T> {
 export interface CoverageMunicipality {
   slug: string;
   name: string;
+  shortName?: string;
   src: string;
   width: number;
   height: number;

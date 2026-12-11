@@ -15,13 +15,19 @@ const LogoMark = ({ className }: LogoMarkProps) => (
 
 interface LogoProps {
   className?: string;
+  variant?: "default" | "inverse";
 }
 
-export const Logo = ({ className }: LogoProps) => (
+export const Logo = ({ className, variant = "default" }: LogoProps) => (
   <span className={cn("inline-flex items-center gap-2", className)}>
     <LogoMark />
-    <span className="font-display text-title-md font-bold text-foreground">
-      Qore<span className="text-primary">.</span>
+    <span
+      className={cn(
+        "font-display text-title-md font-bold",
+        variant === "inverse" ? "text-white" : "text-foreground"
+      )}
+    >
+      Qore<span className={variant === "inverse" ? "text-luz" : "text-primary"}>.</span>
     </span>
   </span>
 );

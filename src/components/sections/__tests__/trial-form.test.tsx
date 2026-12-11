@@ -39,7 +39,8 @@ describe("TrialForm", () => {
     const error = screen.getByText("Digite um e-mail válido.");
     expect(email).toHaveAttribute("aria-invalid", "true");
     expect(email.getAttribute("aria-describedby")).toContain(error.id);
-    expect(screen.getByText("Para enviar o acesso da licença de teste.").id).not.toBe("");
+    expect(screen.queryByText("Para enviar o acesso da licença de teste.")).not.toBeInTheDocument();
+    expect(screen.getByText("Para preparar o radar da sua empresa.").id).not.toBe("");
   });
 
   it("focuses the first invalid field and summarises on an empty submit", async () => {
@@ -47,7 +48,7 @@ describe("TrialForm", () => {
     const fetcher = vi.fn();
     vi.stubGlobal("fetch", fetcher);
     render(<TrialForm source="end" />);
-    await user.click(screen.getByRole("button", { name: "Pedir licença de teste" }));
+    await user.click(screen.getByRole("button", { name: "Testar 7 dias grátis" }));
     expect(screen.getByLabelText(/^Nome/)).toHaveFocus();
     expect(screen.getByText("Revise os campos destacados.")).toBeInTheDocument();
     expect(fetcher).not.toHaveBeenCalled();
@@ -68,7 +69,7 @@ describe("TrialForm", () => {
     vi.stubGlobal("fetch", fetcher);
     render(<TrialForm source="plan" plan="essencial" />);
     await fillValidForm(user);
-    await user.click(screen.getByRole("button", { name: "Pedir licença de teste" }));
+    await user.click(screen.getByRole("button", { name: "Testar 7 dias grátis" }));
     const heading = await screen.findByRole("heading", { name: "Pedido recebido." });
     await waitFor(() => expect(heading).toHaveFocus());
     expect(heading.closest('[role="status"]')).not.toBeNull();
@@ -89,7 +90,7 @@ describe("TrialForm", () => {
     await fillValidForm(user);
     const honeypot = container.querySelector<HTMLInputElement>('input[name="bot-field"]');
     if (honeypot) honeypot.value = "spam";
-    await user.click(screen.getByRole("button", { name: "Pedir licença de teste" }));
+    await user.click(screen.getByRole("button", { name: "Testar 7 dias grátis" }));
     expect(await screen.findByRole("heading", { name: "Pedido recebido." })).toBeInTheDocument();
     expect(fetcher).not.toHaveBeenCalled();
   });
@@ -102,11 +103,11 @@ describe("TrialForm", () => {
     vi.stubGlobal("fetch", vi.fn(respond));
     render(<TrialForm source="end" />);
     await fillValidForm(user);
-    await user.click(screen.getByRole("button", { name: "Pedir licença de teste" }));
+    await user.click(screen.getByRole("button", { name: "Testar 7 dias grátis" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(ERROR_TEXT);
     expect(screen.queryByText("stack trace")).not.toBeInTheDocument();
     expect(screen.getByLabelText(/^Nome/)).toHaveValue("Maria Souza");
-    expect(screen.getByRole("button", { name: "Pedir licença de teste" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Testar 7 dias grátis" })).toBeEnabled();
   });
 
   it("blocks a second submit while the first is in flight", async () => {
@@ -115,7 +116,7 @@ describe("TrialForm", () => {
     vi.stubGlobal("fetch", fetcher);
     render(<TrialForm source="end" />);
     await fillValidForm(user);
-    await user.click(screen.getByRole("button", { name: "Pedir licença de teste" }));
+    await user.click(screen.getByRole("button", { name: "Testar 7 dias grátis" }));
     const busy = screen.getByRole("button", { name: "Enviando…" });
     expect(busy).toBeDisabled();
     expect(busy).toHaveAttribute("aria-busy", "true");
@@ -128,7 +129,7 @@ describe("TrialForm", () => {
     const onClose = vi.fn();
     render(<TrialForm source="header" onClose={onClose} />);
     await fillValidForm(user);
-    await user.click(screen.getByRole("button", { name: "Pedir licença de teste" }));
+    await user.click(screen.getByRole("button", { name: "Testar 7 dias grátis" }));
     await user.click(await screen.findByRole("button", { name: "Fechar" }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });

@@ -38,7 +38,11 @@ const overview = (siteUrl: string): string[] => [
     howItWorksContent.description,
     footerContent.disclaimer,
   ]),
-  ...section("Teste grátis", [`${trialContent.terms}.`, endCtaContent.body, endCtaContent.note]),
+  ...section("Teste grátis", [
+    `${trialContent.terms}.`,
+    endCtaContent.body,
+    `${heroContent.trialChecks.join(". ")}.`,
+  ]),
   ...section("Links", [
     `- [Buscar editais abertos em SP](${absoluteUrl(siteUrl, `/#${SEARCH_FIELD_ID}`)}): busca grátis, sem cadastro. Busca direta: ${absoluteUrl(siteUrl, "/")}?q={termo}`,
     `- [Falar com a gente](${absoluteUrl(siteUrl, CONTACT_HREF)}): pedir a licença de teste de 7 dias`,

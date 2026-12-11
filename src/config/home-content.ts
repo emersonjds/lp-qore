@@ -3,7 +3,8 @@ import type { HowItWorksStep } from "@/types";
 export const headerCopy = {
   signIn: "Entrar",
   signUp: "Criar conta",
-  contactTeam: "Fale com nosso time",
+  trialShort: "Testar grátis",
+  menu: "Menu",
 } as const;
 
 export const trialContent = {
@@ -11,13 +12,21 @@ export const trialContent = {
 } as const;
 
 export const heroContent = {
-  eyebrow: "Licitações em São Paulo",
-  title: "Veja os editais de SP que combinam com a sua empresa",
+  eyebrow: "Licitações em São Paulo · dados do PNCP",
+  titleLines: ["Os editais de SP", "que combinam com", "a sua empresa."],
   subtitle:
     "A Qore lê o PNCP, resume cada edital citando a página e avisa dos prazos e das certidões. Busque agora, sem cadastro.",
-  secondaryCta: "Fale com nosso time",
-  accountPrompt: "Já quer acompanhar?",
-  accountLink: "Criar conta",
+  trialCta: "Testar 7 dias grátis",
+  trialChecks: ["Sem cartão de crédito", "Acesso liberado pelo nosso time"],
+  notifications: [
+    {
+      label: "Novo edital",
+      title: "Pregão eletrônico · Material de escritório",
+      meta: "Aderência 92",
+    },
+    { label: "Prazo em 3 dias", title: "Sessão pública · Manutenção predial", meta: "Prazo" },
+    { label: "Certidão vence em 7 dias", title: "CND federal", meta: "Certidão" },
+  ],
 } as const;
 
 export const howItWorksContent: {
@@ -53,6 +62,8 @@ export const howItWorksContent: {
 };
 
 export const endCtaContent = {
+  eyebrow: "Licença de teste",
+  trust: "Seus dados são usados só para liberar a licença.",
   title: "Qual edital está aberto para a sua empresa hoje?",
   body: "Peça a licença de teste de 7 dias e veja a Qore com os dados da sua empresa.",
   reasons: [
@@ -60,13 +71,12 @@ export const endCtaContent = {
     "Resumo com a página citada",
     "Prazos e certidões no mesmo lugar",
   ],
-  note: "A licença de teste de 7 dias é liberada pelo nosso time.",
   searchPrompt: "Prefere buscar primeiro?",
   searchLabel: "Buscar editais",
 } as const;
 
 export const footerContent = {
-  slogan: "Editais abertos em SP, em um só lugar.",
+  pitch: "Editais abertos de SP que combinam com a sua empresa, em um só lugar.",
   coverage: "Cobertura: estado de São Paulo.",
   disclaimer:
     "A Qore informa riscos e prazos. A decisão de habilitação é da comissão de contratação.",
