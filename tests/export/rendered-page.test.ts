@@ -77,7 +77,7 @@ describe("rendered landing page", () => {
     page.on("console", (message) => {
       if (message.type() === "error") errors.push(message.text());
     });
-    await page.goto(baseUrl);
+    await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.getByRole("searchbox").fill("ab");
     await page.getByRole("button", { name: "Buscar editais" }).click();
     await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
@@ -131,7 +131,7 @@ describe("rendered landing page", () => {
 
   it("opens the auth dialog on demand and keeps the typed search", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
-    await page.goto(baseUrl);
+    await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.getByRole("searchbox").fill("ab");
     await page.getByRole("button", { name: "Buscar editais" }).click();
     await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
@@ -229,7 +229,7 @@ describe("rendered landing page", () => {
       async (width) => {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
         await mockApis(page);
-        await page.goto(baseUrl);
+        await page.goto(baseUrl, { waitUntil: "networkidle" });
         await page.getByRole("searchbox").fill("11.222.333/0001-81");
         await page.getByRole("searchbox").press("Enter");
         await page
