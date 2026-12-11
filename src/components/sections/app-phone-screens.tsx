@@ -232,12 +232,14 @@ export const SignatureScreen = () => {
           </div>
         </div>
         <div className="mt-2.5 flex flex-col gap-1 rounded-md bg-surface-low p-2">
-          {["w-full", "w-11/12", "w-full", "w-3/5"].map((width, index) => (
-            <span
-              key={index}
-              className={cn("h-[3px] rounded-full bg-surface-container-high", width)}
-            />
-          ))}
+          {["w-full", "w-11/12", "w-full", "w-4/5", "w-full", "w-10/12", "w-3/5"].map(
+            (width, index) => (
+              <span
+                key={index}
+                className={cn("h-[3px] rounded-full bg-surface-container-high", width)}
+              />
+            )
+          )}
           <svg viewBox="0 0 120 28" className="mt-1 h-6 w-24 self-end text-ink-800">
             <path
               d="M4 20c8-14 14-14 12 0s6-10 12-6 4 10 10 2 8-12 14-4 6 8 14 0 10-6 16 2 12 4 22-6"
@@ -275,7 +277,8 @@ export const SignatureScreen = () => {
 };
 
 export const DeadlinesScreen = () => {
-  const { push, heading, summary, renew, certificates } = screens.deadlines;
+  const { push, heading, summary, renew, certificates, upcomingHeading, upcoming } =
+    screens.deadlines;
   return (
     <PhoneScreen activeTab="deadlines">
       <PushBanner title={push.title} text={push.text} />
@@ -310,6 +313,17 @@ export const DeadlinesScreen = () => {
                 {renew}
               </span>
             )}
+          </li>
+        ))}
+      </ul>
+      <ScreenHeading>{upcomingHeading}</ScreenHeading>
+      <ul className="flex flex-col gap-1.5">
+        {upcoming.map((item) => (
+          <li key={item.what} className="flex items-center gap-2 text-[10px]">
+            <span className="w-16 shrink-0 rounded-md bg-surface-container px-1.5 py-1 text-center font-semibold whitespace-nowrap tabular-nums">
+              {item.when}
+            </span>
+            <span className="truncate font-medium">{item.what}</span>
           </li>
         ))}
       </ul>
