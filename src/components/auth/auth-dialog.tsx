@@ -7,6 +7,7 @@ import {
   type ComponentProps,
   type FormEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { Check, Eye, EyeOff, XIcon } from "lucide-react";
 import { Dialog as DialogPrimitive, Tabs } from "radix-ui";
@@ -45,6 +46,7 @@ interface AuthDialogProps {
   context?: AuthContext;
   appUrl?: string | null;
   navigate?: (url: string) => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
 type FieldCheck = () => string | undefined;
@@ -117,6 +119,7 @@ export const AuthDialog = ({
   context,
   appUrl = siteConfig.appUrl,
   navigate = assignLocation,
+  returnFocusRef,
 }: AuthDialogProps) => {
   const [tab, setTab] = useState<AuthIntent>(intent);
   const [name, setName] = useState("");
@@ -341,6 +344,11 @@ export const AuthDialog = ({
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink-950/70 backdrop-blur-sm" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            if (!returnFocusRef?.current) return;
+            event.preventDefault();
+            returnFocusRef.current.focus();
+          }}
           className="fixed inset-0 z-50 flex h-dvh flex-col bg-background shadow-lg outline-none sm:inset-auto sm:top-1/2 sm:left-1/2 sm:h-auto sm:max-h-[90dvh] sm:w-[calc(100%-2rem)] sm:max-w-[440px] sm:-translate-x-1/2 sm:-translate-y-1/2"
         >
           <DialogPrimitive.Close className="absolute top-3 right-3 z-10 inline-flex size-11 items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground">
