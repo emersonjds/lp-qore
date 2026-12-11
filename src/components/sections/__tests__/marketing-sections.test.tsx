@@ -1,5 +1,3 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { FORBIDDEN_TERMS } from "../../../../tests/forbidden-terms";
@@ -24,22 +22,22 @@ describe("Plans", () => {
       [...container.querySelectorAll(`[data-price="${period}"] s`)].map((price) =>
         price.textContent?.replace(/\s/g, " ")
       );
-    expect(struck("monthly")).toEqual(["R$ 149,00", "R$ 349,00", "R$ 99,00"]);
-    expect(struck("annual")).toEqual(["R$ 124,17", "R$ 290,83", "R$ 82,50"]);
+    expect(struck("monthly")).toEqual(["R$ 197,00", "R$ 497,00", "R$ 149,00"]);
+    expect(struck("annual")).toEqual(["R$ 164,17", "R$ 414,17", "R$ 124,17"]);
     const textOf = (period: string) =>
       [...container.querySelectorAll(`[data-price="${period}"]`)]
         .map((block) => block.textContent?.replace(/\s/g, " "))
         .join(" | ");
-    ["R$ 119,20", "R$ 279,20", "R$ 79,20", "cobrado mensalmente"].forEach((value) =>
+    ["R$ 157,60", "R$ 397,60", "R$ 119,20", "cobrado mensalmente"].forEach((value) =>
       expect(textOf("monthly")).toContain(value)
     );
     [
+      "R$ 131,33",
+      "R$ 331,33",
       "R$ 99,33",
-      "R$ 232,67",
-      "R$ 66,00",
-      "cobrado anualmente: R$ 1.192,00",
-      "cobrado anualmente: R$ 2.792,00",
-      "cobrado anualmente: R$ 792,00 por CNPJ",
+      "cobrado anualmente: R$ 1.576,00",
+      "cobrado anualmente: R$ 3.976,00",
+      "cobrado anualmente: R$ 1.192,00 por CNPJ",
     ].forEach((value) => expect(textOf("annual")).toContain(value));
     expect(textOf("monthly")).toContain("por CNPJ por mês");
     expect(screen.getAllByText("-20%")).toHaveLength(3);
@@ -168,7 +166,7 @@ describe("AppTeaser", () => {
 });
 
 describe("About", () => {
-  it("ships the mission, three values and the real team with illustrated avatars", () => {
+  it("ships the mission, three values and the real team with initials instead of illustrations", () => {
     const { container } = render(<About />);
     expect(container.querySelector("section#quem-somos")).toHaveAttribute(
       "aria-labelledby",
@@ -182,14 +180,23 @@ describe("About", () => {
         .getAllByRole("heading", { level: 3 })
         .map((name) => name.textContent)
     ).toEqual(["Emerson Silva", "Jairo Iglesias", "Flávio Márcio de Sousa", "Wellington"]);
-    expect(screen.getByText("Produto e especialista em licitações")).toBeInTheDocument();
-    team.querySelectorAll("img").forEach((avatar) => {
-      expect(avatar).toHaveAttribute("alt", "");
-      expect(existsSync(join(process.cwd(), "public", avatar.getAttribute("src") ?? ""))).toBe(
-        true
-      );
-    });
-    expect(team.querySelectorAll("img")).toHaveLength(4);
+    expect(
+      within(team)
+        .getAllByRole("listitem")
+        .map((member) => member.querySelector("p")?.textContent)
+    ).toEqual([
+      "Cofundador · FDE / AI Applied Engineer",
+      "FDE / AI Applied Engineer",
+      "Data & Machine Learning",
+      "PO e especialista em licitações",
+    ]);
+    expect(team.querySelectorAll("img")).toHaveLength(0);
+    expect(
+      [...team.querySelectorAll("[data-initials]")].map((initials) => initials.textContent)
+    ).toEqual(["ES", "JI", "FS", "W"]);
+    team
+      .querySelectorAll("[data-initials]")
+      .forEach((initials) => expect(initials).toHaveAttribute("aria-hidden", "true"));
     expect(container.textContent).not.toMatch(/Nome Exemplo|Exemplo/);
   });
 });

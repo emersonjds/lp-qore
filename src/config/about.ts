@@ -26,14 +26,12 @@ export const aboutContent = {
 export const team: readonly TeamMember[] = [
   {
     name: "Emerson Silva",
-    role: "Cofundador · full stack, líder de front e mobile",
-    avatar: "/avatars/emerson.svg",
+    role: "Cofundador · FDE / AI Applied Engineer",
   },
-  { name: "Jairo Iglesias", role: "Backend", avatar: "/avatars/jairo.svg" },
-  { name: "Flávio Márcio de Sousa", role: "Dados e IA", avatar: "/avatars/flavio.svg" },
+  { name: "Jairo Iglesias", role: "FDE / AI Applied Engineer" },
+  { name: "Flávio Márcio de Sousa", role: "Data & Machine Learning" },
   {
     name: "Wellington",
-    role: "Produto e especialista em licitações",
-    avatar: "/avatars/wellington.svg",
+    role: "PO e especialista em licitações",
   },
 ];

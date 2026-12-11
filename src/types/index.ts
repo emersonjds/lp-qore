@@ -99,7 +99,6 @@ export interface PlanComparisonRow {
 export interface TeamMember {
   name: string;
   role: string;
-  avatar: string;
 }
 
 export type FeatureScreenId = "radar" | "resumo" | "checklist" | "prazos" | "proposta" | "equipe";
