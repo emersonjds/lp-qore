@@ -15,4 +15,5 @@ export const accessibleLabels = {
     resume: "Retomar a rolagem dos brasões",
   },
   featureTabs: "Telas da Qore",
+  phoneMockup: "Ilustração do aplicativo da Qore em um celular",
 } as const;
