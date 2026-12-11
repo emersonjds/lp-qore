@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TRIAL_FORM_FIELDS } from "@/lib/trial-form";
 import { Footer } from "../footer";
 
 const emptyLegal = {
@@ -66,13 +65,11 @@ describe("Footer", () => {
     expect(fields).toEqual(["nome", "email", "cnpj", "plano", "origem", "bot-field"]);
   });
 
-  it("ships the hidden licenca-teste twin with the trial form fields", () => {
+  it("ships only the acesso and candidatura detection forms, no trial form", () => {
     const { container } = render(<Footer year={2026} legal={emptyLegal} />);
-    const form = container.querySelector('form[name="licenca-teste"]');
-    expect(form).toHaveAttribute("data-netlify", "true");
-    expect(form).toHaveAttribute("hidden");
-    const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
-    expect(fields).toEqual([...TRIAL_FORM_FIELDS]);
+    const names = [...container.querySelectorAll("form")].map((form) => form.getAttribute("name"));
+    expect(names).toEqual(["acesso", "candidatura"]);
+    expect(container.querySelector('input[name="password"]')).toBeNull();
   });
 
   it("ships the hidden candidatura twin with the application fields", () => {
@@ -93,7 +90,7 @@ describe("Footer", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows both official store badges, opening the trial dialog until the links exist", () => {
+  it("shows both official store badges, opening the auth dialog until the links exist", () => {
     render(<Footer year={2026} legal={emptyLegal} />);
     ["Baixe na App Store", "Disponível no Google Play"].forEach((name) =>
       expect(screen.getByRole("button", { name })).toHaveClass("bg-black")
