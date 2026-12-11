@@ -116,23 +116,23 @@ States: image load failure: tile keeps the caption (name stays visible), `alt` t
 
 Assets: `public/brands/prefeituras/<slug>.svg` (prefer SVG; PNG fallback <= 8 KB, 2x of 56px height, run through `svgo`/`oxipng` or webp). Total strip weight budget <= 120 KB. Implementer downloads from Wikimedia Commons; for each file record exact file page URL, author and license in `public/brands/prefeituras/CREDITS.md` and in `coverage.ts` (`source`, `license`, `attribution`). Candidate search per municipality (exact file titles to be confirmed by implementer, not guessed here): `https://commons.wikimedia.org/w/index.php?search=Bras%C3%A3o+de+{Munic%C3%ADpio}&ns6=1`.
 
-| slug                  | município             | Commons file page | license | author | attribution required |
-| --------------------- | --------------------- | ----------------- | ------- | ------ | -------------------- |
-| sao-paulo             | São Paulo             | fill              | fill    | fill   | fill                 |
-| campinas              | Campinas              | fill              | fill    | fill   | fill                 |
-| guarulhos             | Guarulhos             | fill              | fill    | fill   | fill                 |
-| sao-bernardo-do-campo | São Bernardo do Campo | fill              | fill    | fill   | fill                 |
-| santo-andre           | Santo André           | fill              | fill    | fill   | fill                 |
-| osasco                | Osasco                | fill              | fill    | fill   | fill                 |
-| ribeirao-preto        | Ribeirão Preto        | fill              | fill    | fill   | fill                 |
-| sorocaba              | Sorocaba              | fill              | fill    | fill   | fill                 |
-| sao-jose-dos-campos   | São José dos Campos   | fill              | fill    | fill   | fill                 |
-| santos                | Santos                | fill              | fill    | fill   | fill                 |
-| jundiai               | Jundiaí               | fill              | fill    | fill   | fill                 |
-| piracicaba            | Piracicaba            | fill              | fill    | fill   | fill                 |
-| bauru                 | Bauru                 | fill              | fill    | fill   | fill                 |
-| mogi-das-cruzes       | Mogi das Cruzes       | fill              | fill    | fill   | fill                 |
-| barueri               | Barueri               | fill              | fill    | fill   | fill                 |
+| slug                  | município             | Commons file page                                                                        | license       | author                            | attribution required |
+| --------------------- | --------------------- | ---------------------------------------------------------------------------------------- | ------------- | --------------------------------- | -------------------- |
+| sao-paulo             | São Paulo             | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_da_cidade_de_S%C3%A3o_Paulo.svg      | Public domain | not stated on the Commons page    | no                   |
+| campinas              | Campinas              | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Campinas.png                      | Public domain | not stated on the Commons page    | no                   |
+| guarulhos             | Guarulhos             | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Guarulhos.png                     | Public domain | Prefeitura Municipal de Guarulhos | no                   |
+| sao-bernardo-do-campo | São Bernardo do Campo | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_S%C3%A3o_Bernardo_do_Campo.jpg       | Public domain | not stated on the Commons page    | no                   |
+| santo-andre           | Santo André           | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_Santo_Andr%C3%A9.gif                 | Public domain | not stated on the Commons page    | no                   |
+| osasco                | Osasco                | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Osasco.svg                        | Public domain | Prefeitura de Osasco              | no                   |
+| ribeirao-preto        | Ribeirão Preto        | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Ribeir%C3%A3o_Preto.svg           | Public domain | Prefeitura de Ribeirão Preto      | no                   |
+| sorocaba              | Sorocaba              | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_Municipal_de_Sorocaba-SP.png         | CC BY-SA 4.0  | ANDRADE, J. S.                    | yes                  |
+| sao-jose-dos-campos   | São José dos Campos   | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_S%C3%A3o_Jos%C3%A9_dos_Campos.svg | Public domain | Prefeitura de São José dos Campos | no                   |
+| santos                | Santos                | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_do_munic%C3%ADpio_de_Santos,_SP.svg  | CC0           | Henrique3d                        | no                   |
+| jundiai               | Jundiaí               | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Jundia%C3%AD_1..jpg               | Public domain | Prefeitura de Jundiaí             | no                   |
+| piracicaba            | Piracicaba            | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Piracicaba_-_SP.svg               | Public domain | BrCaLeTo                          | no                   |
+| bauru                 | Bauru                 | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Bauru_-_SP.svg                    | Public domain | BrCaLeTo                          | no                   |
+| mogi-das-cruzes       | Mogi das Cruzes       | https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_de_Mogi_das_Cruzes_(SP).png          | Public domain | Prefeitura de Mogi das Cruzes     | no                   |
+| barueri               | Barueri               | https://commons.wikimedia.org/wiki/File:Brasao-Barueri.png                               | Public domain | not stated on the Commons page    | no                   |
 
 Rules: allowed licenses = public domain (incl. `PD-BrGov`/`PD-simple`/`PD-shape` style tags), CC0, CC BY, CC BY-SA. Any other license, or a missing license tag, blocks the asset (substitute a neutral place icon? no: drop the municipality, keep the rest). CC BY/BY-SA files need visible attribution: if any `attribution` is non-null, render a `<details><summary>Créditos dos brasões</summary>…</details>` under the strip listing them; otherwise render nothing. Use the Commons-provided file as is: no recolor, no crop of the shield, no redraw.
 
