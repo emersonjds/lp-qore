@@ -53,6 +53,6 @@ describe("Footer", () => {
     expect(form).toHaveAttribute("netlify-honeypot", "bot-field");
     expect(form).toHaveAttribute("hidden");
     const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
-    expect(fields).toEqual(["email", "tender_id", "tender_object", "consent", "bot-field"]);
+    expect(fields).toEqual(["email", "tender_id", "tender_object", "cnpj", "consent", "bot-field"]);
   });
 });

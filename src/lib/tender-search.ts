@@ -48,10 +48,10 @@ const TIME_ZONE = "America/Sao_Paulo";
 const SAO_PAULO_OFFSET = "-03:00";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
+export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
-const readString = (record: Record<string, unknown>, key: string): string => {
+export const readString = (record: Record<string, unknown>, key: string): string => {
   const value = record[key];
   return typeof value === "string" ? value.trim() : "";
 };
@@ -102,7 +102,8 @@ const toTender = (item: unknown): Tender | null => {
   };
 };
 
-const isOffline = (): boolean => typeof navigator !== "undefined" && navigator.onLine === false;
+export const isOffline = (): boolean =>
+  typeof navigator !== "undefined" && navigator.onLine === false;
 
 type FetchOutcome = { response: Response } | { reason: FailureReason };
 

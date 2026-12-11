@@ -1,0 +1,21 @@
+{
+  "cnpj": "11444777000161",
+  "razao_social": "JOAO PEREIRA 12345678909",
+  "nome_fantasia": "",
+  "situacao_cadastral": 2,
+  "descricao_situacao_cadastral": "ATIVA",
+  "porte": "MICRO EMPRESA",
+  "codigo_porte": 1,
+  "natureza_juridica": "Empresário (Individual)",
+  "capital_social": 1000,
+  "municipio": "CAMPINAS",
+  "uf": "SP",
+  "logradouro": "RUA A",
+  "cep": "13000000",
+  "ddd_telefone_1": "1999998888",
+  "email": "joao@exemplo.com.br",
+  "cnae_fiscal": 8121400,
+  "cnae_fiscal_descricao": "Limpeza em prédios e em domicílios",
+  "cnaes_secundarios": [{ "codigo": 0, "descricao": "" }],
+  "qsa": []
+}

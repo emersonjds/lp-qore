@@ -1,8 +1,10 @@
+import type { Company } from "./cnpj-preview";
 import type { Tender } from "./tender-search";
 
 const SEARCH_PREFIX = "qore:search:";
 const TENDER_PREFIX = "qore:tender:";
-const LAST_QUERY_KEY = "qore:last-query";
+const COMPANY_PREFIX = "qore:search:cnpj:";
+const LAST_SEARCH_KEY = "qore:last-search";
 const GATE_EMAIL_KEY = "qore:gate-email";
 const SEARCH_TTL_MS = 10 * 60 * 1000;
 
@@ -10,6 +12,14 @@ export interface CachedSearch {
   query: string;
   tenders: Tender[];
   total: number;
+  scrollY: number;
+  savedAt: number;
+}
+
+export interface CachedCompanySearch {
+  company: Company;
+  tenders: Tender[];
+  lockedCount: number;
   scrollY: number;
   savedAt: number;
 }
@@ -49,14 +59,42 @@ const isCachedSearch = (value: unknown): value is CachedSearch =>
   Array.isArray(value.tenders) &&
   value.tenders.every(isTender);
 
+const isCompany = (value: unknown): value is Company =>
+  isRecord(value) &&
+  typeof value.cnpj === "string" &&
+  typeof value.name === "string" &&
+  typeof value.status === "string" &&
+  Array.isArray(value.terms);
+
+const isCachedCompanySearch = (value: unknown): value is CachedCompanySearch =>
+  isRecord(value) &&
+  isCompany(value.company) &&
+  typeof value.lockedCount === "number" &&
+  typeof value.scrollY === "number" &&
+  typeof value.savedAt === "number" &&
+  Array.isArray(value.tenders) &&
+  value.tenders.every(isTender);
+
+const isFresh = (savedAt: number): boolean => Date.now() - savedAt <= SEARCH_TTL_MS;
+
 export const saveSearch = (search: Omit<CachedSearch, "savedAt">): void => {
   write(`${SEARCH_PREFIX}${search.query}`, { ...search, savedAt: Date.now() });
-  write(LAST_QUERY_KEY, search.query);
+  write(LAST_SEARCH_KEY, `/?q=${encodeURIComponent(search.query)}`);
 };
 
 export const readSearch = (query: string): CachedSearch | null => {
   const cached = read(`${SEARCH_PREFIX}${query}`);
-  return isCachedSearch(cached) && Date.now() - cached.savedAt <= SEARCH_TTL_MS ? cached : null;
+  return isCachedSearch(cached) && isFresh(cached.savedAt) ? cached : null;
+};
+
+export const saveCompanySearch = (search: Omit<CachedCompanySearch, "savedAt">): void => {
+  write(`${COMPANY_PREFIX}${search.company.cnpj}`, { ...search, savedAt: Date.now() });
+  write(LAST_SEARCH_KEY, `/?cnpj=${search.company.cnpj}`);
+};
+
+export const readCompanySearch = (cnpj: string): CachedCompanySearch | null => {
+  const cached = read(`${COMPANY_PREFIX}${cnpj}`);
+  return isCachedCompanySearch(cached) && isFresh(cached.savedAt) ? cached : null;
 };
 
 export const saveTender = (tender: Tender): void => write(`${TENDER_PREFIX}${tender.id}`, tender);
@@ -67,8 +105,8 @@ export const readTender = (id: string): Tender | null => {
 };
 
 export const lastSearchHref = (): string => {
-  const query = read(LAST_QUERY_KEY);
-  return typeof query === "string" && query ? `/?q=${encodeURIComponent(query)}` : "/";
+  const href = read(LAST_SEARCH_KEY);
+  return typeof href === "string" && href.startsWith("/?") ? href : "/";
 };
 
 export const readGateEmail = (): string => {

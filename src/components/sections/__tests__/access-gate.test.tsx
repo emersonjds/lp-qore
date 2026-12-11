@@ -127,3 +127,52 @@ describe("AccessGate state A", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
+
+describe("AccessGate with a CNPJ", () => {
+  const company = { value: "11222333000181", name: "ACME UNIFORMES" };
+
+  it("hands the e-mail and the CNPJ to the panel signup without next", async () => {
+    const navigate = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <AccessGate
+        open
+        onOpenChange={vi.fn()}
+        appUrl="https://app.qore.com.br"
+        cnpj={company}
+        navigate={navigate}
+      />
+    );
+    const dialog = screen.getByRole("dialog", { name: "Crie sua conta para ver a lista completa" });
+    expect(dialog).toHaveTextContent("Empresa: ACME UNIFORMES");
+    expect(dialog).toHaveTextContent("Seu CNPJ vai junto para a sua conta ficar pronta.");
+    expect(dialog).not.toHaveTextContent("Edital:");
+    expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute(
+      "href",
+      "https://app.qore.com.br/signin"
+    );
+    await user.type(screen.getByLabelText("E-mail"), "ana@empresa.com.br");
+    await user.click(screen.getByRole("button", { name: "Criar conta e ver a lista" }));
+    expect(navigate).toHaveBeenCalledWith(
+      "https://app.qore.com.br/signup#email=ana%40empresa.com.br&cnpj=11222333000181"
+    );
+  });
+
+  it("posts the CNPJ with the acesso form in state B", async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 200 }));
+    const user = userEvent.setup();
+    render(<AccessGate open onOpenChange={vi.fn()} appUrl={null} cnpj={company} />);
+    expect(
+      screen.getByRole("dialog", { name: "Receba o acesso com a lista da sua empresa" })
+    ).toHaveTextContent("Deixe seu e-mail e guardamos o CNPJ para você.");
+    await user.type(screen.getByLabelText("E-mail"), "ana@empresa.com.br");
+    await user.click(screen.getByRole("button", { name: "Quero acesso e a lista" }));
+    expect(
+      await screen.findByRole("heading", { name: "Pronto, guardamos o seu CNPJ" })
+    ).toBeInTheDocument();
+    const [, init] = fetchMock.mock.calls[0] ?? [];
+    const body = new URLSearchParams(String((init as RequestInit).body));
+    expect(body.get("cnpj")).toBe("11222333000181");
+    expect(body.get("tender_id")).toBe("");
+  });
+});

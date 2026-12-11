@@ -114,7 +114,7 @@ describe("TenderPreview", () => {
 
   it("goes back to the last search", async () => {
     fetchMock.mockReturnValue(json(consulta()));
-    window.sessionStorage.setItem("qore:last-query", JSON.stringify("limpeza"));
+    window.sessionStorage.setItem("qore:last-search", JSON.stringify("/?q=limpeza"));
     render(<TenderPreview appUrl={null} />);
     const back = screen.getByRole("link", { name: "Voltar para a busca" });
     await waitFor(() => expect(back).toHaveAttribute("href", "/?q=limpeza"));

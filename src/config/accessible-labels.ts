@@ -6,5 +6,6 @@ export const accessibleLabels = {
   newTab: "abre em nova aba",
   close: "Fechar",
   searchResults: "Editais encontrados",
+  company: "Empresa consultada",
   teaserList: "Recursos com conta",
 } as const;

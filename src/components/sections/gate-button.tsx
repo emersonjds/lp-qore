@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState, type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
-import type { GateTender } from "./access-gate";
+import type { GateCompany, GateTender } from "./access-gate";
 
 const AccessGate = dynamic(() => import("./access-gate").then((module) => module.AccessGate), {
   ssr: false,
@@ -13,6 +13,7 @@ interface GateButtonProps {
   label: string;
   appUrl: string | null;
   tender?: GateTender;
+  cnpj?: GateCompany;
   variant?: ComponentProps<typeof Button>["variant"];
   size?: ComponentProps<typeof Button>["size"];
   className?: string;
@@ -23,6 +24,7 @@ export const GateButton = ({
   label,
   appUrl,
   tender,
+  cnpj,
   variant,
   size,
   className,
@@ -49,7 +51,13 @@ export const GateButton = ({
         {label}
       </Button>
       {hasOpened && (
-        <AccessGate open={isOpen} onOpenChange={setIsOpen} appUrl={appUrl} tender={tender} />
+        <AccessGate
+          open={isOpen}
+          onOpenChange={setIsOpen}
+          appUrl={appUrl}
+          tender={tender}
+          cnpj={cnpj}
+        />
       )}
     </>
   );

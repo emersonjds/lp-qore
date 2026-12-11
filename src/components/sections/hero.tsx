@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/container";
 import { heroContent } from "@/config/home-content";
+import { siteConfig } from "@/config/site";
 import { TenderSearch } from "./tender-search";
 
 export const Hero = () => (
@@ -18,7 +19,7 @@ export const Hero = () => (
       </h1>
       <p className="mt-3 text-body-lg text-muted-foreground">{heroContent.subtitle}</p>
       <div className="mt-8">
-        <TenderSearch />
+        <TenderSearch appUrl={siteConfig.appUrl} />
       </div>
     </Container>
   </section>

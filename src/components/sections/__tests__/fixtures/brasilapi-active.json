@@ -1,0 +1,38 @@
+{
+  "cnpj": "11222333000181",
+  "razao_social": "ACME UNIFORMES LTDA",
+  "nome_fantasia": "ACME UNIFORMES",
+  "situacao_cadastral": 2,
+  "descricao_situacao_cadastral": "ATIVA",
+  "porte": "EMPRESA DE PEQUENO PORTE",
+  "codigo_porte": 3,
+  "natureza_juridica": "Sociedade Empresária Limitada",
+  "capital_social": 50000,
+  "municipio": "SAO JOSE DOS CAMPOS",
+  "uf": "SP",
+  "logradouro": "RUA DAS FLORES",
+  "numero": "100",
+  "cep": "12200000",
+  "ddd_telefone_1": "1233334444",
+  "email": "contato@acme.com.br",
+  "cnae_fiscal": 4781400,
+  "cnae_fiscal_descricao": "Comércio varejista de artigos do vestuário e acessórios",
+  "cnaes_secundarios": [
+    { "codigo": 1412601, "descricao": "Confecção de peças do vestuário, exceto roupas íntimas" },
+    {
+      "codigo": 8299799,
+      "descricao": "Outras atividades de serviços prestados principalmente às empresas não especificadas anteriormente"
+    },
+    {
+      "codigo": 1340599,
+      "descricao": "Outros serviços de acabamento em fios, tecidos, artefatos têxteis e peças do vestuário"
+    }
+  ],
+  "qsa": [
+    {
+      "nome_socio": "MARIA DA SILVA",
+      "cnpj_cpf_do_socio": "***123456**",
+      "qualificacao_socio": "Sócio-Administrador"
+    }
+  ]
+}
