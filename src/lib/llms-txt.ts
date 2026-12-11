@@ -29,7 +29,10 @@ const overview = (siteUrl: string): string[] => [
   heroContent.subtitle,
   "",
   ...section("Para quem é", [`${aboutContent.title}.`, aboutContent.mission]),
-  ...section("Cobertura", [`${coverageContent.title}.`, footerContent.coverage]),
+  ...section("Cobertura", [
+    `${coverageContent.title}. ${coverageContent.subtitle}.`,
+    footerContent.coverage,
+  ]),
   ...section("Como funciona", [
     ...howItWorksContent.steps.map(
       (step, index) => `${index + 1}. ${step.title}: ${step.description}`

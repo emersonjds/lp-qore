@@ -35,10 +35,13 @@ export const CoverageMarquee = () => (
     <Container>
       <h2
         id="coverage-title"
-        className="text-center font-sans text-eyebrow text-snow-muted uppercase"
+        className="mx-auto max-w-[24ch] text-center font-display text-headline-xl-mobile text-balance text-snow md:text-headline-xl"
       >
         {coverageContent.title}
       </h2>
+      <p className="mt-3 text-center text-eyebrow text-luz-soft uppercase">
+        {coverageContent.subtitle}
+      </p>
       <div
         role="region"
         aria-label={accessibleLabels.coverageStrip}
