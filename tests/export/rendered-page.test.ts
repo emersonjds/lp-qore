@@ -272,7 +272,9 @@ describe("rendered landing page", () => {
       await page.goto(`${baseUrl}/?cnpj=11222333000181`);
       const isStateA = Boolean(process.env.NEXT_PUBLIC_APP_URL?.trim());
       await page.getByRole("button", { name: "Quero acesso e a lista" }).click({ timeout: 10_000 });
-      const dialog = page.getByRole("dialog");
+      const dialog = page.getByRole("dialog", {
+        name: "Veja a lista completa com a aderência de cada edital.",
+      });
       await dialog.getByText(longName).waitFor({ timeout: 10_000 });
       expect(await dialog.getByLabel("CNPJ", { exact: true }).inputValue()).toBe(
         "11.222.333/0001-81"
@@ -283,7 +285,7 @@ describe("rendered landing page", () => {
         await dialog.getByLabel("Senha", { exact: true }).fill("Licita#2026x");
         await dialog.getByLabel("Repetir senha", { exact: true }).fill("Licita#2026x");
         await dialog.getByRole("button", { name: "Criar conta grátis" }).click();
-        await dialog.getByText("Conta criada").waitFor({ timeout: 10_000 });
+        await page.getByRole("heading", { name: "Conta criada" }).waitFor({ timeout: 10_000 });
         expect(new URLSearchParams(posted).get("cnpj")).toBe("11222333000181");
         expect(posted).not.toContain("Licita");
       }
