@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { prefersReducedMotion } from "./motion-preferences";
 
 export const DESKTOP_SCENE_QUERY = "(min-width: 768px) and (pointer: fine)";
 const DESKTOP_DELAY_MS = 2000;
@@ -17,11 +16,12 @@ const wantsLessData = (): boolean =>
 
 // The WebGL scene never mounts during the first paint or in the middle of a scroll: desktop waits
 // 2 s, mobile the first interaction, and each interaction pushes the mount 400 ms past the last one.
+// Under reduced motion it still mounts: the scene then paints a single static frame.
 export const useDeferredScene = (): boolean => {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (ready || prefersReducedMotion() || wantsLessData()) return;
+    if (ready || wantsLessData()) return;
     const mount = () => setReady(true);
     let idleTimer = 0;
     const startTimer = window.matchMedia(DESKTOP_SCENE_QUERY).matches
