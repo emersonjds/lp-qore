@@ -55,14 +55,14 @@ const BillingToggle = () => (
     {BILLING_PERIODS.map((period) => (
       <label
         key={period}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-label-md font-semibold text-muted-foreground transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
+        className="relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-label-md font-semibold text-muted-foreground transition-colors has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
       >
         <input
           type="radio"
           name="billing"
           value={period}
           defaultChecked={period === "monthly"}
-          className="sr-only"
+          className="absolute inset-0 size-full cursor-pointer appearance-none rounded-full text-base opacity-0"
         />
         {plansContent.billing[period]}
         {period === "annual" && (
@@ -95,17 +95,20 @@ const ComparisonCell = ({ value }: { value: PlanComparisonRow["values"][Plan["id
 
 const ComparisonTable = ({ captionClassName }: { captionClassName?: string }) => (
   <div className="overflow-x-auto rounded-xl border border-border/60 bg-card">
-    <table className="w-full border-collapse text-left text-label-md md:text-body-md">
+    <table className="w-full table-fixed border-collapse text-left text-caption break-words md:table-auto md:text-body-md">
       <caption className={cn("p-4 text-left font-display text-headline-sm", captionClassName)}>
         {plansContent.comparison.caption}
       </caption>
       <thead>
         <tr className="border-b border-border/60">
-          <th scope="col" className="p-3 font-semibold text-muted-foreground md:px-5">
+          <th
+            scope="col"
+            className="w-[31%] px-2 py-3 font-semibold text-muted-foreground md:w-auto md:px-5"
+          >
             {plansContent.comparison.featureHeader}
           </th>
           {plans.map((plan) => (
-            <th key={plan.id} scope="col" className="p-3 text-center font-semibold md:px-5">
+            <th key={plan.id} scope="col" className="px-1 py-3 text-center font-semibold md:px-5">
               {plan.name}
             </th>
           ))}
@@ -114,11 +117,14 @@ const ComparisonTable = ({ captionClassName }: { captionClassName?: string }) =>
       <tbody>
         {planComparison.map((row) => (
           <tr key={row.label} className="border-b border-border/40 last:border-0">
-            <th scope="row" className="p-3 font-medium text-foreground md:px-5">
+            <th scope="row" className="px-2 py-3 font-medium text-foreground md:px-5">
               {row.label}
             </th>
             {plans.map((plan) => (
-              <td key={plan.id} className="p-3 text-center text-foreground tabular-nums md:px-5">
+              <td
+                key={plan.id}
+                className="px-1 py-3 text-center text-foreground tabular-nums md:px-5"
+              >
                 <ComparisonCell value={row.values[plan.id]} />
               </td>
             ))}
