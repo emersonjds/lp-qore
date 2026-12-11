@@ -81,15 +81,14 @@ const CompanyCard = ({ company }: { company: Company }) => {
 export const CompanyResults = ({
   company,
   stage,
-  appUrl,
   isSlow,
   listRef,
   onRetry,
   onSearchByProduct,
   onOpenTender,
 }: CompanyResultsProps) => {
-  const gateCompany = { value: company.cnpj, name: company.name };
-  const gateLabel = appUrl ? cnpjGateCopy.a.submit : cnpjGateCopy.b.submit;
+  const gateContext = { company: { cnpj: company.cnpj, name: company.name } };
+  const gateLabel = cnpjGateCopy.submit;
   const searchByProduct = (
     <Button type="button" variant="outline" onClick={onSearchByProduct}>
       {cnpjCopy.searchByProduct}
@@ -133,8 +132,7 @@ export const CompanyResults = ({
               <span aria-hidden="true" className="block h-4 w-3/4 rounded bg-border blur-[2px]" />
               <GateButton
                 label={gateLabel}
-                appUrl={appUrl}
-                cnpj={gateCompany}
+                context={gateContext}
                 size="lg"
                 cta="cnpj-locked"
                 className="h-auto min-h-12 w-full py-3 whitespace-normal"
@@ -143,7 +141,7 @@ export const CompanyResults = ({
           ) : (
             <div className="flex flex-col items-start gap-3">
               <p className="text-body-md text-muted-foreground">{cnpjCopy.resultsFooter}</p>
-              <GateButton label={gateLabel} appUrl={appUrl} cnpj={gateCompany} variant="outline" />
+              <GateButton label={gateLabel} context={gateContext} variant="outline" />
             </div>
           )}
         </>
@@ -155,8 +153,7 @@ export const CompanyResults = ({
           <p className="text-body-md text-muted-foreground">{cnpjCopy.emptyHint}</p>
           <GateButton
             label={cnpjCopy.emptyCta}
-            appUrl={appUrl}
-            cnpj={gateCompany}
+            context={gateContext}
             className="h-auto min-h-11 whitespace-normal"
           />
         </div>

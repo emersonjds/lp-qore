@@ -157,9 +157,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
 
   const tender = view.kind === "found" ? view.tender : null;
   const deadline = tender ? describeDeadline(tender.closesAt) : null;
-  const gateTender = tender
-    ? { id: tender.id, object: tender.object, agency: tender.agency }
-    : undefined;
+  const gateContext = tender ? { tenderTitle: tender.object } : undefined;
   const displayTitle = tender ? toSentenceCase(tender.object) : "";
   const showFullTitle =
     tender !== null && (displayTitle !== tender.object || tender.object.length > LONG_TITLE_LENGTH);
@@ -311,8 +309,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
               <SummaryPreview>
                 <GateButton
                   label={tenderCopy.primary}
-                  appUrl={appUrl}
-                  tender={gateTender}
+                  context={gateContext}
                   variant="outline"
                   cta="tender-summary"
                 />
@@ -339,8 +336,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
               )}
               <GateButton
                 label={tenderCopy.primary}
-                appUrl={appUrl}
-                tender={gateTender}
+                context={gateContext}
                 size="lg"
                 cta="tender-follow"
                 className="hidden w-full lg:inline-flex"
@@ -352,8 +348,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
             <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:hidden">
               <GateButton
                 label={tenderCopy.primary}
-                appUrl={appUrl}
-                tender={gateTender}
+                context={gateContext}
                 size="lg"
                 cta="tender-follow-bar"
                 className="w-full"

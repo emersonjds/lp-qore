@@ -105,15 +105,19 @@ describe("Content-Security-Policy from netlify.toml", () => {
       .getByRole("heading", { level: 1, name: "Aquisição de material de limpeza" })
       .waitFor();
     await page.getByRole("button", { name: "Acompanhar este edital" }).last().click();
-    await page.getByLabel("E-mail").fill("maria@empresa.com.br");
-    await page.getByRole("button", { name: "Quero acesso e este edital" }).click();
-    await page.getByRole("heading", { name: "Pronto, guardamos este edital" }).waitFor();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Nome", { exact: true }).fill("Maria Lima");
+    await dialog.getByLabel("E-mail", { exact: true }).fill("maria@empresa.com.br");
+    await dialog.getByLabel("Senha", { exact: true }).fill("Licita#2026x");
+    await dialog.getByLabel("Repetir senha", { exact: true }).fill("Licita#2026x");
+    await dialog.getByRole("button", { name: "Criar conta grátis" }).click();
+    await dialog.getByRole("heading", { name: "Conta criada" }).waitFor();
     const body = new URLSearchParams(posts[0]);
     expect(body.get("form-name")).toBe("acesso");
     expect(body.get("email")).toBe("maria@empresa.com.br");
-    expect(body.get("tender_id")).toBe("45749819000194-1-000047/2026");
-    expect(body.get("tender_object")).toBe("Aquisição de material de limpeza");
+    expect(body.get("origem")).toBe("edital");
     expect(body.get("bot-field")).toBe("");
+    expect(posts[0]).not.toContain("Licita");
     expect(violations).toEqual([]);
     await page.close();
   });

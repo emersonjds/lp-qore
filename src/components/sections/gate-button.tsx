@@ -2,34 +2,29 @@
 
 import dynamic from "next/dynamic";
 import { useState, type ComponentProps } from "react";
+import type { AuthContext } from "@/components/auth/auth-dialog";
 import { Button } from "@/components/ui/button";
-import type { GateCompany, GateTender } from "./access-gate";
 
-const AccessGate = dynamic(() => import("./access-gate").then((module) => module.AccessGate), {
+const loadAuthDialog = () => import("@/components/auth/auth-dialog");
+
+const AuthDialog = dynamic(() => loadAuthDialog().then((module) => module.AuthDialog), {
   ssr: false,
 });
 
 interface GateButtonProps {
   label: string;
-  appUrl: string | null;
-  tender?: GateTender;
-  cnpj?: GateCompany;
+  context?: AuthContext;
   variant?: ComponentProps<typeof Button>["variant"];
   size?: ComponentProps<typeof Button>["size"];
   className?: string;
   cta?: string;
 }
 
-export const GateButton = ({
-  label,
-  appUrl,
-  tender,
-  cnpj,
-  variant,
-  size,
-  className,
-  cta,
-}: GateButtonProps) => {
+const prefetchAuthDialog = () => {
+  void loadAuthDialog();
+};
+
+export const GateButton = ({ label, context, variant, size, className, cta }: GateButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
 
@@ -43,6 +38,8 @@ export const GateButton = ({
         data-cta={cta}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
+        onPointerEnter={prefetchAuthDialog}
+        onFocus={prefetchAuthDialog}
         onClick={() => {
           setHasOpened(true);
           setIsOpen(true);
@@ -51,13 +48,7 @@ export const GateButton = ({
         {label}
       </Button>
       {hasOpened && (
-        <AccessGate
-          open={isOpen}
-          onOpenChange={setIsOpen}
-          appUrl={appUrl}
-          tender={tender}
-          cnpj={cnpj}
-        />
+        <AuthDialog open={isOpen} onOpenChange={setIsOpen} intent="signup" context={context} />
       )}
     </>
   );

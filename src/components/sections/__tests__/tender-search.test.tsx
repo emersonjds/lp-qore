@@ -504,16 +504,7 @@ describe("TenderSearch by CNPJ", () => {
     render(<TenderSearch />);
     const user = await search(ACME);
     await user.click(await screen.findByRole("button", { name: "Quero acesso e a lista" }));
-    expect(await screen.findByRole("dialog")).toHaveTextContent("Empresa: ACME UNIFORMES");
-  });
-
-  it("uses the panel wording in state A", async () => {
-    route(() => json(active));
-    render(<TenderSearch appUrl="https://app.qore.com.br" />);
-    await search(ACME);
-    expect(
-      await screen.findByRole("button", { name: "Criar conta e ver a lista" })
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toHaveTextContent("ACME UNIFORMES");
   });
 
   it("strips the owner CPF of an MEI and offers alerts when nothing is open", async () => {
