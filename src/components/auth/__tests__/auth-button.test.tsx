@@ -18,7 +18,7 @@ describe("AuthButton", () => {
     await user.click(trigger);
     const dialog = await screen.findByRole("dialog");
     expect(screen.getByRole("tab", { name: "Criar conta", selected: true })).toBeInTheDocument();
-    expect(dialog).toHaveTextContent("profissional");
+    expect(dialog).toHaveTextContent("Plano Profissional");
     expect(window.location.href).toBe(before);
     await user.keyboard("{Escape}");
     await waitFor(() => expect(trigger).toHaveFocus());

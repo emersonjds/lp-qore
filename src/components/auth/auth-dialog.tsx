@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { authDialogCopy as copy } from "@/config/auth-dialog";
+import { plans } from "@/config/plans";
 import { siteConfig } from "@/config/site";
 import { normalizeCnpj } from "@/lib/cnpj";
 import { postNetlifyForm } from "@/lib/contact-form";
@@ -332,7 +333,9 @@ export const AuthDialog = ({
       {context.tenderTitle}
     </p>
   ) : context?.plan ? (
-    <p className="border-l-2 border-primary pl-3 text-label-md text-foreground">{context.plan}</p>
+    <p className="border-l-2 border-primary pl-3 text-label-md text-foreground">
+      {copy.planPrefix} {plans.find((plan) => plan.id === context.plan)?.name ?? context.plan}
+    </p>
   ) : null;
 
   return (

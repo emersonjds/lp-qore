@@ -1,4 +1,5 @@
 export const authDialogCopy = {
+  planPrefix: "Plano",
   benefit: "Veja a lista completa com a aderência de cada edital.",
   tabs: { signup: "Criar conta", signin: "Entrar" },
   google: "Continuar com Google",
