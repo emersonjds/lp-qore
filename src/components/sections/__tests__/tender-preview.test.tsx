@@ -1,6 +1,7 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { IntersectionObserverMock } from "@/test-utils/browser-mocks";
 import { TenderPreview } from "../tender-preview";
 
 const TENDER_ID = "45749819000194-1-000047/2026";
@@ -150,5 +151,93 @@ describe("TenderPreview", () => {
     vi.spyOn(document, "referrer", "get").mockReturnValue(`${window.location.origin}/?q=limpeza`);
     await userEvent.setup().click(back);
     expect(historyBack).toHaveBeenCalled();
+  });
+});
+
+describe("TenderPreview dates", () => {
+  it("shows publication and opening as facts and a timeline marking today", async () => {
+    fetchMock.mockReturnValue(
+      json(
+        consulta({
+          dataPublicacaoPncp: "2020-01-02T09:30:00",
+          dataAberturaProposta: "2020-01-06T08:00:00",
+        })
+      )
+    );
+    render(<TenderPreview appUrl={null} />);
+    expect(await screen.findAllByText("Publicação")).toHaveLength(2);
+    expect(screen.getByText("Abertura das propostas")).toBeInTheDocument();
+    const timeline = screen.getByRole("list", { name: "Linha do tempo do edital" });
+    expect(timeline).toHaveTextContent(
+      /Publicação.*02\/01\/2020.*Abertura.*06\/01\/2020.*Hoje.*Encerramento.*10\/01\/2099/
+    );
+  });
+
+  it("hides absent dates and the timeline when only the closing date exists", async () => {
+    fetchMock.mockReturnValue(json(consulta()));
+    render(<TenderPreview appUrl={null} />);
+    await screen.findByRole("heading", { level: 1 });
+    expect(screen.queryByText("Publicação")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("list", { name: "Linha do tempo do edital" })
+    ).not.toBeInTheDocument();
+  });
+});
+
+const searchItem = (id: string, city = "Campinas") => ({
+  numero_controle_pncp: id,
+  description: `Edital ${id}`,
+  orgao_nome: "Prefeitura",
+  municipio_nome: city,
+  data_fim_vigencia: "2099-02-01T10:00:00",
+});
+
+const routeFetch = (search: () => Promise<Response>) =>
+  fetchMock.mockImplementation((url: string) =>
+    url.includes("/api/search/") ? search() : json(consulta())
+  );
+
+const revealSimilar = async () => {
+  await screen.findByRole("heading", { level: 1 });
+  const target = document.querySelector("[data-similar-tenders]");
+  expect(target).not.toBeNull();
+  if (target) act(() => IntersectionObserverMock.trigger(target, true));
+};
+
+describe("TenderPreview similar tenders", () => {
+  it("loads up to 3 other open tenders from the same city once in view", async () => {
+    routeFetch(() =>
+      json({
+        total: 5,
+        items: [
+          searchItem(TENDER_ID),
+          searchItem("45749819000194-1-000001/2026"),
+          searchItem("45749819000194-1-000002/2026", "Sorocaba"),
+          searchItem("45749819000194-1-000003/2026"),
+          searchItem("45749819000194-1-000004/2026"),
+          searchItem("45749819000194-1-000005/2026"),
+        ],
+      })
+    );
+    render(<TenderPreview appUrl={null} />);
+    await screen.findByRole("heading", { level: 1 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await revealSimilar();
+    const heading = await screen.findByRole("heading", { level: 2, name: "Editais parecidos" });
+    const section = heading.closest("section");
+    await waitFor(() => expect(section?.querySelectorAll("[data-tender-card]")).toHaveLength(3));
+    expect(section).not.toHaveTextContent("000002/2026");
+    expect(section?.querySelector(`[data-tender-id="${TENDER_ID}"]`)).toBeNull();
+    expect(String(fetchMock.mock.calls[1]?.[0])).toContain("q=Campinas");
+  });
+
+  it("hides the section when the search fails or finds nothing else", async () => {
+    routeFetch(() => json({ total: 1, items: [searchItem(TENDER_ID)] }));
+    render(<TenderPreview appUrl={null} />);
+    await revealSimilar();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    await waitFor(() =>
+      expect(screen.queryByRole("heading", { name: "Editais parecidos" })).not.toBeInTheDocument()
+    );
   });
 });
