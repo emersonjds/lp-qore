@@ -28,6 +28,32 @@ beforeEach(() => {
 });
 
 describe("TenderPreview", () => {
+  it("normalizes an all-caps title and keeps the original one available", async () => {
+    fetchMock.mockReturnValue(json(consulta({ objetoCompra: "AQUISIÇÃO DE PNEUS PARA ME/EPP" })));
+    render(<TenderPreview appUrl={null} />);
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Aquisição de pneus para ME/EPP" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Ver título completo")).toBeInTheDocument();
+    expect(screen.getByText("AQUISIÇÃO DE PNEUS PARA ME/EPP")).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Trilha" })).toHaveTextContent(
+      "Editais/Campinas"
+    );
+    expect(screen.getByText(TENDER_ID)).toBeInTheDocument();
+  });
+
+  it("previews the locked Qore summary with generic blocks only", async () => {
+    fetchMock.mockReturnValue(json(consulta()));
+    render(<TenderPreview appUrl={null} />);
+    const summary = await screen.findByRole("heading", { level: 2, name: "Resumo da Qore" });
+    const section = summary.closest("section");
+    expect(section).not.toBeNull();
+    for (const block of ["Objeto", "Habilitação", "Riscos", "Prazos"]) {
+      expect(section).toHaveTextContent(block);
+    }
+    expect(section).not.toHaveTextContent("uniforme");
+  });
+
   it("shows the public data of the tender and offers to follow it", async () => {
     fetchMock.mockReturnValue(json(consulta()));
     render(<TenderPreview appUrl={null} />);
@@ -38,9 +64,9 @@ describe("TenderPreview", () => {
     await waitFor(() => expect(title).toHaveFocus());
     expect(document.title).toBe("Aquisição de uniforme escolar | Qore");
     expect(screen.getByText("Município de Campinas")).toBeInTheDocument();
-    expect(screen.getByText("Pregão - Eletrônico")).toBeInTheDocument();
+    expect(screen.getAllByText("Pregão - Eletrônico")).toHaveLength(2);
     expect(screen.getByText("R$ 1,2 mi")).toBeInTheDocument();
-    expect(screen.getByText(/Propostas até 10\/01/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Propostas até 10\/01/)).toHaveLength(2);
     const pncp = screen.getByRole("link", { name: /Ver no PNCP/ });
     expect(pncp).toHaveAttribute("href", "https://pncp.gov.br/app/editais/45749819000194/2026/47");
     expect(pncp).toHaveAttribute("rel", "noopener noreferrer");
