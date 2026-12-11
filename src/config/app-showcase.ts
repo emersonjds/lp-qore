@@ -1,27 +1,27 @@
 export const appShowcaseContent = {
   eyebrow: "Aplicativo",
   title: "A Qore no seu bolso",
-  description:
-    "O app para iOS e Android leva o radar de editais, os documentos e os prazos da empresa para o celular, com o mesmo acesso do painel.",
+  description: "Escaneie, assine e acompanhe prazos de onde estiver.",
+  bulletsLead: "No aplicativo:",
   features: [
     {
       id: "scan",
-      title: "Escaneie e envie em PDF",
+      title: "Escaneie documentos direto para PDF",
       text: "Fotografe a certidão: o recorte é automático e o PDF vai direto para a habilitação.",
     },
     {
       id: "sign",
-      title: "Assine declarações e propostas",
+      title: "Assinatura eletrônica com certificado em nuvem",
       text: "Com certificado digital em nuvem, confirmado por Face ID ou biometria.",
     },
     {
       id: "notify",
-      title: "Avisos de prazo e de sessão",
+      title: "Receba push de prazo e de sessão",
       text: "Notificação quando um edital combina com a empresa, quando um prazo aperta e antes da sessão pública.",
     },
     {
       id: "documents",
-      title: "Certidões e habilitação na mão",
+      title: "Veja cada certidão e quando ela vence",
       text: "Tudo o que a habilitação pede, com aviso antes de cada certidão vencer.",
     },
   ],

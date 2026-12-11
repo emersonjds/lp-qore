@@ -11,6 +11,7 @@ export const Faq = () => (
       align="center"
       eyebrow={faqContent.eyebrow}
       title={faqContent.title}
+      lead={faqContent.intro}
       className="max-w-2xl"
     />
     <div className="mx-auto flex max-w-3xl flex-col gap-3">

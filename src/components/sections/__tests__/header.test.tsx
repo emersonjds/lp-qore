@@ -18,8 +18,8 @@ describe("Header", () => {
         .map((link) => [link.textContent, link.getAttribute("href")])
     ).toEqual([
       ["Produto", "/#funcionalidades"],
+      ["Como funciona", "/#como-funciona"],
       ["Planos", "/#planos"],
-      ["Quem somos", "/#quem-somos"],
       ["FAQ", "/#faq"],
     ]);
     const trial = within(banner).getAllByRole("button", { name: "Testar grátis" });

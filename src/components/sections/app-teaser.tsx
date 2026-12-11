@@ -41,6 +41,9 @@ export const AppTeaser = () => (
           lead={appShowcaseContent.description}
           className="mb-10"
         />
+        <p className="mb-5 text-label-md font-semibold text-snow-muted">
+          {appShowcaseContent.bulletsLead}
+        </p>
         <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {appShowcaseContent.features.map((feature) => {
             const Icon = FEATURE_ICONS[feature.id];

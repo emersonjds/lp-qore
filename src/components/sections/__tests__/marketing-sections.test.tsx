@@ -8,7 +8,7 @@ import { AppTeaser } from "../app-teaser";
 import { Plans } from "../plans";
 
 const LAUNCH_CONDITION =
-  "20% nos primeiros 12 meses para contratos fechados até 30/06/2027. Depois, vale a tabela.";
+  "Lançamento: 20% de desconto por 12 meses para contratos fechados até 30/06/2027. Depois, vale a tabela.";
 
 describe("Plans", () => {
   it("lists Essencial, Profissional and Consultoria with struck list price and launch price", () => {
@@ -66,11 +66,12 @@ describe("AppTeaser", () => {
     expect(section).toHaveAttribute("aria-labelledby", "app-title");
     expect(section).toHaveClass("bg-mesh-forest");
     expect(screen.getByRole("heading", { level: 2, name: "A Qore no seu bolso" })).toBeVisible();
+    expect(screen.getByText("No aplicativo:")).toBeInTheDocument();
     [
-      "Escaneie e envie em PDF",
-      "Assine declarações e propostas",
-      "Avisos de prazo e de sessão",
-      "Certidões e habilitação na mão",
+      "Escaneie documentos direto para PDF",
+      "Assinatura eletrônica com certificado em nuvem",
+      "Receba push de prazo e de sessão",
+      "Veja cada certidão e quando ela vence",
     ].forEach((feature) => expect(screen.getByText(feature)).toBeInTheDocument());
     ["Baixe na App Store", "Disponível no Google Play"].forEach((name) =>
       expect(screen.getByRole("button", { name })).toHaveAttribute("data-cta", "app")
@@ -118,9 +119,7 @@ describe("About", () => {
       "aria-labelledby",
       "about-title"
     );
-    expect(
-      screen.getByText(/A Qore existe para que a pequena e a média empresa/)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/A Qore dá à pequena e à média empresa a clareza/)).toBeInTheDocument();
     const [values, team] = screen.getAllByRole("list");
     expect(within(values).getAllByRole("listitem")).toHaveLength(3);
     expect(

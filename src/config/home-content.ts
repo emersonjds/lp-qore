@@ -45,25 +45,25 @@ export const howItWorksContent: {
 } = {
   eyebrow: "Como funciona",
   title: "Do CNPJ à proposta em três passos",
-  description: "A decisão de participar continua com a sua equipe.",
+  description: "A Qore prepara. A decisão de disputar é da sua equipe.",
   cta: "Buscar editais agora",
   steps: [
     {
       number: "1",
-      title: "Informe o CNPJ",
+      title: "Digite o CNPJ",
       description:
-        "A Qore descobre o que a sua empresa vende e monta o seu radar. Sem formulário longo: o CNPJ é público.",
+        "A Qore descobre o que a sua empresa vende e monta o radar. Sem formulário: o CNPJ é público.",
     },
     {
       number: "2",
       title: "Receba o radar",
-      description: "Editais abertos em SP que combinam com a empresa, com a aderência de cada um.",
+      description: "Só os editais abertos que combinam com a empresa, cada um com a sua aderência.",
     },
     {
       number: "3",
       title: "Decida e responda",
       description:
-        "Leia o resumo com a página citada, confira habilitação e prazos e monte a proposta para revisar.",
+        "Leia o resumo com a página citada, confira a habilitação e revise a proposta já montada.",
     },
   ],
 };
@@ -72,7 +72,7 @@ export const endCtaContent = {
   eyebrow: "Licença de teste",
   trust: "Seus dados são usados só para liberar a licença.",
   title: "Qual edital está aberto para a sua empresa hoje?",
-  body: "Peça a licença de teste de 7 dias e veja a Qore com os dados da sua empresa.",
+  body: "7 dias com os dados da sua empresa. Sem cartão de crédito.",
   reasons: [
     "Radar montado a partir do CNPJ",
     "Resumo com a página citada",
@@ -83,8 +83,8 @@ export const endCtaContent = {
 } as const;
 
 export const footerContent = {
-  pitch: "Editais abertos de SP que combinam com a sua empresa, em um só lugar.",
-  coverage: "Cobertura: estado de São Paulo.",
+  pitch: "Os editais que combinam com a sua empresa, em um só lugar.",
+  coverage: "Começando por São Paulo.",
   disclaimer:
     "A Qore informa riscos e prazos. A decisão de habilitação é da comissão de contratação.",
 } as const;

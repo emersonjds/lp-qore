@@ -25,9 +25,9 @@ describe("Footer", () => {
       "/privacidade/"
     );
     expect(
-      screen.getByText("Editais abertos de SP que combinam com a sua empresa, em um só lugar.")
+      screen.getByText("Os editais que combinam com a sua empresa, em um só lugar.")
     ).toBeInTheDocument();
-    expect(screen.getByText("Cobertura: estado de São Paulo.")).toBeInTheDocument();
+    expect(screen.getByText("Começando por São Paulo.")).toBeInTheDocument();
     expect(screen.getByText(/© 2026 Qore/)).toBeInTheDocument();
     expect(screen.queryByText(/CNPJ/)).not.toBeInTheDocument();
     expect(screen.queryByText("Falar com a gente")).not.toBeInTheDocument();

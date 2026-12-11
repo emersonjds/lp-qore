@@ -2,11 +2,11 @@ import type { MarketStat } from "@/types";
 
 export const marketContent = {
   eyebrow: "Mercado",
-  title: "As compras públicas do país são divulgadas em um só portal",
+  title: "O governo compra mais de R$ 1 tri por ano. Tudo fica no PNCP.",
   description:
-    "Desde 30/12/2023, com a revogação da Lei 8.666/93, a Lei 14.133/2021 é o único regime de licitações e o PNCP é o canal oficial de divulgação. A Qore lê essa base para você.",
-  closing: "Os números são nacionais. A Qore cobre os editais do estado de São Paulo.",
-  cta: "Ver editais abertos em SP",
+    "Desde 30/12/2023, a Lei 14.133/2021 é o único regime de licitações e o PNCP é o canal oficial. A Qore lê essa base para você.",
+  closing: "Os números são do país inteiro. A Qore começa por São Paulo e cresce daqui.",
+  cta: "Ver editais abertos",
 } as const;
 
 export const marketStats: readonly MarketStat[] = [

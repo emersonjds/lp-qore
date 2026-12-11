@@ -3,7 +3,8 @@ import type { FAQItem } from "@/types";
 export const faqContent = {
   eyebrow: "Dúvidas",
   title: "Perguntas frequentes",
-  contactPrompt: "Não achou sua dúvida?",
+  intro: "O básico sobre PNCP, edital, cobertura e preço.",
+  contactPrompt: "Ficou com dúvida?",
   contactLabel: "Fale com nosso time",
 } as const;
 
@@ -34,9 +35,9 @@ export const faqItems: readonly FAQItem[] = [
       "É a Classificação Nacional de Atividades Econômicas, o código que diz o que a empresa faz. Ele aparece no cartão CNPJ da Receita Federal. A Qore usa os CNAEs da sua empresa para montar o radar de editais.",
   },
   {
-    question: "Por que só São Paulo?",
+    question: "Onde a Qore funciona hoje?",
     answer:
-      "A Qore cobre o estado de São Paulo. Preferimos cobrir bem uma região a cobrir várias pela metade.",
+      "Começamos pelo estado de São Paulo, com os 645 municípios. Cada região entra quando a cobertura estiver no mesmo nível.",
   },
   {
     question: "Buscar editais é grátis?",

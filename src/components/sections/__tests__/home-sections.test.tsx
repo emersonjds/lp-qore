@@ -76,13 +76,13 @@ describe("HowItWorks", () => {
     );
     const steps = within(screen.getByRole("list")).getAllByRole("heading", { level: 3 });
     expect(steps.map((step) => step.textContent)).toEqual([
-      "Passo 1: Informe o CNPJ",
+      "Passo 1: Digite o CNPJ",
       "Passo 2: Receba o radar",
       "Passo 3: Decida e responda",
     ]);
     expect(
       screen.getByText(
-        "A Qore descobre o que a sua empresa vende e monta o seu radar. Sem formulário longo: o CNPJ é público."
+        "A Qore descobre o que a sua empresa vende e monta o radar. Sem formulário: o CNPJ é público."
       )
     ).toBeInTheDocument();
   });
@@ -110,7 +110,9 @@ describe("Faq", () => {
     expect(items).toHaveLength(15);
     expect(items[0]).toHaveAttribute("open");
     expect([...items].slice(1).some((item) => item.hasAttribute("open"))).toBe(false);
-    expect(screen.getByText("Por que só São Paulo?")).toBeInTheDocument();
+    expect(screen.getByText("O básico sobre PNCP, edital, cobertura e preço.")).toBeInTheDocument();
+    expect(screen.getByText("Onde a Qore funciona hoje?")).toBeInTheDocument();
+    expect(screen.getByText("Ficou com dúvida?", { exact: false })).toBeInTheDocument();
     expect(screen.getByText("Quanto custa a Qore?")).toBeInTheDocument();
     expect(screen.getByText("Existe aplicativo para celular?")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Fale com nosso time" })).toHaveAttribute(

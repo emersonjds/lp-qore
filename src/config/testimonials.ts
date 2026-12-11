@@ -3,7 +3,8 @@ import type { Testimonial } from "@/types";
 export const testimonialsContent = {
   id: "depoimentos",
   eyebrow: "Depoimentos",
-  title: "Quem vende para o governo em SP já sente a diferença",
+  title: "Quem vende para o governo está disputando mais",
+  intro: "Menos tempo lendo edital. Mais tempo montando proposta.",
   disclosure: "Depoimentos ilustrativos",
   tenurePrefix: "Cliente da Qore há",
   labels: {

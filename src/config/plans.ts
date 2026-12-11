@@ -4,17 +4,17 @@ export const LAUNCH_DISCOUNT = 0.2;
 
 export const plansContent = {
   eyebrow: "Planos",
-  title: "Um plano para cada forma de disputar",
-  lead: "Comece com 7 dias grátis. Sem cartão de crédito.",
+  title: "Escolha como a sua empresa disputa",
+  lead: "7 dias grátis, sem cartão de crédito.",
   launchCondition:
-    "20% nos primeiros 12 meses para contratos fechados até 30/06/2027. Depois, vale a tabela.",
+    "Lançamento: 20% de desconto por 12 meses para contratos fechados até 30/06/2027. Depois, vale a tabela.",
   discountBadge: "-20%",
   units: { month: "/mês", cnpj: "por CNPJ" },
   labels: {
     listPrice: "Preço de tabela:",
     launchPrice: "Preço de lançamento:",
   },
-  contactPrompt: "Empresa grande ou com necessidades próprias?",
+  contactPrompt: "Empresa grande ou com regras próprias?",
   contactLabel: "Fale com nosso time",
 } as const;
 
@@ -22,7 +22,7 @@ export const plans: readonly Plan[] = [
   {
     id: "essencial",
     name: "Essencial",
-    audience: "Para quem disputa as próprias licitações",
+    audience: "Para quem disputa por conta própria",
     listPrice: 199,
     unit: "month",
     cta: "Testar o Essencial",

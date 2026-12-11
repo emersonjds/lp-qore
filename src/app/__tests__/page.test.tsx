@@ -40,7 +40,7 @@ describe("HomePage", () => {
     const { container } = render(<HomePage />);
     const jsonLd = container.querySelector('script[type="application/ld+json"]')?.textContent;
     const graph: unknown = JSON.parse(jsonLd ?? "{}");
-    expect(JSON.stringify(graph)).toContain("Por que só São Paulo?");
+    expect(JSON.stringify(graph)).toContain("Onde a Qore funciona hoje?");
     expect(jsonLd?.match(/"@type":"Question"/g)).toHaveLength(15);
     expect(JSON.stringify(graph)).toContain("O que é pregão?");
     expect(jsonLd?.match(/"@type":"Offer"/g)).toHaveLength(3);

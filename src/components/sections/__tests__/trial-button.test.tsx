@@ -13,8 +13,8 @@ describe("TrialButton", () => {
     const trigger = screen.getByRole("button", { name: "Fale com nosso time" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     await user.click(trigger);
-    const dialog = await screen.findByRole("dialog", { name: "Testar 7 dias grátis" });
-    expect(dialog).toHaveTextContent("Nosso time libera o seu acesso de 7 dias");
+    const dialog = await screen.findByRole("dialog", { name: "Teste a Qore por 7 dias" });
+    expect(dialog).toHaveTextContent("Nosso time libera o acesso em horário comercial");
     await waitFor(() => expect(screen.getByLabelText(/^Nome/)).toHaveFocus());
     expect(window.location.href).toBe(before);
   });

@@ -36,8 +36,8 @@ export const trialFormCopy = {
     back: "Voltar para a busca",
   },
   dialog: {
-    title: "Testar 7 dias grátis",
+    title: "Teste a Qore por 7 dias",
     description:
-      "Conte o porte da empresa e quantas licitações disputa por mês. Nosso time libera o seu acesso de 7 dias em horário comercial.",
+      "Informe o porte da empresa e quantas licitações disputa por mês. Nosso time libera o acesso em horário comercial.",
   },
 } as const;

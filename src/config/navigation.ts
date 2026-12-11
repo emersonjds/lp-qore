@@ -8,8 +8,8 @@ export const CONTACT_LABEL = "Fale com nosso time";
 
 export const headerNav: readonly NavLink[] = [
   { label: "Produto", href: "/#funcionalidades" },
+  { label: "Como funciona", href: "/#como-funciona" },
   { label: "Planos", href: "/#planos" },
-  { label: "Quem somos", href: "/#quem-somos" },
   { label: "FAQ", href: "/#faq" },
 ];
 

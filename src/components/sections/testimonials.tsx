@@ -58,6 +58,7 @@ export const Testimonials = () => (
       align="center"
       eyebrow={testimonialsContent.eyebrow}
       title={testimonialsContent.title}
+      lead={testimonialsContent.intro}
     />
     <Reveal>
       <ul

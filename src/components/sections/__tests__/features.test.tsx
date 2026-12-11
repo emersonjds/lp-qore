@@ -17,7 +17,7 @@ describe("Features", () => {
   it("tells the product story in six steps with short labels, each with its own screen", () => {
     const { steps, pinnedScreens } = renderStory();
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Uma tela para cada etapa da licitação"
+      "Do edital à proposta, sem planilha no meio"
     );
     expect(steps).toHaveLength(6);
     expect(pinnedScreens).toHaveLength(6);

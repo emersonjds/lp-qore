@@ -17,7 +17,7 @@ describe("MarketData", () => {
     const { container } = render(<MarketData />);
     expect(container.querySelector("section#mercado")).toHaveAttribute("data-tone", "dark");
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "As compras públicas do país são divulgadas em um só portal"
+      "O governo compra mais de R$ 1 tri por ano. Tudo fica no PNCP."
     );
     const values = [...container.querySelectorAll("figure [data-stat-value]")];
     expect(values).toHaveLength(4);
@@ -49,9 +49,11 @@ describe("MarketData", () => {
   it("closes with the SP scope and a link to the search", () => {
     render(<MarketData />);
     expect(
-      screen.getByText("Os números são nacionais. A Qore cobre os editais do estado de São Paulo.")
+      screen.getByText(
+        "Os números são do país inteiro. A Qore começa por São Paulo e cresce daqui."
+      )
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Ver editais abertos em SP" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ver editais abertos" })).toHaveAttribute(
       "href",
       "#busca"
     );

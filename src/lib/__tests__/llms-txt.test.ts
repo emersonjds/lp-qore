@@ -17,9 +17,9 @@ describe("buildLlmsTxt", () => {
 
   it("says who it is for, the SP-only coverage, how it works and the free trial", () => {
     expect(summary).toContain("## Para quem é");
-    expect(summary).toContain("quem vende ao governo");
-    expect(summary).toContain("Cobertura: estado de São Paulo.");
-    expect(summary).toContain("1. Informe o CNPJ:");
+    expect(summary).toContain("Licitar não precisa ser um departamento inteiro");
+    expect(summary).toContain("Começando por São Paulo.");
+    expect(summary).toContain("1. Digite o CNPJ:");
     expect(summary).toContain("7 dias grátis, sem cartão de crédito");
   });
 
@@ -49,7 +49,7 @@ describe("buildLlmsFullTxt", () => {
 
   it("describes the features", () => {
     expect(full).toContain("## Funcionalidades");
-    expect(full).toContain("- Os editais certos chegam até você:");
+    expect(full).toContain("- Veja o edital antes de o concorrente abrir o e-mail:");
   });
 });
 

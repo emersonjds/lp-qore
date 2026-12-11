@@ -20,6 +20,9 @@ describe("Testimonials", () => {
       "aria-labelledby",
       "testimonials-title"
     );
+    expect(
+      screen.getByText("Menos tempo lendo edital. Mais tempo montando proposta.")
+    ).toBeInTheDocument();
     const list = screen.getByRole("list", { name: "Depoimentos de clientes" });
     const cards = within(list).getAllByRole("listitem");
     expect(cards).toHaveLength(6);
