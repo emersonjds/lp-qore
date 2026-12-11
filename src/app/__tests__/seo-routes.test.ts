@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET as getLlmsFullTxt } from "../llms-full.txt/route";
 import { GET as getLlmsTxt } from "../llms.txt/route";
 import robots from "../robots";
@@ -36,12 +36,23 @@ describe("sitemap", () => {
 });
 
 describe("robots", () => {
-  it("names every search and AI crawler, keeps the catch-all and points to the sitemap", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("names every search and AI crawler, keeps the catch-all and points to the sitemap once launched", () => {
+    vi.stubEnv("QORE_LAUNCH", "true");
     expect(robots()).toEqual({
       rules: [
         { userAgent: SEARCH_AND_AI_CRAWLERS, allow: "/" },
         { userAgent: "*", allow: "/" },
       ],
+      sitemap: "https://qore.com.br/sitemap.xml",
+    });
+  });
+
+  it("disallows every crawler while the site is not launched", () => {
+    vi.stubEnv("QORE_LAUNCH", "");
+    expect(robots()).toEqual({
+      rules: [{ userAgent: "*", disallow: "/" }],
       sitemap: "https://qore.com.br/sitemap.xml",
     });
   });

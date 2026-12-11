@@ -1,4 +1,5 @@
 import { isLegalIdentityComplete } from "../lib/legal";
+import { isLaunched } from "../lib/site-metadata";
 import type { LegalIdentity, PlaceholderBlock } from "../types";
 import { team } from "./about";
 import { legalIdentity } from "./legal-identity";
@@ -29,7 +30,7 @@ export const assertPlaceholderPolicy = (
   env: Environment = process.env,
   legal: LegalIdentity = legalIdentity
 ): void => {
-  if (!isProductionDeploy(env)) return;
+  if (!isProductionDeploy(env) || !isLaunched(env)) return;
   if (arePlaceholdersEnabled(env))
     throw new Error("NEXT_PUBLIC_SHOW_PLACEHOLDERS=true is not allowed on a production deploy");
   if (!isLegalIdentityComplete(legal))

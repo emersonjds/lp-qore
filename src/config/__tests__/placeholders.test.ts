@@ -34,7 +34,7 @@ describe("assertPlaceholderPolicy", () => {
   it("fails a production deploy that shows placeholders", () => {
     expect(() =>
       assertPlaceholderPolicy(
-        { NEXT_PUBLIC_SHOW_PLACEHOLDERS: "true", CONTEXT: "production" },
+        { NEXT_PUBLIC_SHOW_PLACEHOLDERS: "true", CONTEXT: "production", QORE_LAUNCH: "true" },
         completeLegal
       )
     ).toThrow("NEXT_PUBLIC_SHOW_PLACEHOLDERS=true is not allowed on a production deploy");
@@ -47,6 +47,7 @@ describe("assertPlaceholderPolicy", () => {
           NEXT_PUBLIC_SHOW_PLACEHOLDERS: "true",
           NODE_ENV: "production",
           NEXT_PUBLIC_SITE_URL: "https://qore.com.br/",
+          QORE_LAUNCH: "true",
         },
         completeLegal
       )
@@ -63,10 +64,21 @@ describe("assertPlaceholderPolicy", () => {
   });
 
   it("fails a production deploy while the legal identity is empty", () => {
-    expect(() => assertPlaceholderPolicy({ CONTEXT: "production" }, emptyLegal)).toThrow(
-      "siteConfig.legal must be filled before a production deploy"
-    );
-    expect(() => assertPlaceholderPolicy({ CONTEXT: "branch-deploy" }, emptyLegal)).not.toThrow();
+    expect(() =>
+      assertPlaceholderPolicy({ CONTEXT: "production", QORE_LAUNCH: "true" }, emptyLegal)
+    ).toThrow("siteConfig.legal must be filled before a production deploy");
+    expect(() =>
+      assertPlaceholderPolicy({ CONTEXT: "branch-deploy", QORE_LAUNCH: "true" }, emptyLegal)
+    ).not.toThrow();
+  });
+
+  it("skips both guards while the site is not launched", () => {
+    expect(() =>
+      assertPlaceholderPolicy(
+        { NEXT_PUBLIC_SHOW_PLACEHOLDERS: "true", CONTEXT: "production" },
+        emptyLegal
+      )
+    ).not.toThrow();
   });
 });
 
@@ -125,6 +137,7 @@ describe("next.config", () => {
   it("fails the build before emitting when placeholders reach production", async () => {
     vi.stubEnv("NEXT_PUBLIC_SHOW_PLACEHOLDERS", "true");
     vi.stubEnv("CONTEXT", "production");
+    vi.stubEnv("QORE_LAUNCH", "true");
     vi.resetModules();
     await expect(import("../../../next.config")).rejects.toThrow(/NEXT_PUBLIC_SHOW_PLACEHOLDERS/);
   });
