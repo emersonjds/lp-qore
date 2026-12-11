@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { placeholderCopy } from "@/config/placeholders";
 import { plans } from "@/config/plans";
 import { FORBIDDEN_TERMS } from "../../../../tests/forbidden-terms";
 import { About } from "../about";
@@ -38,7 +39,7 @@ describe("Plans", () => {
 
   it("uses no forbidden term", () => {
     const { container } = render(<Plans items={plans.items} />);
-    FORBIDDEN_TERMS.forEach((term) =>
+    FORBIDDEN_TERMS.filter((term) => term !== placeholderCopy.badgePrefix).forEach((term) =>
       expect(container.textContent?.toLowerCase()).not.toContain(term.toLowerCase())
     );
   });

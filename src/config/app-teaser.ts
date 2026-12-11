@@ -11,7 +11,6 @@ export const appTeaserContent = {
   ],
   badges: { appStore: "Em breve na App Store", googlePlay: "Em breve no Google Play" },
   mockup: {
-    tag: "Exemplo ilustrativo",
     notification: "Prazo amanhã: sessão do Pregão 12/2026, 10h",
     checklistTitle: "Habilitação",
     checklist: ["Certidão federal", "Certidão do FGTS", "Balanço patrimonial"],

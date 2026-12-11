@@ -5,8 +5,12 @@ import { describe, expect, it } from "vitest";
 import { FORBIDDEN_TERMS } from "../forbidden-terms";
 
 const SOURCE_DIRECTORY = join(process.cwd(), "src");
-const PLACEHOLDER_ONLY_FILE =
-  /\/(testimonials|testimonials-carousel)\.(ts|tsx)$|\/__tests__\/testimonials\.test\.tsx$/;
+const ALLOWED_IN: Readonly<Record<string, RegExp>> = {
+  depoimento:
+    /\/(testimonials|testimonials-carousel)\.(ts|tsx)$|\/__tests__\/testimonials\.test\.tsx$/,
+  "Exemplo:":
+    /\/config\/(placeholders|plans|about|testimonials)\.ts$|\/__tests__\/(page|marketing-sections|testimonials|placeholder-scan)\.test\.tsx?$/,
+};
 
 const listSourceFiles = (): string[] =>
   readdirSync(SOURCE_DIRECTORY, { recursive: true, withFileTypes: true })
@@ -18,7 +22,7 @@ describe("source content", () => {
     const offenders = listSourceFiles().filter(
       (file) =>
         readFileSync(file, "utf8").toLowerCase().includes(term.toLowerCase()) &&
-        !(term === "depoimento" && PLACEHOLDER_ONLY_FILE.test(file))
+        !ALLOWED_IN[term]?.test(file)
     );
     expect(offenders).toEqual([]);
   });

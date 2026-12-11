@@ -9,7 +9,7 @@ export const featuresContent = {
 export const featureTabs: readonly FeatureTab[] = [
   {
     id: "radar",
-    label: "Radar de editais",
+    label: "Radar",
     title: "Os editais certos chegam até você",
     description:
       "Editais abertos em SP que combinam com o CNPJ da sua empresa, ordenados por aderência.",
@@ -22,7 +22,7 @@ export const featureTabs: readonly FeatureTab[] = [
   },
   {
     id: "resumo",
-    label: "Resumo do edital",
+    label: "Resumo",
     title: "O edital resumido, com a página citada",
     description:
       "Objeto, habilitação, prazos e riscos em poucos blocos. Cada ponto aponta a página do edital.",
@@ -34,7 +34,7 @@ export const featureTabs: readonly FeatureTab[] = [
   },
   {
     id: "checklist",
-    label: "Checklist de habilitação",
+    label: "Checklist",
     title: "O que o edital pede, ao lado do que você tem",
     description:
       "Lista de documentos de habilitação com o que está em dia, o que vence e o que falta.",
@@ -46,7 +46,7 @@ export const featureTabs: readonly FeatureTab[] = [
   },
   {
     id: "prazos",
-    label: "Prazos e certidões",
+    label: "Prazos",
     title: "Prazos e certidões sem susto",
     description: "Sessão, esclarecimento e vencimento de certidão no mesmo calendário.",
     bullets: [

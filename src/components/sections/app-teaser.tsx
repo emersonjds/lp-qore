@@ -19,9 +19,6 @@ const PhoneMockup = () => (
   >
     <div aria-hidden="true" className="mx-auto mb-4 h-5 w-24 rounded-full bg-foreground" />
     <div aria-hidden="true" className="flex flex-col gap-3">
-      <span className="self-start rounded-full bg-card px-2 py-0.5 text-[12px] text-muted-foreground">
-        {mockup.tag}
-      </span>
       <div
         data-notify-card
         className="flex items-start gap-2 rounded-lg bg-card p-3 text-caption text-foreground shadow-sm"

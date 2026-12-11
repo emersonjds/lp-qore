@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { findPlaceholderLeaks } from "../placeholder-scan";
 
-const cleanHtml = '<main><h2 id="mercado-title">Mercado</h2><p>Exemplo ilustrativo</p></main>';
+const cleanHtml = '<main><h2 id="mercado-title">Mercado</h2><p>Radar de editais</p></main>';
 
 describe("findPlaceholderLeaks", () => {
   it("passes a page without example content", () => {

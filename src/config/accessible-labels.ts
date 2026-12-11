@@ -11,6 +11,5 @@ export const accessibleLabels = {
   company: "Empresa consultada",
   teaserList: "Recursos com conta",
   coverageStrip: "Municípios de SP com editais no PNCP",
-  featureTabs: "Telas da Qore",
   phoneMockup: "Ilustração do aplicativo da Qore em um celular",
 } as const;

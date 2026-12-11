@@ -39,7 +39,7 @@ describe("Hero", () => {
     expect(stack).toHaveClass("hidden", "lg:block");
     expect(stack?.querySelectorAll("li")).toHaveLength(3);
     expect(container.querySelector("section#busca-editais section#cobertura")).not.toBeNull();
-    expect(container.textContent).not.toMatch(/Exemplo ilustrativo|chance/i);
+    expect(container.textContent).not.toMatch(/exemplo|chance/i);
   });
 });
 

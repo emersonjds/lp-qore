@@ -159,13 +159,6 @@
   --animate-lift: lift var(--duration-lift) var(--ease-out-expo) both;
   --animate-marquee: marquee 60s linear infinite;
   --animate-ping-soft: ping-soft 2.4s var(--ease-out-expo) infinite;
-  --animate-tab-progress: tab-progress 5s linear;
-
-  @keyframes tab-progress {
-    from {
-      transform: scaleX(0);
-    }
-  }
 
   @keyframes lift {
     from {
