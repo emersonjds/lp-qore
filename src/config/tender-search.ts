@@ -126,6 +126,10 @@ export const resultsCopy = {
   pncpPortal: "Ver no portal do PNCP",
   pncpPortalUrl: "https://pncp.gov.br/app/editais",
   offline: "Você está sem conexão. Confira a internet e tente de novo.",
+  panelTitle: "Resultado da busca",
+  newSearch: "Nova busca",
+  reopen: (count: number | null): string =>
+    count === null ? "Ver resultados" : `Ver resultados (${count})`,
 } as const;
 
 export const cardCopy = {

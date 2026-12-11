@@ -8,6 +8,7 @@ export const accessibleLabels = {
   newTab: "abre em nova aba",
   close: "Fechar",
   searchResults: "Editais encontrados",
+  closeResults: "Fechar resultados",
   company: "Empresa consultada",
   teaserList: "Recursos com conta",
   coverageStrip: "Municípios de SP com editais no PNCP",
