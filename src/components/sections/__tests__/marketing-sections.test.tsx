@@ -46,20 +46,54 @@ describe("Plans", () => {
 });
 
 describe("AppTeaser", () => {
-  it("shows inert store badges on the forest band and never promises a download", () => {
+  it("presents the app as available, with store badges that open the trial dialog", () => {
     const { container } = render(<AppTeaser />);
     const section = container.querySelector("section#app");
     expect(section).toHaveAttribute("aria-labelledby", "app-title");
     expect(section).toHaveClass("bg-mesh-forest");
-    ["App Store, em breve", "Google Play, em breve"].forEach((name) => {
-      const badge = screen.getByRole("img", { name });
-      expect(badge.closest("a, button")).toBeNull();
-    });
-    expect(container.textContent).not.toMatch(/baixe|disponível|já está|exemplo/i);
+    expect(screen.getByRole("heading", { level: 2, name: "A Qore no seu bolso" })).toBeVisible();
+    [
+      "Escaneie e envie em PDF",
+      "Assine declarações e propostas",
+      "Avisos de prazo e de sessão",
+      "Certidões e habilitação na mão",
+    ].forEach((feature) => expect(screen.getByText(feature)).toBeInTheDocument());
+    ["Baixe na App Store", "Disponível no Google Play"].forEach((name) =>
+      expect(screen.getByRole("button", { name })).toHaveAttribute("data-cta", "app")
+    );
+    expect(container.textContent).not.toMatch(/em breve|a caminho|enquanto ele|exemplo|fictício/i);
+  });
+
+  it("rotates four app screens with realistic content inside the phone", () => {
+    const { container } = render(<AppTeaser />);
+    expect(screen.getByRole("group", { name: "Telas do aplicativo da Qore" })).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: "Ilustração do aplicativo da Qore em um celular" })
-    ).toBeInTheDocument();
-    expect(screen.getByText("O que vem:")).toBeInTheDocument();
+      [...container.querySelectorAll('[aria-roledescription="slide"]')].map((slide) =>
+        slide.getAttribute("aria-label")
+      )
+    ).toEqual([
+      "Tela 1 de 4: Radar de editais",
+      "Tela 2 de 4: Scanner de documentos",
+      "Tela 3 de 4: Assinatura eletrônica",
+      "Tela 4 de 4: Prazos e sessão",
+    ]);
+    [
+      "3 editais novos combinam com sua empresa",
+      "Recorte automático",
+      "Salvo como PDF e anexado à habilitação do Pregão 45/2026",
+      "Declaração de inexistência de fatos impeditivos",
+      "Confirmado com Face ID",
+      "Sessão pública começa em 30 min",
+      "Vence em 5 dias",
+      "Renovar",
+    ].forEach((text) => expect(container.textContent).toContain(text));
+  });
+
+  it("uses no forbidden term", () => {
+    const { container } = render(<AppTeaser />);
+    FORBIDDEN_TERMS.forEach((term) =>
+      expect(container.textContent?.toLowerCase()).not.toContain(term.toLowerCase())
+    );
   });
 });
 

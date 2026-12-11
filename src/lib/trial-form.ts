@@ -5,7 +5,7 @@ import { isValidEmail, postNetlifyForm } from "./contact-form";
 import { isValidBrazilianPhone } from "./phone";
 import { toSpreadsheetSafe } from "./spreadsheet-safe";
 
-export type TrialSource = "header" | "hero" | "plan" | "about" | "faq" | "end" | "footer";
+export type TrialSource = "header" | "hero" | "plan" | "about" | "faq" | "end" | "footer" | "app";
 export type TrialPlan = PlanId | "nao-informado";
 
 export interface TrialContext {

@@ -11,7 +11,4 @@ export const accessibleLabels = {
   company: "Empresa consultada",
   teaserList: "Recursos com conta",
   coverageStrip: "Municípios de SP com editais no PNCP",
-  appStoreBadge: "App Store, em breve",
-  googlePlayBadge: "Google Play, em breve",
-  phoneMockup: "Ilustração do aplicativo da Qore em um celular",
 } as const;
