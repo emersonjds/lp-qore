@@ -23,6 +23,8 @@ uniform vec2 uPointer;
 uniform float uPixelRatio;
 uniform float uScroll;
 uniform float uTime;
+uniform mediump float uLight;
+varying float vShade;
 varying float vCore;
 varying float vPulse;
 varying float vMatch;
@@ -39,10 +41,12 @@ void main() {
   float age = uTime - aPulseStart;
   vPulse = age >= 0.0 && age < ${PULSE_S.toFixed(1)} ? age / ${PULSE_S.toFixed(1)} : -1.0;
   float afterglow = age >= 0.0 && age < ${AFTERGLOW_S.toFixed(1)} ? 1.0 - age / ${AFTERGLOW_S.toFixed(1)} : 0.0;
+  vec2 region = floor(aPosition * vec2(7.0, 5.0));
+  vShade = fract(sin(dot(region, vec2(12.9898, 78.233))) * 43758.5453) * 0.75 + aSeed * 0.25;
   vMatch = aMatch;
   vLit = max(aMatch, afterglow);
   vAlpha = mix(1.0, 0.2, uScroll * (1.0 - vLit));
-  float core = (2.4 + aSeed * 1.6) * uPixelRatio * (1.0 + 0.5 * vLit);
+  float core = (2.4 + aSeed * 1.6) * uPixelRatio * (1.0 + 0.5 * vLit) * (1.0 + 0.35 * uLight);
   float size = vPulse >= 0.0 ? ${RIPPLE_PX.toFixed(1)} * uPixelRatio : vLit > 0.0 ? core * 4.0 : core;
   vCore = core / size;
   gl_PointSize = size;
@@ -51,6 +55,8 @@ void main() {
 
 const FRAGMENT_SHADER = `
 precision mediump float;
+uniform float uLight;
+varying float vShade;
 varying float vCore;
 varying float vPulse;
 varying float vMatch;
@@ -62,17 +68,24 @@ void main() {
   float coreRadius = vCore * 0.5;
   float core = 1.0 - smoothstep(coreRadius * 0.5, coreRadius, distanceToCenter);
   vec3 litColor = mix(vec3(0.2, 0.83, 0.6), vec3(0.75, 0.95, 0.39), vMatch);
-  vec3 color = mix(vec3(0.91, 0.94, 0.98) * 0.6, litColor, vLit) * core;
-  float alpha = core * mix(0.6, 1.0, vLit);
+  vec3 baseColor = vec3(0.91, 0.94, 0.98) * 0.6;
+  float baseAlpha = 0.6;
+  if (uLight > 0.5) {
+    litColor = mix(vec3(0.02, 0.37, 0.27), vec3(0.3, 0.49, 0.06), vMatch);
+    baseColor = mix(vec3(0.43, 0.91, 0.72), vec3(0.02, 0.47, 0.34), vShade);
+    baseAlpha = 0.9;
+  }
+  vec3 color = mix(baseColor, litColor, vLit) * core;
+  float alpha = core * mix(baseAlpha, 1.0, vLit);
   float halo = distanceToCenter / max(coreRadius * 2.4, 0.001);
-  float glow = vLit * exp(-halo * halo) * (1.0 - smoothstep(0.38, 0.5, distanceToCenter)) * 0.6;
+  float glow = vLit * exp(-halo * halo) * (1.0 - smoothstep(0.38, 0.5, distanceToCenter)) * mix(0.6, 0.3, uLight);
   color += litColor * glow;
   alpha += glow;
   if (vPulse >= 0.0) {
     float ringRadius = mix(coreRadius, 0.47, vPulse);
     float fade = (1.0 - vPulse) * (1.0 - vPulse);
     float ring = (1.0 - smoothstep(0.0, 0.05, abs(distanceToCenter - ringRadius))) * fade;
-    color += vec3(0.43, 0.91, 0.72) * ring;
+    color += (uLight > 0.5 ? vec3(0.02, 0.59, 0.41) : vec3(0.43, 0.91, 0.72)) * ring;
     alpha += ring;
   }
   gl_FragColor = vec4(color * vAlpha, min(alpha, 1.0) * vAlpha);
@@ -161,7 +174,9 @@ export const SpConstellationScene = () => {
       pixelRatio: uniform("uPixelRatio"),
       scroll: uniform("uScroll"),
       time: uniform("uTime"),
+      light: uniform("uLight"),
     };
+    const hero = container.closest("[data-search-variant]");
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     gl.clearColor(0, 0, 0, 0);
@@ -215,6 +230,9 @@ export const SpConstellationScene = () => {
       gl.uniform2f(uniforms.pointer, pointer.x, pointer.y);
       gl.uniform1f(uniforms.scroll, Math.min(window.scrollY / window.innerHeight, 1));
       gl.uniform1f(uniforms.time, time);
+      const isLight = hero?.getAttribute("data-search-variant") === "b";
+      gl.uniform1f(uniforms.light, isLight ? 1 : 0);
+      gl.blendFunc(gl.ONE, isLight ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, count);
     };

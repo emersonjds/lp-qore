@@ -284,7 +284,7 @@ export const jobOpenings: readonly JobOpening[] = [
   },
   {
     slug: "engenheiro-dados-ingestao-pncp",
-    title: "Engenheiro(a) de Dados (ingestão PNCP)",
+    title: "Engenheiro(a) de Dados",
     area: "dados-ia",
     level: "Pleno/Sênior",
     model: "remoto",

@@ -40,7 +40,7 @@ export const plans: readonly Plan[] = [
     id: "essencial",
     name: "Essencial",
     audience: "Para quem disputa por conta própria",
-    listPrice: 149,
+    listPrice: 197,
     unit: "month",
     cta: "Testar o Essencial",
     features: [
@@ -54,7 +54,7 @@ export const plans: readonly Plan[] = [
     id: "profissional",
     name: "Profissional",
     audience: "Para equipes que disputam toda semana",
-    listPrice: 349,
+    listPrice: 497,
     unit: "month",
     cta: "Testar o Profissional",
     badge: "Mais escolhido",
@@ -70,7 +70,7 @@ export const plans: readonly Plan[] = [
     id: "consultoria",
     name: "Consultoria",
     audience: "Para consultores com várias empresas",
-    listPrice: 99,
+    listPrice: 149,
     unit: "cnpj",
     cta: "Testar a Consultoria",
     features: [

@@ -6,6 +6,13 @@ import { revealStyle } from "@/lib/stagger-style";
 
 const VALUE_ICONS = [Eye, FileCheck, Scale] as const;
 
+const initialsOf = (name: string) => {
+  const words = name.split(" ");
+  const first = words[0] ?? "";
+  const last = words.length > 1 ? (words.at(-1) ?? "") : "";
+  return `${first.charAt(0)}${last.charAt(0)}`;
+};
+
 export const About = () => (
   <SectionWrapper
     id="quem-somos"
@@ -54,14 +61,13 @@ export const About = () => (
             style={revealStyle(index)}
             className="reveal flex flex-col rounded-xl border border-border/60 bg-card p-4 shadow-sm md:p-6"
           >
-            <img
-              src={member.avatar}
-              alt=""
-              width={80}
-              height={80}
-              loading="lazy"
-              className="size-16 rounded-2xl bg-primary-tint md:size-20"
-            />
+            <span
+              data-initials
+              aria-hidden="true"
+              className="grid size-16 place-items-center rounded-2xl bg-primary-tint font-display text-headline-sm font-bold text-primary md:size-20"
+            >
+              {initialsOf(member.name)}
+            </span>
             <h3 className="mt-4 text-title-md text-foreground">{member.name}</h3>
             <p className="mt-1 text-label-md text-muted-foreground">{member.role}</p>
           </li>

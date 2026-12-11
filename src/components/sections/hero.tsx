@@ -39,7 +39,7 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
         </div>
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_31/0.1)_0%,rgb(4_17_31/0.6)_30%,rgb(4_17_31/0.6)_55%,transparent_80%)] lg:bg-[linear-gradient(90deg,rgb(4_17_31/0.92)_0%,rgb(4_17_31/0.78)_40%,rgb(4_17_31/0.3)_62%,transparent_78%)]"
+          className="hero-scrim absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_17_31/0.1)_0%,rgb(4_17_31/0.6)_30%,rgb(4_17_31/0.6)_55%,transparent_80%)] lg:bg-[linear-gradient(90deg,rgb(4_17_31/0.92)_0%,rgb(4_17_31/0.78)_40%,rgb(4_17_31/0.3)_62%,transparent_78%)]"
         />
         <Container className="grid grid-cols-4 gap-4 md:grid-cols-8 md:gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">

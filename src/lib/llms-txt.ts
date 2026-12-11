@@ -69,7 +69,6 @@ export const buildLlmsFullTxt = (siteUrl: string = siteConfig.url): string =>
           `- ${stat.value} ${stat.label}. ${stat.source}: ${stat.sourceUrl} (consultado em ${stat.checkedOn})`
       ),
       "",
-      marketContent.closing,
     ]),
     ...section(
       "Perguntas frequentes",

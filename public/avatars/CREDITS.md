@@ -14,7 +14,3 @@ The four team avatars were regenerated on 2026-12-11 with `&beardProbability=100
 | andre.svg | andre | testimonial |
 | luciana.svg | luciana | testimonial |
 | fernando.svg | fernando | testimonial |
-| emerson.svg | emerson-m2, beardProbability=100 | team |
-| jairo.svg | jairo-m4, beardProbability=100 | team |
-| flavio.svg | flavio-m6, beardProbability=100 | team |
-| wellington.svg | wellington-m2, beardProbability=100 | team |
