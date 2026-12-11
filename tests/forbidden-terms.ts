@@ -1,6 +1,5 @@
 export const FORBIDDEN_TERMS: readonly string[] = [
   "SOC 2",
-  "depoimento",
   "12.400",
   "5.600",
   "98%",

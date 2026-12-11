@@ -1,66 +1,82 @@
 import { Star } from "lucide-react";
+import { SectionHeader } from "@/components/layout/section-header";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
-import { testimonialsContent } from "@/config/testimonials";
-import { formatTenure, getInitials } from "@/lib/testimonials";
+import { Reveal } from "@/components/motion/reveal";
+import { SpotlightCard } from "@/components/motion/spotlight-card";
+import { testimonials, testimonialsContent } from "@/config/testimonials";
+import { formatTenure } from "@/lib/testimonials";
 import type { Testimonial } from "@/types";
-import { TestimonialsCarousel } from "./testimonials-carousel";
-
-interface TestimonialsProps {
-  items: readonly Testimonial[];
-}
 
 const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => (
-  <figure className="flex h-full flex-col gap-4 rounded-xl border border-dashed border-input bg-card p-6 shadow-xs">
-    <span className="self-start rounded-full bg-surface-low px-2 py-0.5 text-caption text-muted-foreground">
-      {testimonialsContent.badge}
-    </span>
+  <SpotlightCard
+    tone="light"
+    className="flex h-full flex-col rounded-xl border border-border/60 bg-card p-6 shadow-sm md:p-7"
+  >
     <div
       role="img"
       aria-label={testimonialsContent.labels.rating(testimonial.rating)}
-      className="flex gap-0.5 text-primary"
+      className="relative flex gap-0.5"
     >
       {Array.from({ length: testimonial.rating }, (_, position) => (
-        <Star key={position} aria-hidden="true" className="size-4 fill-current" />
+        <Star key={position} aria-hidden="true" className="size-4 fill-sol text-sol" />
       ))}
     </div>
-    <blockquote className="flex-1 text-body-md text-foreground">{testimonial.quote}</blockquote>
-    <figcaption className="flex items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-tint text-label-md text-primary"
-      >
-        {getInitials(testimonial.name)}
-      </span>
-      <span className="flex flex-col text-caption text-muted-foreground">
-        <span className="text-label-md text-foreground">{testimonial.name}</span>
-        <span>
-          {testimonial.role}, {testimonial.company}
+    <blockquote className="relative mt-4 text-title-md font-normal text-foreground">
+      {testimonial.quote}
+    </blockquote>
+    <div className="relative mt-auto flex items-center gap-3 pt-6">
+      <img
+        src={testimonial.avatar}
+        alt=""
+        width={48}
+        height={48}
+        loading="lazy"
+        className="size-12 shrink-0 rounded-full bg-primary-tint"
+      />
+      <p className="flex min-w-0 flex-col text-label-md">
+        <span className="font-semibold text-foreground">{testimonial.name}</span>
+        <span className="text-muted-foreground">
+          {testimonial.role} · {testimonial.city}
         </span>
-        <span>{formatTenure(testimonial.tenureMonths)}</span>
-      </span>
-    </figcaption>
-  </figure>
+        <span className="mt-1 text-caption text-primary">
+          {formatTenure(testimonial.tenureMonths)}
+        </span>
+      </p>
+    </div>
+  </SpotlightCard>
 );
 
-export const Testimonials = ({ items }: TestimonialsProps) => (
+export const Testimonials = () => (
   <SectionWrapper
     id={testimonialsContent.id}
     aria-labelledby="testimonials-title"
+    tone="light"
     className="section-deferred"
   >
-    <div data-reveal className="reveal mb-10 max-w-2xl">
-      <p className="text-label-sm tracking-wider text-primary uppercase">
-        {testimonialsContent.eyebrow}
-      </p>
-      <h2 id="testimonials-title" className="mt-2 text-headline-lg-mobile md:text-headline-lg">
-        {testimonialsContent.title}
-      </h2>
-      <p className="mt-2 text-body-lg text-muted-foreground">{testimonialsContent.description}</p>
-    </div>
-    <TestimonialsCarousel>
-      {items.map((testimonial) => (
-        <TestimonialCard key={testimonial.name} testimonial={testimonial} />
-      ))}
-    </TestimonialsCarousel>
+    <SectionHeader
+      id="testimonials-title"
+      align="center"
+      eyebrow={testimonialsContent.eyebrow}
+      title={testimonialsContent.title}
+    />
+    <Reveal>
+      <ul
+        aria-label={testimonialsContent.labels.list}
+        tabIndex={0}
+        className="flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:[mask-image:none] lg:pb-0"
+      >
+        {testimonials.map((testimonial) => (
+          <li
+            key={testimonial.name}
+            className="w-[85%] shrink-0 snap-start sm:w-[60%] md:w-[45%] lg:w-auto"
+          >
+            <TestimonialCard testimonial={testimonial} />
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+    <p className="mt-8 text-center text-caption text-muted-foreground">
+      {testimonialsContent.disclosure}
+    </p>
   </SectionWrapper>
 );
