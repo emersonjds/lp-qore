@@ -55,12 +55,18 @@ describe("HowItWorks", () => {
       "Passo 2: Receba o radar",
       "Passo 3: Decida e responda",
     ]);
-    expect(screen.getByText("Sem formulário longo: o CNPJ é público.")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "A Qore descobre o que a sua empresa vende e monta o seu radar. Sem formulário longo: o CNPJ é público."
+      )
+    ).toBeInTheDocument();
   });
 
-  it("draws the connector line with the scroll-driven grow-x motion", () => {
+  it("centers the header and draws the connector across on desktop and down on mobile", () => {
     const { container } = render(<HowItWorks />);
+    expect(screen.getByRole("heading", { level: 2 }).parentElement).toHaveClass("text-center");
     expect(container.querySelector("[data-step-line] .grow-x")).not.toBeNull();
+    expect(container.querySelector("[data-step-line-mobile] .grow-y")).not.toBeNull();
   });
 
   it("sends the visitor to the search field", () => {

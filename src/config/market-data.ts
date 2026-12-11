@@ -20,16 +20,16 @@ export const marketStats: readonly MarketStat[] = [
     checkedOn: "2026-12-10",
   },
   {
-    value: "cerca de 16%",
-    label: "do PIB do Brasil equivalem às compras públicas",
+    value: "R$ 272,6 bi",
+    label: "em 481,7 mil compras feitas com microempresas e empresas de pequeno porte em 2025",
     source: "Fonte: Ministério da Gestão e da Inovação (MGI), jan/2026",
     sourceUrl:
       "https://agenciagov.ebc.com.br/noticias/202601/ano-de-2025-e-marcado-pela-inovacao-no-mercado-de-compras-publicas-brasileiro",
     checkedOn: "2026-12-10",
   },
   {
-    value: "R$ 272,6 bi",
-    label: "em 481,7 mil compras feitas com microempresas e empresas de pequeno porte em 2025",
+    value: "cerca de 16%",
+    label: "do PIB do Brasil equivalem às compras públicas",
     source: "Fonte: Ministério da Gestão e da Inovação (MGI), jan/2026",
     sourceUrl:
       "https://agenciagov.ebc.com.br/noticias/202601/ano-de-2025-e-marcado-pela-inovacao-no-mercado-de-compras-publicas-brasileiro",

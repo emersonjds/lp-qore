@@ -44,8 +44,8 @@ export const howItWorksContent: {
     {
       number: "1",
       title: "Informe o CNPJ",
-      description: "A Qore descobre o que a sua empresa vende e monta o seu radar.",
-      why: "Sem formulário longo: o CNPJ é público.",
+      description:
+        "A Qore descobre o que a sua empresa vende e monta o seu radar. Sem formulário longo: o CNPJ é público.",
     },
     {
       number: "2",
