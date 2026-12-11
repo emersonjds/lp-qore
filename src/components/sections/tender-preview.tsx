@@ -187,7 +187,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
       id="conteudo"
       tabIndex={-1}
       aria-busy={view.kind === "loading"}
-      className="min-h-[80svh] pb-32 lg:pb-16"
+      className="min-h-[80svh] pb-32 lg:pb-0"
     >
       <section data-tone="dark" className="relative isolate overflow-hidden bg-mesh-dark text-snow">
         <span aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
