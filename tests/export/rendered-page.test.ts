@@ -91,8 +91,8 @@ describe("rendered landing page", () => {
     await page.getByRole("searchbox").fill("ab");
     await page.getByRole("button", { name: "Buscar editais" }).click();
     await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
-    await page.getByRole("button", { name: "Fale com nosso time" }).first().click();
-    const dialog = page.getByRole("dialog", { name: "Fale com nosso time" });
+    await page.getByRole("button", { name: "Testar 7 dias grátis" }).first().click();
+    const dialog = page.getByRole("dialog", { name: "Testar 7 dias grátis" });
     await dialog.getByLabel(/^Nome/).waitFor({ state: "visible", timeout: 10_000 });
     await page.keyboard.press("Escape");
     await expect(page.getByRole("searchbox").inputValue()).resolves.toBe("ab");

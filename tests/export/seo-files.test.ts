@@ -35,8 +35,13 @@ describe("SEO and LLM files", () => {
     expect(placeholderStrings(placeholderBlocks).filter((fake) => text.includes(fake))).toEqual([]);
   });
 
-  it("lets AI crawlers in and dates every sitemap entry", () => {
-    expect(readOut("robots.txt")).toMatch(/User-Agent: GPTBot[\s\S]*Allow: \//);
+  it("lets AI crawlers in once launched, keeps everyone out before, and dates every sitemap entry", () => {
+    const launched = process.env.QORE_LAUNCH === "true";
+    expect(readOut("robots.txt")).toMatch(
+      launched ? /User-Agent: GPTBot[\s\S]*Allow: \// : /User-Agent: \*\nDisallow: \//
+    );
+    expect(readOut("index.html").includes('content="noindex, nofollow"')).toBe(!launched);
+    expect(readOut("index.html")).not.toContain("<canvas");
     const sitemap = readOut("sitemap.xml");
     expect(sitemap.match(/<url>/g)).toHaveLength(3);
     expect(sitemap.match(/<lastmod>/g)).toHaveLength(3);

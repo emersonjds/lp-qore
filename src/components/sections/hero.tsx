@@ -29,7 +29,7 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
       <span aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-[55vh] [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] opacity-60 lg:inset-x-auto lg:right-[-8%] lg:bottom-0 lg:h-auto lg:w-[68%] lg:[mask-image:linear-gradient(to_right,transparent,#000_30%)] lg:opacity-100"
+        className="absolute inset-x-0 top-0 -z-10 h-[55vh] [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] opacity-60 lg:inset-x-auto lg:right-[-8%] lg:h-[min(100svh,980px)] lg:w-[68%] lg:[mask-image:linear-gradient(to_right,transparent,#000_30%)] lg:opacity-100"
       >
         <HeroSceneLoader />
       </div>
@@ -47,7 +47,7 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
               <span
                 key={line}
                 className={cn(
-                  "block w-fit animate-lift",
+                  "block w-fit animate-lift md:whitespace-nowrap",
                   index === lastLine && "text-gradient-luz"
                 )}
                 style={stagger(index + 1)}
@@ -63,7 +63,7 @@ export const Hero = ({ appUrl = siteConfig.appUrl }: HeroProps) => {
             {heroContent.subtitle}
           </p>
           <div
-            className="mt-10 max-w-[640px] animate-lift rounded-2xl bg-card p-3 text-foreground shadow-elevated ring-1 ring-white/10 md:p-4"
+            className="mt-10 max-w-[640px] animate-lift rounded-2xl bg-card p-1.5 text-foreground shadow-elevated ring-1 ring-white/10 md:p-3"
             style={stagger(5)}
           >
             <TenderSearch appUrl={appUrl} />
