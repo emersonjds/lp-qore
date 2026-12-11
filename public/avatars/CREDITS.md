@@ -4,6 +4,8 @@ Illustrated avatars for the home testimonials (`src/config/testimonials.ts`) and
 
 Generated once on 2026-12-10 with `https://api.dicebear.com/9.x/notionists/svg?seed=<seed>` and committed unchanged (each file keeps its licence metadata), so the site serves them from its own origin.
 
+The four team avatars were regenerated on 2026-12-11 with `&beardProbability=100` and the seeds below, picked from a contact sheet so every member reads as a man.
+
 | file | seed | used by |
 | --- | --- | --- |
 | mariana.svg | mariana | testimonial |
@@ -12,7 +14,7 @@ Generated once on 2026-12-10 with `https://api.dicebear.com/9.x/notionists/svg?s
 | andre.svg | andre | testimonial |
 | luciana.svg | luciana | testimonial |
 | fernando.svg | fernando | testimonial |
-| emerson.svg | emerson | team |
-| jairo.svg | jairo | team |
-| flavio.svg | flavio | team |
-| wellington.svg | wellington | team |
+| emerson.svg | emerson-m2, beardProbability=100 | team |
+| jairo.svg | jairo-m4, beardProbability=100 | team |
+| flavio.svg | flavio-m6, beardProbability=100 | team |
+| wellington.svg | wellington-m2, beardProbability=100 | team |
