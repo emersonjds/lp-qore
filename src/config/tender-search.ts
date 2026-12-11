@@ -23,7 +23,7 @@ export const searchCopy = {
 export const cnpjCopy = {
   placeholder: "O que vende? Ou o CNPJ da empresa",
   helper:
-    "Dados do PNCP, o portal oficial de contratações públicas. Cobertura: só São Paulo. Digite o CNPJ para ver editais que combinam com a atividade da empresa.",
+    "Começando por São Paulo: os 645 municípios e os órgãos do estado. Digite o CNPJ para ver os editais da sua empresa.",
   errorCnpjLength: "O CNPJ tem 14 caracteres. Confira os números.",
   errorCpf: "Isso parece um CPF. Digite o CNPJ da empresa.",
   errorCnpjInvalid: "Esse CNPJ não parece certo. Confira os números.",
@@ -77,22 +77,7 @@ export const cnpjCopy = {
 } as const;
 
 export const cnpjGateCopy = {
-  recap: (name: string): string => `Empresa: ${name.length > 90 ? `${name.slice(0, 90)}…` : name}`,
-  a: {
-    title: "Crie sua conta para ver a lista completa",
-    why: "Usamos para criar sua conta e avisar sobre os prazos.",
-    next: "Na próxima tela você define a senha e já encontra os dados da sua empresa.",
-    submit: "Criar conta e ver a lista",
-  },
-  b: {
-    title: "Receba o acesso com a lista da sua empresa",
-    why: "Usamos só para avisar quando seu acesso for liberado.",
-    sub: "Estamos liberando acessos por ordem de chegada. Deixe seu e-mail e guardamos o CNPJ para você.",
-    submit: "Quero acesso e a lista",
-    successTitle: "Pronto, guardamos o seu CNPJ",
-    successBody: (email: string): string => `Avisamos em ${email} quando seu acesso for liberado.`,
-  },
-  cnpjNote: "Seu CNPJ vai junto para a sua conta ficar pronta. Sem ele, você começa do zero.",
+  submit: "Quero acesso e a lista",
 } as const;
 
 export const CNAE_GENERIC_WORDS: ReadonlySet<string> = new Set(
@@ -126,6 +111,10 @@ export const resultsCopy = {
   pncpPortal: "Ver no portal do PNCP",
   pncpPortalUrl: "https://pncp.gov.br/app/editais",
   offline: "Você está sem conexão. Confira a internet e tente de novo.",
+  panelTitle: "Resultado da busca",
+  newSearch: "Nova busca",
+  reopen: (count: number | null): string =>
+    count === null ? "Ver resultados" : `Ver resultados (${count})`,
 } as const;
 
 export const cardCopy = {
@@ -144,14 +133,33 @@ export const cardCopy = {
 
 export const tenderCopy = {
   back: "Voltar para a busca",
+  breadcrumbLabel: "Trilha",
+  breadcrumbRoot: "Editais",
+  controlNumber: "Nº de controle PNCP",
+  fullTitle: "Ver título completo",
   loadingLive: "Carregando edital…",
   fields: {
     agency: "Órgão",
     city: "Município",
     modality: "Modalidade",
-    value: "Valor",
+    value: "Valor estimado",
     deadline: "Prazo para propostas",
+    publishedAt: "Publicação",
+    opensAt: "Abertura das propostas",
   },
+  timeline: {
+    label: "Linha do tempo do edital",
+    published: "Publicação",
+    opens: "Abertura",
+    closes: "Encerramento",
+    today: "Hoje",
+  },
+  similarTitle: "Editais parecidos",
+  summaryTitle: "Resumo da Qore",
+  summaryLead: "A Qore lê o edital inteiro e aponta a página de cada trecho.",
+  summaryBlocks: ["Objeto", "Habilitação", "Riscos", "Prazos"],
+  summaryCite: "pág.",
+  summaryLocked: "Disponível ao acompanhar este edital",
   pncpLink: "Ver no PNCP",
   closedNote: "Este prazo já passou.",
   teaserTitle: "Com uma conta, você também vê",
@@ -171,38 +179,6 @@ export const tenderCopy = {
   documentTitle: (object: string): string =>
     `${object.length > 50 ? `${object.slice(0, 50)}…` : object} | Qore`,
   notFoundDocumentTitle: "Edital não encontrado | Qore",
-} as const;
-
-export const gateCopy = {
-  recap: (object: string): string =>
-    `Edital: ${object.length > 90 ? `${object.slice(0, 90)}…` : object}`,
-  emailLabel: "E-mail",
-  emailErrorEmpty: "Informe seu e-mail.",
-  emailErrorInvalid: "Esse e-mail não parece certo. Confira e tente de novo.",
-  privacyPolicy: "Política de Privacidade",
-  a: {
-    title: "Crie sua conta para acompanhar",
-    why: "Usamos para criar sua conta e avisar sobre os prazos.",
-    next: "Na próxima tela você define a senha e volta direto para este edital.",
-    submit: "Criar conta e acompanhar",
-    submitLoading: "Abrindo a Qore…",
-    hasAccount: "Já tenho conta",
-    termsLead: "Ao continuar, você aceita os Termos e a",
-  },
-  b: {
-    title: "Receba o acesso com este edital",
-    why: "Usamos só para avisar quando seu acesso for liberado.",
-    sub: "Estamos liberando acessos por ordem de chegada. Deixe seu e-mail e guardamos este edital para você.",
-    consentLead:
-      "Ao enviar, você concorda em receber e-mails da Qore sobre o seu acesso e aceita a",
-    submit: "Quero acesso e este edital",
-    submitLoading: "Enviando…",
-    successTitle: "Pronto, guardamos este edital",
-    successBody: (email: string): string => `Avisamos em ${email} quando seu acesso for liberado.`,
-    successCta: "Voltar para a busca",
-    error: "Não conseguimos enviar agora. Tente de novo em instantes.",
-    offline: "Você está sem conexão. Confira a internet e tente de novo.",
-  },
 } as const;
 
 export const tenderPageMetadata = {

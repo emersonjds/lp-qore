@@ -186,6 +186,33 @@ describe("fetchTender", () => {
     });
   });
 
+  it("reads the publication and opening dates, dropping missing or invalid ones", async () => {
+    const withDates = vi.fn().mockResolvedValue(
+      jsonResponse({
+        ...consultaBody,
+        dataPublicacaoPncp: "2026-12-01T09:30:00",
+        dataAberturaProposta: "2026-12-03T08:00:00",
+      })
+    );
+    const found = await fetchTender("45749819000194-1-000047/2026", { fetcher: withDates });
+    expect(found.status === "found" && found.tender).toMatchObject({
+      publishedAt: "2026-12-01T09:30:00",
+      opensAt: "2026-12-03T08:00:00",
+      closesAt: "2026-12-18T10:00:00",
+    });
+
+    const invalid = vi.fn().mockResolvedValue(
+      jsonResponse({
+        ...consultaBody,
+        dataPublicacaoPncp: "não informado",
+        dataAberturaProposta: 7,
+      })
+    );
+    const partial = await fetchTender("45749819000194-1-000047/2026", { fetcher: invalid });
+    expect(partial.status === "found" && partial.tender.publishedAt).toBeUndefined();
+    expect(partial.status === "found" && partial.tender.opensAt).toBeUndefined();
+  });
+
   it("answers not found for an invalid id without calling PNCP, and for 404/204/empty", async () => {
     const fetcher = vi.fn();
     await expect(fetchTender("bad", { fetcher })).resolves.toEqual({ status: "not-found" });

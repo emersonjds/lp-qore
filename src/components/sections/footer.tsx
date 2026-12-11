@@ -1,12 +1,13 @@
 import { Container } from "@/components/layout/container";
+import { AppBadge } from "@/components/ui/app-badge";
 import { Logo } from "@/components/ui/logo";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { footerContent } from "@/config/home-content";
-import { footerNavigation } from "@/config/navigation";
+import { footerColumns } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { APPLICATION_FORM_FIELDS, APPLICATION_FORM_NAME } from "@/lib/careers";
 import { hasFooterLegalLine } from "@/lib/legal";
 import { ACCESS_FORM_FIELDS, ACCESS_FORM_NAME } from "@/lib/tender-access";
-import { TRIAL_FORM_FIELDS, TRIAL_FORM_NAME } from "@/lib/trial-form";
 import type { LegalIdentity } from "@/types";
 
 interface FooterProps {
@@ -31,40 +32,55 @@ export const Footer = ({
   year = new Date().getFullYear(),
   legal = siteConfig.legal,
 }: FooterProps) => (
-  <footer className="bg-surface-low">
+  <footer data-tone="dark" className="hairline-luz bg-ink-950 text-snow-muted">
     <DetectionForm name={ACCESS_FORM_NAME} fields={ACCESS_FORM_FIELDS} />
-    <DetectionForm name={TRIAL_FORM_NAME} fields={TRIAL_FORM_FIELDS} />
-    <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Logo />
-          <p className="text-body-md text-foreground">{footerContent.slogan}</p>
+    <DetectionForm name={APPLICATION_FORM_NAME} fields={APPLICATION_FORM_FIELDS} />
+    <Container className="grid gap-12 py-16 md:py-20 lg:grid-cols-12">
+      <div className="flex flex-col gap-5 lg:col-span-5">
+        <Logo variant="inverse" />
+        <p className="max-w-sm text-body-lg text-snow">{footerContent.pitch}</p>
+        <div className="flex flex-wrap gap-3">
+          <AppBadge store="appStore" />
+          <AppBadge store="googlePlay" />
         </div>
-        <p className="text-caption text-muted-foreground">{footerContent.coverage}</p>
-        <p className="text-caption text-muted-foreground">{footerContent.disclaimer}</p>
-        <p className="text-caption text-muted-foreground">
+      </div>
+      <nav
+        aria-label={accessibleLabels.footerNavigation}
+        className="grid grid-cols-2 gap-10 lg:col-span-7 lg:pl-10"
+      >
+        {footerColumns.map((column) => (
+          <div key={column.title}>
+            <h2 className="font-sans text-label-sm tracking-wider text-snow uppercase">
+              {column.title}
+            </h2>
+            <ul className="mt-4 flex flex-col">
+              {column.links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center text-label-md transition-colors hover:text-luz-soft"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </Container>
+    <div className="border-t border-ink-line">
+      <Container className="flex flex-col gap-3 py-6 text-caption md:flex-row md:items-center md:justify-between">
+        <p>
           © {year} {siteConfig.name}. Todos os direitos reservados.
         </p>
+        <p className="max-w-xl md:text-right">{footerContent.disclaimer}</p>
         {hasFooterLegalLine(legal) ? (
-          <p className="text-caption text-muted-foreground">
+          <p>
             {legal.companyName} · CNPJ {legal.taxId} · {legal.city}/{legal.state}
           </p>
         ) : null}
-      </div>
-      <nav aria-label={accessibleLabels.footerNavigation}>
-        <ul className="flex flex-wrap gap-x-2 gap-y-1">
-          {footerNavigation.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="inline-flex min-h-11 items-center rounded-md px-2 text-label-md text-muted-foreground hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </Container>
+      </Container>
+    </div>
   </footer>
 );

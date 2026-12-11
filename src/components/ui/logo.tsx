@@ -4,7 +4,7 @@ interface LogoMarkProps {
   className?: string;
 }
 
-const LogoMark = ({ className }: LogoMarkProps) => (
+export const LogoMark = ({ className }: LogoMarkProps) => (
   <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" className={cn("size-8", className)}>
     <rect width="48" height="48" rx="12" fill="#047857" />
     <circle cx="23" cy="24" r="10" fill="none" stroke="#ffffff" strokeWidth="5" />
@@ -15,13 +15,19 @@ const LogoMark = ({ className }: LogoMarkProps) => (
 
 interface LogoProps {
   className?: string;
+  variant?: "default" | "inverse";
 }
 
-export const Logo = ({ className }: LogoProps) => (
+export const Logo = ({ className, variant = "default" }: LogoProps) => (
   <span className={cn("inline-flex items-center gap-2", className)}>
     <LogoMark />
-    <span className="font-display text-title-md font-bold text-foreground">
-      Qore<span className="text-primary">.</span>
+    <span
+      className={cn(
+        "font-display text-title-md font-bold",
+        variant === "inverse" ? "text-white" : "text-foreground"
+      )}
+    >
+      Qore<span className={variant === "inverse" ? "text-luz" : "text-primary"}>.</span>
     </span>
   </span>
 );

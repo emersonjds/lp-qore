@@ -20,9 +20,9 @@ describe("Primary CTAs", () => {
     );
     const primaryButtons = [
       ...document.body.querySelectorAll('[data-slot="button"][data-variant="default"]'),
-    ];
+    ].filter((button) => button.getAttribute("data-cta") !== "header");
     expect(primaryButtons.map((button) => button.getAttribute("data-cta"))).toEqual(
-      expect.arrayContaining(["hero-primary", "trial-submit", "contact-submit"])
+      expect.arrayContaining(["hero-primary", "end", "contact-submit"])
     );
     primaryButtons.forEach((button) => {
       expect(button).toHaveClass("bg-primary", "text-primary-foreground");
@@ -30,11 +30,8 @@ describe("Primary CTAs", () => {
     });
   });
 
-  it("keeps the header action secondary so the page primary stands alone", () => {
+  it("fills the header trial call with luz and ink text on the dark header", () => {
     const { container } = render(<Header appUrl={null} />);
-    expect(container.querySelector('[data-cta="header"]')).toHaveAttribute(
-      "data-variant",
-      "outline"
-    );
+    expect(container.querySelector('[data-cta="header"]')).toHaveClass("bg-luz", "text-ink-950");
   });
 });

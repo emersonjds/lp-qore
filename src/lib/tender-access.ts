@@ -1,14 +1,12 @@
-import { gateCopy } from "@/config/tender-search";
-import { isValidEmail } from "./contact-form";
 import { toSpreadsheetSafe } from "./spreadsheet-safe";
 
 export const ACCESS_FORM_NAME = "acesso";
 export const ACCESS_FORM_FIELDS = [
+  "nome",
   "email",
-  "tender_id",
-  "tender_object",
   "cnpj",
-  "consent",
+  "plano",
+  "origem",
   "bot-field",
 ] as const;
 
@@ -27,50 +25,29 @@ export const resolveAppUrl = (value: string | undefined): string | null => {
   }
 };
 
-const nextQuery = (tenderId: string | undefined): string =>
-  tenderId
-    ? `?next=${encodeURIComponent(`/tenders/detail?id=${encodeURIComponent(tenderId)}`)}`
-    : "";
-
-const cnpjFragment = (cnpj: string | undefined): string =>
-  cnpj ? `&cnpj=${encodeURIComponent(cnpj)}` : "";
-
-export const buildSignupUrl = (
-  appUrl: string,
-  tenderId: string | undefined,
-  email: string,
-  cnpj?: string
-) =>
-  `${appUrl}/signup${nextQuery(tenderId)}#email=${encodeURIComponent(email.trim())}${cnpjFragment(cnpj)}`;
-
-export const buildSigninUrl = (appUrl: string, tenderId: string | undefined) =>
-  `${appUrl}/signin${nextQuery(tenderId)}`;
-
-export const validateGateEmail = (email: string): string | undefined => {
-  if (!email.trim()) return gateCopy.emailErrorEmpty;
-  if (!isValidEmail(email)) return gateCopy.emailErrorInvalid;
-  return undefined;
+export const buildOnboardingUrl = (appUrl: string, cnpj: string, plan: string): string => {
+  const query = new URLSearchParams();
+  if (cnpj) query.set("cnpj", cnpj);
+  if (plan) query.set("plan", plan);
+  const search = query.toString();
+  return `${appUrl}/onboarding${search ? `?${search}` : ""}`;
 };
 
 interface AccessLead {
+  name: string;
   email: string;
-  tenderId?: string;
-  tenderObject?: string;
-  cnpj?: string;
+  cnpj: string;
+  plan: string;
+  origin: string;
 }
 
-export const encodeAccessLead = ({
-  email,
-  tenderId = "",
-  tenderObject = "",
-  cnpj = "",
-}: AccessLead) =>
+export const encodeAccessLead = ({ name, email, cnpj, plan, origin }: AccessLead) =>
   new URLSearchParams({
     "form-name": ACCESS_FORM_NAME,
+    nome: toSpreadsheetSafe(name.trim()),
     email: toSpreadsheetSafe(email.trim()),
-    tender_id: tenderId,
-    tender_object: toSpreadsheetSafe(tenderObject),
     cnpj,
-    consent: "sim",
+    plano: plan,
+    origem: origin,
     "bot-field": "",
   }).toString();

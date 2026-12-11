@@ -29,7 +29,7 @@ const overview = (siteUrl: string): string[] => [
   heroContent.subtitle,
   "",
   ...section("Para quem é", [`${aboutContent.title}.`, aboutContent.mission]),
-  ...section("Cobertura", [`${coverageContent.title}.`, footerContent.coverage]),
+  ...section("Cobertura", [`${coverageContent.title}. ${coverageContent.subtitle}.`]),
   ...section("Como funciona", [
     ...howItWorksContent.steps.map(
       (step, index) => `${index + 1}. ${step.title}: ${step.description}`
@@ -38,7 +38,11 @@ const overview = (siteUrl: string): string[] => [
     howItWorksContent.description,
     footerContent.disclaimer,
   ]),
-  ...section("Teste grátis", [`${trialContent.terms}.`, endCtaContent.body, endCtaContent.note]),
+  ...section("Teste grátis", [
+    `${trialContent.terms}.`,
+    endCtaContent.body,
+    `${heroContent.trialChecks.join(". ")}.`,
+  ]),
   ...section("Links", [
     `- [Buscar editais abertos em SP](${absoluteUrl(siteUrl, `/#${SEARCH_FIELD_ID}`)}): busca grátis, sem cadastro. Busca direta: ${absoluteUrl(siteUrl, "/")}?q={termo}`,
     `- [Falar com a gente](${absoluteUrl(siteUrl, CONTACT_HREF)}): pedir a licença de teste de 7 dias`,

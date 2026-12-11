@@ -17,11 +17,12 @@ export const privacyContent = {
         "Porte da empresa",
         "Licitações por mês",
         "Empresa ou CNPJ, se você informar",
+        "Perfil do LinkedIn, se você se candidatar a uma vaga",
         "Mensagem, se você escrever",
       ],
       processor: "O envio é processado pelo Netlify, serviço que hospeda este site.",
       trial:
-        "No pedido de licença de teste, recebemos nome, e-mail, telefone ou WhatsApp (se você informar), empresa ou CNPJ, porte da empresa, licitações por mês, o plano de interesse e o botão que abriu o pedido. Usamos esses dados apenas para liberar e acompanhar a sua licença de teste de 7 dias.",
+        "Ao criar a conta, recebemos nome, e-mail, CNPJ (se você informar), o plano de interesse e o botão que abriu o cadastro. A senha não sai do seu navegador por este site. Usamos esses dados apenas para liberar e acompanhar a sua licença de teste de 7 dias. Na candidatura a uma vaga, recebemos nome, e-mail, perfil do LinkedIn, telefone e mensagem (se você informar), usados só no processo seletivo.",
       search:
         "Na busca de editais, o termo digitado é consultado direto do seu navegador no PNCP (Portal Nacional de Contratações Públicas). Se você pedir acesso a partir de um edital, recebemos o seu e-mail e o edital escolhido.",
     },

@@ -1,82 +1,31 @@
-export const simulatedScreenCopy = {
-  tag: "Exemplo ilustrativo",
-  footer: "Dados fictícios",
-} as const;
-
-export const heroVisual = {
-  windowTitle: "Pregão eletrônico 104/2026 • Órgão Exemplo",
-  matchLabel: "Aderência",
-  match: "87%",
-  document: {
-    title: "Edital (PDF)",
-    pageIndicator: "Pág. 12 de 84",
-    clauseLabel: "Cláusula de habilitação",
-    before:
-      "4.1 Da qualificação econômica. O balanço patrimonial deverá ser apresentado na forma da lei...",
-    clauseNumber: "4.2.",
-    clause:
-      "Responsável técnico com registro ativo no conselho profissional e atestado de capacidade técnica compatível com o objeto.",
-    after: [
-      "4.3 As certidões emitidas pela internet terão a autenticidade verificada pelo pregoeiro...",
-      "4.4 Comprovação de patrimônio líquido não inferior a 10% do valor estimado...",
-    ],
-    verifiedLabel: "Conferido na página",
-  },
-  summary: {
-    title: "Resumo gerado por IA",
-    source: "Fonte: edital, p. 12",
-    generatedOn: "Gerado em 10/12/2026",
-    generatedOnIso: "2026-12-10",
-    items: [
-      {
-        label: "Exigência técnica",
-        page: "p. 12, item 4.2",
-        text: "Responsável técnico com registro ativo e atestado de capacidade técnica.",
-      },
-      {
-        label: "Prazo de entrega",
-        page: "p. 18, item 7.1",
-        text: "30 dias corridos após a ordem de fornecimento, em remessa única.",
-      },
-      {
-        label: "Garantia da proposta",
-        page: "p. 24, item 9.3",
-        text: "1% do valor estimado, até 24h antes da sessão pública.",
-      },
-    ],
-    alert: {
-      label: "Ponto de atenção",
-      page: "p. 8",
-      text: "Visita técnica facultativa, com declaração formal do responsável legal.",
-    },
-  },
-} as const;
-
 export const radarScreen = {
-  windowTitle: "Radar de editais • Empresa Exemplo Ltda",
+  windowTitle: "Radar de editais",
   title: "Editais abertos que combinam com o CNPJ",
   updatedAt: "Atualizado hoje às 08h",
-  columns: ["Órgão", "Objeto", "Valor estimado", "Sessão", "Aderência"],
+  matchLabel: "Aderência",
   rows: [
     {
-      agency: "Prefeitura Municipal Exemplo",
+      modality: "Pregão eletrônico",
+      agency: "Prefeitura Municipal",
       object: "Fornecimento de material de limpeza e higiene",
       value: "R$ 840.000,00",
-      session: "18/03/2026 09h00",
+      deadline: "Sessão em 3 dias",
       match: "94",
     },
     {
-      agency: "Autarquia Exemplo de Saneamento",
+      modality: "Pregão eletrônico",
+      agency: "Serviço de Água e Esgoto",
       object: "Serviços de limpeza predial com fornecimento de insumos",
       value: "R$ 1.450.000,00",
-      session: "24/03/2026 10h30",
+      deadline: "Sessão em 8 dias",
       match: "88",
     },
     {
-      agency: "Secretaria Exemplo de Educação",
+      modality: "Concorrência",
+      agency: "Secretaria de Educação",
       object: "Aquisição de produtos de higiene para escolas",
       value: "R$ 620.000,00",
-      session: "30/03/2026 14h00",
+      deadline: "Sessão em 15 dias",
       match: "76",
     },
   ],
@@ -109,7 +58,7 @@ export const summaryScreen = {
 } as const;
 
 export const checklistScreen = {
-  windowTitle: "Checklist de habilitação • Empresa Exemplo Ltda",
+  windowTitle: "Checklist de habilitação",
   title: "Documentos que o edital pede",
   statusLabels: { ok: "Em dia", expiring: "Vencendo", missing: "Faltando" },
   items: [
@@ -122,7 +71,7 @@ export const checklistScreen = {
 } as const;
 
 export const calendarScreen = {
-  windowTitle: "Prazos e certidões • Empresa Exemplo Ltda",
+  windowTitle: "Prazos e certidões",
   title: "Linha do tempo do pregão",
   milestones: [
     { step: "Esclarecimento", date: "12/03", note: "Até 3 dias úteis antes da sessão." },
@@ -147,7 +96,7 @@ export const proposalScreen = {
 } as const;
 
 export const teamScreen = {
-  windowTitle: "Equipe • Empresa Exemplo Ltda",
+  windowTitle: "Equipe",
   title: "Prazos da equipe",
   kpis: [
     { label: "Editais acompanhados", value: "12" },
@@ -155,9 +104,9 @@ export const teamScreen = {
     { label: "Pessoas na equipe", value: "3" },
   ],
   members: [
-    { initials: "AE", name: "Analista Exemplo 1", role: "Analista", deadlines: "2 prazos" },
-    { initials: "AF", name: "Analista Exemplo 2", role: "Analista", deadlines: "1 prazo" },
-    { initials: "GE", name: "Gestora Exemplo", role: "Gestora", deadlines: "Acompanha todos" },
+    { initials: "AL", name: "Ana Lima", role: "Analista", deadlines: "2 prazos" },
+    { initials: "BR", name: "Bruno Reis", role: "Analista", deadlines: "1 prazo" },
+    { initials: "CS", name: "Carla Souza", role: "Gestora", deadlines: "Acompanha todos" },
   ],
   invite: "Convidar por e-mail",
 } as const;

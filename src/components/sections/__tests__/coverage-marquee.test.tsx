@@ -1,7 +1,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { coverageMunicipalities } from "@/config/coverage";
 import { CoverageMarquee } from "../coverage-marquee";
@@ -27,6 +26,14 @@ const OWNER_ORDER = [
 ];
 
 describe("CoverageMarquee", () => {
+  it("opens with the promise and states the current coverage on a second line", () => {
+    render(<CoverageMarquee />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Todas as cidades têm licitações esperando pela sua proposta"
+    );
+    expect(screen.getByText("Começando pelos 645 municípios de São Paulo")).toBeInTheDocument();
+  });
+
   it("announces the 15 brasões once and hides the duplicate track", () => {
     const { container } = render(<CoverageMarquee />);
     const strip = screen.getByRole("region", { name: "Municípios de SP com editais no PNCP" });
@@ -47,19 +54,15 @@ describe("CoverageMarquee", () => {
     expect(container.querySelector("details")).toHaveTextContent("Sorocaba");
   });
 
-  it("pauses and resumes the strip from a keyboard-operable toggle", async () => {
+  it("loops behind an edge mask with no pause button, pausing on hover and focus in CSS", () => {
     render(<CoverageMarquee />);
-    const user = userEvent.setup();
     const strip = screen.getByRole("region", { name: "Municípios de SP com editais no PNCP" });
-    const toggle = screen.getByRole("button", { name: "Pausar a rolagem dos brasões" });
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
-    expect(toggle.parentElement).toHaveClass("marquee-toggle");
-    await user.click(toggle);
-    expect(strip).toHaveAttribute("data-paused", "true");
-    const resume = screen.getByRole("button", { name: "Retomar a rolagem dos brasões" });
-    expect(resume).toHaveAttribute("aria-pressed", "true");
-    await user.click(resume);
-    expect(strip).toHaveAttribute("data-paused", "false");
+    expect(strip).toHaveClass("marquee");
+    expect(strip.className).toContain(
+      "[mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
+    );
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getAllByText("São Bernardo")[0]).toBeInTheDocument();
   });
 });
 

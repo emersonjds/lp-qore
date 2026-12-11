@@ -21,17 +21,12 @@ export interface HowItWorksStep {
   number: string;
   title: string;
   description: string;
-  why?: string;
-}
-
-export interface PlaceholderBlock<T> {
-  placeholder: boolean;
-  items: readonly T[];
 }
 
 export interface CoverageMunicipality {
   slug: string;
   name: string;
+  shortName?: string;
   src: string;
   width: number;
   height: number;
@@ -48,13 +43,39 @@ export interface MarketStat {
   checkedOn: string;
 }
 
+export interface CompanyBrand {
+  name: string;
+  monogram: string;
+  color: string;
+}
+
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  company: string;
+  city: string;
+  avatar: string;
+  company: CompanyBrand;
   tenureMonths: number;
   rating: 5;
+}
+
+export type JobAreaId =
+  "engenharia" | "dados-ia" | "licitacoes-juridico" | "produto-design" | "clientes";
+export type WorkModelId = "remoto" | "hibrido-sp";
+
+export interface JobOpening {
+  slug: string;
+  title: string;
+  area: JobAreaId;
+  level: string;
+  model: WorkModelId;
+  contract: "CLT" | "PJ";
+  summary: string;
+  about: string;
+  responsibilities: readonly string[];
+  requirements: readonly string[];
+  niceToHave: readonly string[];
 }
 
 export type PlanId = "essencial" | "profissional" | "consultoria";
@@ -63,15 +84,22 @@ export interface Plan {
   id: PlanId;
   name: string;
   audience: string;
-  priceLabel: string;
+  listPrice: number;
+  unit: "month" | "cnpj";
+  cta: string;
   badge?: string;
   features: readonly string[];
+}
+
+export interface PlanComparisonRow {
+  label: string;
+  values: Record<PlanId, string | boolean>;
 }
 
 export interface TeamMember {
   name: string;
   role: string;
-  bio: string;
+  avatar: string;
 }
 
 export type FeatureScreenId = "radar" | "resumo" | "checklist" | "prazos" | "proposta" | "equipe";

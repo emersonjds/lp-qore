@@ -19,14 +19,15 @@ describe("PrivacyPage", () => {
     expect(collected).toHaveTextContent("Licitações por mês");
   });
 
-  it("names the data the trial licence form collects and what it is for", () => {
+  it("names the data account creation and job applications collect and what it is for", () => {
     const { container } = render(<PrivacyPage />);
     expect(container.textContent).toContain(
-      "No pedido de licença de teste, recebemos nome, e-mail, telefone ou WhatsApp (se você informar), empresa ou CNPJ, porte da empresa, licitações por mês, o plano de interesse e o botão que abriu o pedido."
+      "Ao criar a conta, recebemos nome, e-mail, CNPJ (se você informar), o plano de interesse e o botão que abriu o cadastro. A senha não sai do seu navegador por este site."
     );
     expect(container.textContent).toContain(
       "Usamos esses dados apenas para liberar e acompanhar a sua licença de teste de 7 dias."
     );
+    expect(container.textContent).toContain("perfil do LinkedIn");
   });
 
   it("names PNCP as the service the tender search queries from the browser", () => {

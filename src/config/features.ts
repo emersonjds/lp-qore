@@ -2,76 +2,77 @@ import type { FeatureTab } from "@/types";
 
 export const featuresContent = {
   eyebrow: "Funcionalidades",
-  title: "Uma tela para cada etapa da licitação",
-  description: "Do radar ao envio, tudo com os dados da sua empresa.",
+  title: "Do edital à proposta, sem planilha no meio",
+  description: "Seis telas. Uma por etapa da disputa. Todas com os dados da sua empresa.",
 } as const;
 
 export const featureTabs: readonly FeatureTab[] = [
   {
     id: "radar",
-    label: "Radar de editais",
-    title: "Os editais certos chegam até você",
+    label: "Radar",
+    title: "Veja o edital antes de o concorrente abrir o e-mail",
     description:
-      "Editais abertos em SP que combinam com o CNPJ da sua empresa, ordenados por aderência.",
+      "A Qore cruza o CNPJ e o que você vende com os editais abertos. Você abre só o que tem chance de virar venda.",
     bullets: [
       "Aderência de 0 a 100, com o motivo",
-      "Órgão, valor e prazo antes de abrir o edital",
+      "Órgão, valor e prazo sem abrir o PDF",
       "Aviso diário só com o que é novo",
     ],
     note: "Aderência mostra o quanto o edital combina com o que a sua empresa vende. Não é chance de vencer.",
   },
   {
     id: "resumo",
-    label: "Resumo do edital",
-    title: "O edital resumido, com a página citada",
+    label: "Resumo",
+    title: "O edital inteiro numa leitura curta",
     description:
-      "Objeto, habilitação, prazos e riscos em poucos blocos. Cada ponto aponta a página do edital.",
+      "Objeto, habilitação, prazos e riscos em blocos curtos. Cada ponto cita a página do edital.",
     bullets: [
-      "Gerado por IA, com fonte e data de geração",
-      "Cada afirmação leva à página de origem",
-      "Pergunte ao edital e veja a resposta com a página",
+      "Gerado por IA, com fonte e data",
+      "Toda afirmação leva à página de origem",
+      "Pergunte ao edital e veja a página da resposta",
     ],
   },
   {
     id: "checklist",
-    label: "Checklist de habilitação",
-    title: "O que o edital pede, ao lado do que você tem",
+    label: "Checklist",
+    title: "Descubra a cláusula que desclassifica antes da sessão",
     description:
-      "Lista de documentos de habilitação com o que está em dia, o que vence e o que falta.",
+      "Os documentos que o edital exige, lado a lado com o que a sua empresa tem: em dia, vencendo ou faltando.",
     bullets: [
-      "Documentos exigidos extraídos do edital",
-      "Cada item marcado como em dia, vencendo ou faltando",
-      "A Qore mostra o risco. Quem decide a habilitação é a comissão",
+      "Exigências extraídas do edital",
+      "Cada item: em dia, vencendo ou faltando",
+      "A Qore mostra o risco. A comissão decide a habilitação",
     ],
   },
   {
     id: "prazos",
-    label: "Prazos e certidões",
-    title: "Prazos e certidões sem susto",
-    description: "Sessão, esclarecimento e vencimento de certidão no mesmo calendário.",
+    label: "Prazos",
+    title: "Nenhum prazo, nenhuma certidão vencida",
+    description:
+      "Sessão, esclarecimento e validade de certidão no mesmo calendário, com aviso antes de cada data.",
     bullets: [
       "Aviso por e-mail antes de cada prazo",
-      "Certidão perto de vencer aparece antes da disputa",
+      "Certidão vencendo aparece antes da disputa",
       "Calendário da equipe inteira",
     ],
   },
   {
     id: "proposta",
     label: "Proposta",
-    title: "A pasta da proposta, pronta para revisar",
+    title: "A pasta da proposta chega montada",
     description:
-      "Documentos e modelos preenchidos com os dados da empresa, reunidos para você conferir e enviar.",
+      "Modelos preenchidos com o cadastro da empresa e os documentos que o edital pede. Você revisa e envia.",
     bullets: [
-      "Modelos preenchidos com o cadastro da empresa",
-      "Conferência dos documentos que o edital exige",
+      "Modelos com os dados da empresa",
+      "Conferência dos documentos exigidos",
       "Revisão humana antes de exportar",
     ],
   },
   {
     id: "equipe",
     label: "Equipe",
-    title: "Analista e gestor no mesmo painel",
-    description: "Cada pessoa vê o que precisa, e o gestor acompanha os prazos de todos.",
-    bullets: ["Papéis para analista e gestor", "Convite por e-mail", "Visão de prazos da equipe"],
+    title: "Cada pessoa vê o que é dela. O gestor vê tudo.",
+    description: "Analista, jurídico e gestor no mesmo painel, com os prazos de todos à vista.",
+    bullets: ["Papéis para analista e gestor", "Convite por e-mail", "Prazos da equipe numa tela"],
   },
 ];

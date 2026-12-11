@@ -66,7 +66,7 @@ describe("rendered landing page", () => {
     await expect(page.getByRole("button", { name: "Buscar editais" }).isVisible()).resolves.toBe(
       true
     );
-    await expect(page.locator("#faq details").count()).resolves.toBe(14);
+    await expect(page.locator("#faq details").count()).resolves.toBe(15);
     await context.close();
   });
 
@@ -85,15 +85,61 @@ describe("rendered landing page", () => {
     await page.close();
   });
 
-  it("opens the trial dialog on demand and keeps the typed search", async () => {
+  it.each([
+    [375, 812],
+    [1440, 900],
+  ])("keeps the version selector off the hero text at %ipx", async (width, height) => {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto(baseUrl);
+    const selector = await page.getByRole("group", { name: "Versão da busca" }).boundingBox();
+    const heroTexts = await Promise.all([
+      page.getByText("Licitações públicas · dados oficiais do PNCP", { exact: true }).boundingBox(),
+      page.locator("#hero-title").boundingBox(),
+    ]);
+    expect(selector).not.toBeNull();
+    heroTexts.forEach((text) => {
+      expect(text).not.toBeNull();
+      if (!selector || !text) return;
+      const overlaps =
+        selector.x < text.x + text.width &&
+        text.x < selector.x + selector.width &&
+        selector.y < text.y + text.height &&
+        text.y < selector.y + selector.height;
+      expect(overlaps).toBe(false);
+    });
+    await page.close();
+  });
+
+  it.each(["a", "b"])("squares the hero search corners in version %s", async (variant) => {
+    const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+    await page.goto(`${baseUrl}?versao=${variant}`);
+    await page.locator(`[data-search-variant="${variant}"]`).waitFor();
+    const radii = await page.evaluate(() => {
+      const panel = document.querySelector(".hero-search");
+      const parts = [
+        panel,
+        panel?.querySelector("input"),
+        panel?.querySelector('button[type="submit"]'),
+        ...(panel?.querySelectorAll("button:not([type='submit'])") ?? []),
+      ];
+      return parts.map((part) => (part ? getComputedStyle(part).borderRadius : "missing"));
+    });
+    expect(radii.length).toBeGreaterThan(3);
+    radii.forEach((radius) => expect(radius).toBe("0px"));
+    await page.close();
+  });
+
+  it("opens the auth dialog on demand and keeps the typed search", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
     await page.getByRole("searchbox").fill("ab");
     await page.getByRole("button", { name: "Buscar editais" }).click();
     await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
-    await page.getByRole("button", { name: "Fale com nosso time" }).first().click();
-    const dialog = page.getByRole("dialog", { name: "Fale com nosso time" });
-    await dialog.getByLabel(/^Nome/).waitFor({ state: "visible", timeout: 10_000 });
+    await page.getByRole("button", { name: "Testar 7 dias grátis" }).first().click();
+    const dialog = page.getByRole("dialog");
+    await dialog
+      .getByRole("tab", { name: "Criar conta", selected: true })
+      .waitFor({ state: "visible", timeout: 10_000 });
     await page.keyboard.press("Escape");
     await expect(page.getByRole("searchbox").inputValue()).resolves.toBe("ab");
     await page.close();
@@ -115,11 +161,12 @@ describe("rendered landing page", () => {
   it("opens and closes an FAQ answer natively", async () => {
     const page = await browser.newPage();
     await page.goto(baseUrl);
-    const question = page.locator("#faq summary").first();
-    await question.click();
     await expect(page.locator("#faq details").first().getAttribute("open")).resolves.toBe("");
+    const question = page.locator("#faq summary").nth(1);
     await question.click();
-    await expect(page.locator("#faq details").first().getAttribute("open")).resolves.toBeNull();
+    await expect(page.locator("#faq details").nth(1).getAttribute("open")).resolves.toBe("");
+    await question.click();
+    await expect(page.locator("#faq details").nth(1).getAttribute("open")).resolves.toBeNull();
     await page.close();
   });
 
@@ -226,17 +273,23 @@ describe("rendered landing page", () => {
       });
       await page.goto(`${baseUrl}/?cnpj=11222333000181`);
       const isStateA = Boolean(process.env.NEXT_PUBLIC_APP_URL?.trim());
-      const cta = page.getByRole("button", {
-        name: isStateA ? "Criar conta e ver a lista" : "Quero acesso e a lista",
+      await page.getByRole("button", { name: "Quero acesso e a lista" }).click({ timeout: 10_000 });
+      const dialog = page.getByRole("dialog", {
+        name: "Veja a lista completa com a aderência de cada edital.",
       });
-      await cta.click({ timeout: 10_000 });
-      const dialog = page.getByRole("dialog");
-      await dialog.getByText(`Empresa: ${longName}`).waitFor({ timeout: 10_000 });
+      await dialog.getByText(longName).waitFor({ timeout: 10_000 });
+      expect(await dialog.getByLabel("CNPJ", { exact: true }).inputValue()).toBe(
+        "11.222.333/0001-81"
+      );
       if (!isStateA) {
-        await dialog.getByLabel("E-mail").fill("ana@empresa.com.br");
-        await dialog.getByRole("button", { name: "Quero acesso e a lista" }).click();
-        await dialog.getByText("Pronto, guardamos o seu CNPJ").waitFor({ timeout: 10_000 });
+        await dialog.getByLabel("Nome", { exact: true }).fill("Ana Souza");
+        await dialog.getByLabel("E-mail", { exact: true }).fill("ana@empresa.com.br");
+        await dialog.getByLabel("Senha", { exact: true }).fill("Licita#2026x");
+        await dialog.getByLabel("Repetir senha", { exact: true }).fill("Licita#2026x");
+        await dialog.getByRole("button", { name: "Criar conta grátis" }).click();
+        await page.getByRole("heading", { name: "Conta criada" }).waitFor({ timeout: 10_000 });
         expect(new URLSearchParams(posted).get("cnpj")).toBe("11222333000181");
+        expect(posted).not.toContain("Licita");
       }
       await page.close();
     });

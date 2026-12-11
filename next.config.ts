@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
-import { assertPlaceholderPolicy } from "./src/config/placeholders";
+import { assertLaunchPolicy } from "./src/config/launch-guard";
 
-assertPlaceholderPolicy();
+assertLaunchPolicy();
 
 const nextConfig: NextConfig = {
   output: "export",

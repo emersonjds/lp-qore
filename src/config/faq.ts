@@ -3,7 +3,8 @@ import type { FAQItem } from "@/types";
 export const faqContent = {
   eyebrow: "Dúvidas",
   title: "Perguntas frequentes",
-  contactPrompt: "Não achou sua dúvida?",
+  intro: "O básico sobre PNCP, edital, cobertura e preço.",
+  contactPrompt: "Ficou com dúvida?",
   contactLabel: "Fale com nosso time",
 } as const;
 
@@ -34,9 +35,9 @@ export const faqItems: readonly FAQItem[] = [
       "É a Classificação Nacional de Atividades Econômicas, o código que diz o que a empresa faz. Ele aparece no cartão CNPJ da Receita Federal. A Qore usa os CNAEs da sua empresa para montar o radar de editais.",
   },
   {
-    question: "Por que só São Paulo?",
+    question: "Onde a Qore funciona hoje?",
     answer:
-      "A Qore cobre o estado de São Paulo. Preferimos cobrir bem uma região a cobrir várias pela metade.",
+      "Começamos pelo estado de São Paulo, com os 645 municípios. Cada região entra quando a cobertura estiver no mesmo nível.",
   },
   {
     question: "Buscar editais é grátis?",
@@ -58,12 +59,17 @@ export const faqItems: readonly FAQItem[] = [
       "Você conta o porte da empresa e quantas licitações disputa por mês. Nosso time libera a licença de teste de 7 dias e acompanha os primeiros passos, em horário comercial.",
   },
   {
+    question: "Quanto custa a Qore?",
+    answer:
+      "Essencial R$ 199/mês, Profissional R$ 399/mês e Consultoria R$ 199 por CNPJ (mínimo de 5). Contratos fechados até 30/06/2027 têm 20% de desconto por 12 meses.",
+  },
+  {
     question: "A Qore garante a habilitação da minha empresa?",
     answer:
       "Não. A Qore mostra os documentos que o edital exige e os riscos que encontra, como uma certidão perto de vencer. Quem decide a habilitação é a comissão de contratação.",
   },
   {
-    question: "O resumo do edital é feito por IA?",
+    question: "O resumo do edital é feito por\u00a0IA?",
     answer:
       "Sim. Todo resumo mostra que foi gerado por IA, a fonte (o edital, com a página) e a data de geração. Confira o edital antes de decidir.",
   },
@@ -74,6 +80,6 @@ export const faqItems: readonly FAQItem[] = [
   {
     question: "Existe aplicativo para celular?",
     answer:
-      "O aplicativo para iOS e Android está em desenvolvimento. O painel já funciona no navegador do celular.",
+      "Sim. O aplicativo da Qore para iOS e Android escaneia documentos para PDF, faz a assinatura eletrônica com certificado em nuvem e avisa prazos e sessões por notificação. O painel também funciona no navegador do celular.",
   },
 ];

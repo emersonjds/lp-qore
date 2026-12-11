@@ -39,7 +39,7 @@ const INITIAL_VALUES: ContactFormValues = {
 const CONTROL_CLASS =
   "w-full rounded-md border border-input bg-card px-3.5 text-base text-foreground shadow-sm outline-none focus-visible:border-primary aria-invalid:border-destructive";
 
-interface FieldShellProps {
+export interface FieldShellProps {
   id: string;
   label: string;
   isRequired: boolean;
@@ -47,7 +47,7 @@ interface FieldShellProps {
   children: ReactNode;
 }
 
-const FieldShell = ({ id, label, isRequired, error, children }: FieldShellProps) => (
+export const FieldShell = ({ id, label, isRequired, error, children }: FieldShellProps) => (
   <div className="flex flex-col gap-1">
     <label htmlFor={id} className="text-label-md text-foreground">
       {label}

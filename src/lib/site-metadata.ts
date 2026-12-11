@@ -7,6 +7,7 @@ interface RootMetadataInput {
   ogTitle: string;
   ogDescription: string;
   siteUrl: string;
+  launched?: boolean;
 }
 
 interface PageMetadataInput {
@@ -15,6 +16,10 @@ interface PageMetadataInput {
   description: string;
   path: string;
 }
+
+type Environment = Readonly<Record<string, string | undefined>>;
+
+export const isLaunched = (env: Environment = process.env): boolean => env.QORE_LAUNCH === "true";
 
 const OG_IMAGE_URL = "/og.png?v=2";
 
@@ -46,13 +51,14 @@ export const buildRootMetadata = ({
   ogTitle,
   ogDescription,
   siteUrl,
+  launched = isLaunched(),
 }: RootMetadataInput): Metadata => ({
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${siteName}` },
   description,
   alternates: buildAlternates("/"),
   ...buildSharing(siteName, "/", ogTitle, ogDescription),
-  robots: { index: true, follow: true },
+  robots: { index: launched, follow: launched },
 });
 
 export const buildPageMetadata = ({

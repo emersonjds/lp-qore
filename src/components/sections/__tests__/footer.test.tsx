@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TRIAL_FORM_FIELDS } from "@/lib/trial-form";
 import { Footer } from "../footer";
 
 const emptyLegal = {
@@ -13,9 +12,10 @@ const emptyLegal = {
 };
 
 describe("Footer", () => {
-  it("links to contact and privacy and states the coverage", () => {
+  it("links to contact and privacy without a coverage line", () => {
     render(<Footer year={2026} legal={emptyLegal} />);
-    expect(screen.getByRole("link", { name: "Falar com a gente" })).toHaveAttribute(
+    expect(screen.getByRole("contentinfo")).toHaveClass("bg-ink-950");
+    expect(screen.getByRole("link", { name: "Fale com nosso time" })).toHaveAttribute(
       "href",
       "/contato/"
     );
@@ -23,10 +23,18 @@ describe("Footer", () => {
       "href",
       "/privacidade/"
     );
-    expect(screen.getByText("Editais abertos em SP, em um só lugar.")).toBeInTheDocument();
-    expect(screen.getByText("Cobertura: estado de São Paulo.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Os editais que combinam com os produtos da sua empresa, em um só lugar.")
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/São Paulo/)).not.toBeInTheDocument();
     expect(screen.getByText(/© 2026 Qore/)).toBeInTheDocument();
     expect(screen.queryByText(/CNPJ/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Falar com a gente")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Carreiras" })).toHaveAttribute("href", "/carreiras/");
+    expect(screen.getByRole("link", { name: "Buscar editais" })).toHaveAttribute(
+      "href",
+      "/#busca-editais"
+    );
   });
 
   it("prints the legal line once the company is set", () => {
@@ -54,16 +62,23 @@ describe("Footer", () => {
     expect(form).toHaveAttribute("netlify-honeypot", "bot-field");
     expect(form).toHaveAttribute("hidden");
     const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
-    expect(fields).toEqual(["email", "tender_id", "tender_object", "cnpj", "consent", "bot-field"]);
+    expect(fields).toEqual(["nome", "email", "cnpj", "plano", "origem", "bot-field"]);
   });
 
-  it("ships the hidden licenca-teste twin with the trial form fields", () => {
+  it("ships only the acesso and candidatura detection forms, no trial form", () => {
     const { container } = render(<Footer year={2026} legal={emptyLegal} />);
-    const form = container.querySelector('form[name="licenca-teste"]');
+    const names = [...container.querySelectorAll("form")].map((form) => form.getAttribute("name"));
+    expect(names).toEqual(["acesso", "candidatura"]);
+    expect(container.querySelector('input[name="password"]')).toBeNull();
+  });
+
+  it("ships the hidden candidatura twin with the application fields", () => {
+    const { container } = render(<Footer year={2026} legal={emptyLegal} />);
+    const form = container.querySelector('form[name="candidatura"]');
     expect(form).toHaveAttribute("data-netlify", "true");
     expect(form).toHaveAttribute("hidden");
     const fields = [...(form?.querySelectorAll("input") ?? [])].map((input) => input.name);
-    expect(fields).toEqual([...TRIAL_FORM_FIELDS]);
+    expect(fields).toEqual(["name", "email", "linkedin", "phone", "vaga", "message", "bot-field"]);
   });
 
   it("states that the qualification decision belongs to the procurement board", () => {
@@ -73,5 +88,12 @@ describe("Footer", () => {
         "A Qore informa riscos e prazos. A decisão de habilitação é da comissão de contratação."
       )
     ).toBeInTheDocument();
+  });
+
+  it("shows both official store badges, opening the auth dialog until the links exist", () => {
+    render(<Footer year={2026} legal={emptyLegal} />);
+    ["Baixe na App Store", "Disponível no Google Play"].forEach((name) =>
+      expect(screen.getByRole("button", { name })).toHaveClass("bg-black")
+    );
   });
 });

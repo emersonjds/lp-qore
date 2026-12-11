@@ -6,6 +6,11 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
+        "display-1",
+        "display-2",
+        "display-stat",
+        "eyebrow",
+        "body-xl",
         "headline-xl",
         "headline-xl-mobile",
         "headline-lg",

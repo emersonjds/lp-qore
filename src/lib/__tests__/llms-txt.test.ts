@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { faqItems } from "@/config/faq";
 import { marketStats } from "@/config/market-data";
-import { placeholderBlocks, placeholderStrings } from "@/config/placeholders";
 import { buildLlmsFullTxt, buildLlmsTxt } from "../llms-txt";
 
 const SITE_URL = "https://preview.qore.com.br";
@@ -13,14 +12,18 @@ describe("buildLlmsTxt", () => {
     const [title, blank, quote] = summary.split("\n");
     expect(title).toBe("# Qore");
     expect(blank).toBe("");
-    expect(quote).toMatch(/^> .*PNCP/);
+    expect(quote).toMatch(/^> Encontre os editais certos .*Teste 7 dias grátis\.$/);
   });
 
   it("says who it is for, the SP-only coverage, how it works and the free trial", () => {
     expect(summary).toContain("## Para quem é");
-    expect(summary).toContain("quem vende ao governo");
-    expect(summary).toContain("Cobertura: estado de São Paulo.");
-    expect(summary).toContain("1. Informe o CNPJ:");
+    expect(summary).toContain("Licitar não precisa ser um departamento inteiro");
+    expect(summary).toContain("645 municípios de São Paulo");
+    expect(summary).not.toContain("Começando por São Paulo.");
+    expect(summary).toContain(
+      "Encontre os editais certos para a sua empresa, entenda cada um com a página citada e não perca nenhum prazo."
+    );
+    expect(summary).toContain("1. Digite o CNPJ:");
     expect(summary).toContain("7 dias grátis, sem cartão de crédito");
   });
 
@@ -50,17 +53,12 @@ describe("buildLlmsFullTxt", () => {
 
   it("describes the features", () => {
     expect(full).toContain("## Funcionalidades");
-    expect(full).toContain("- Os editais certos chegam até você:");
+    expect(full).toContain("- Veja o edital antes de o concorrente abrir o e-mail:");
   });
 });
 
 describe("llms files", () => {
-  it("never carry example content (testimonials, plans, team)", () => {
-    const fakeStrings = placeholderStrings(placeholderBlocks);
-    expect(fakeStrings.length).toBeGreaterThan(0);
-    [summary, full].forEach((text) =>
-      expect(fakeStrings.filter((fake) => text.includes(fake))).toEqual([])
-    );
-    expect(full).not.toMatch(/Exemplo|Planos/);
+  it("never carry example content", () => {
+    [summary, full].forEach((text) => expect(text).not.toMatch(/Exemplo/));
   });
 });

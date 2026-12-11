@@ -2,15 +2,14 @@ import type { CoverageMunicipality } from "@/types";
 
 export const coverageContent = {
   eyebrow: "Cobertura",
-  title: "Editais de prefeituras de todo o estado de SP, direto do PNCP",
+  title: "Todas as cidades têm licitações esperando pela sua proposta",
+  subtitle: "Começando pelos 645 municípios de São Paulo",
   caption:
     "Alguns dos municípios com editais publicados no PNCP. A Qore cobre os demais municípios do estado.",
   sources:
     "Fontes: PNCP (Portal Nacional de Contratações Públicas) e Receita Federal, via BrasilAPI.",
   disclaimer:
     "Os brasões são símbolos oficiais dos municípios, exibidos só para indicar a cobertura. Não indicam parceria nem contrato.",
-  pause: "Pausar",
-  resume: "Retomar",
   creditsTitle: "Créditos dos brasões",
   altPrefix: "Brasão de",
 } as const;
@@ -49,6 +48,7 @@ export const coverageMunicipalities: readonly CoverageMunicipality[] = [
   {
     slug: "sao-bernardo-do-campo",
     name: "São Bernardo do Campo",
+    shortName: "São Bernardo",
     src: "/brands/prefeituras/sao-bernardo-do-campo.webp",
     width: 89,
     height: 112,
