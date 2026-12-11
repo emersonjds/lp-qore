@@ -269,6 +269,83 @@ html {
   scroll-padding-top: 4.5rem;
 }
 
+.hero-search {
+  transition: background-color 300ms ease;
+}
+
+[data-search-variant="a"] .hero-search {
+  --color-foreground: var(--color-snow);
+  --color-muted-foreground: var(--color-snow-muted);
+  --color-card: rgb(232 240 250 / 0.06);
+  --color-border: rgb(52 211 153 / 0.3);
+  --color-accent: rgb(52 211 153 / 0.14);
+  --color-input: rgb(52 211 153 / 0.5);
+  --color-destructive-text: #fda4af;
+  background: rgb(11 28 48 / 0.6);
+  border: 1px solid rgb(52 211 153 / 0.2);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+[data-search-variant="a"] .hero-search [data-variant="outline"] {
+  color: var(--color-luz-soft);
+}
+
+[data-search-variant="a"] .hero-search input,
+[data-search-variant="a"] .hero-search #resultados {
+  --color-foreground: var(--color-ink-900);
+  --color-muted-foreground: #475569;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-accent: #f1f5f9;
+  --color-input: #cbd5e1;
+  --color-destructive-text: #be123c;
+}
+
+[data-search-variant="a"] .hero-search #resultados:not([hidden]) {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+[data-search-variant="b"] .hero-search-band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -2.25rem;
+  left: -100vw;
+  right: -100vw;
+  height: 400vh;
+  background: linear-gradient(to bottom, transparent, var(--color-background) 2.25rem);
+  pointer-events: none;
+}
+
+[data-search-variant="b"] .hero-search {
+  background: var(--color-card);
+  box-shadow:
+    0 1px 2px rgb(11 28 48 / 0.06),
+    0 20px 48px -20px rgb(11 28 48 / 0.22);
+}
+
+[data-search-variant="b"] .hero-search [data-variant="outline"] {
+  border-color: transparent;
+  background: var(--color-surface-low);
+}
+
+[data-search-variant="b"] .hero-after-search,
+[data-search-variant="b"] #cobertura {
+  --color-snow: var(--color-ink-900);
+  --color-snow-muted: #475569;
+  --color-luz-soft: var(--color-primary);
+  --color-luz: #059669;
+}
+
+[data-search-variant="b"] #cobertura figure {
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
 @layer components {
   .scroll-progress {
     visibility: hidden;

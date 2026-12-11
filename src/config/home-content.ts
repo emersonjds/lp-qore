@@ -12,10 +12,10 @@ export const trialContent = {
 } as const;
 
 export const heroContent = {
-  eyebrow: "Licitações em São Paulo · dados do PNCP",
-  titleLines: ["Os editais de SP", "que combinam com", "a sua empresa."],
+  eyebrow: "Licitações públicas · dados oficiais do PNCP",
+  titleLines: ["O governo compra todo dia.", "A Qore mostra o que", "a sua empresa pode vender."],
   subtitle:
-    "A Qore lê o PNCP, resume cada edital citando a página e avisa dos prazos e das certidões. Busque agora, sem cadastro.",
+    "A Qore lê o PNCP, encontra os editais da sua empresa e resume cada um citando a página. Você só decide onde competir.",
   trialCta: "Testar 7 dias grátis",
   trialChecks: ["Sem cartão de crédito", "Acesso liberado pelo nosso time"],
   notifications: [
@@ -27,6 +27,13 @@ export const heroContent = {
     { label: "Prazo em 3 dias", title: "Sessão pública · Manutenção predial", meta: "Prazo" },
     { label: "Certidão vence em 7 dias", title: "CND federal", meta: "Certidão" },
   ],
+  searchVariants: {
+    legend: "Versão da busca",
+    options: [
+      { value: "a", label: "Versão A" },
+      { value: "b", label: "Versão B" },
+    ],
+  },
 } as const;
 
 export const howItWorksContent: {
