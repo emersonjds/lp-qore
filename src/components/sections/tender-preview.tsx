@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   Building2,
+  CalendarClock,
+  CalendarDays,
   ChevronLeft,
   ExternalLink,
   FileText,
@@ -22,12 +24,15 @@ import {
   buildPncpUrl,
   describeDeadline,
   fetchTender,
+  formatTenderDate,
   formatTenderValue,
   type Tender,
 } from "@/lib/tender-search";
 import { toSentenceCase } from "@/lib/tender-title";
 import { GateButton } from "./gate-button";
+import { SimilarTenders } from "./similar-tenders";
 import { DeadlineChip } from "./tender-card";
+import { TenderTimeline } from "./tender-timeline";
 
 type View =
   | { kind: "loading" }
@@ -164,6 +169,16 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
         [MapPin, tenderCopy.fields.city, tender.city],
         [Gavel, tenderCopy.fields.modality, tender.modality],
         [Wallet, tenderCopy.fields.value, formatTenderValue(tender.value)],
+        [
+          CalendarDays,
+          tenderCopy.fields.publishedAt,
+          tender.publishedAt ? formatTenderDate(tender.publishedAt) : "",
+        ],
+        [
+          CalendarClock,
+          tenderCopy.fields.opensAt,
+          tender.opensAt ? formatTenderDate(tender.opensAt) : "",
+        ],
       ]
     : [];
 
@@ -172,7 +187,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
       id="conteudo"
       tabIndex={-1}
       aria-busy={view.kind === "loading"}
-      className="min-h-[80svh] pb-32 lg:pb-16"
+      className="min-h-[80svh] pb-32 lg:pb-0"
     >
       <section data-tone="dark" className="relative isolate overflow-hidden bg-mesh-dark text-snow">
         <span aria-hidden="true" className="bg-grain absolute inset-0 -z-10" />
@@ -291,6 +306,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
                     </div>
                   ))}
               </dl>
+              <TenderTimeline tender={tender} />
               <PncpLink href={tender.pncpUrl} label={tenderCopy.pncpLink} />
               <SummaryPreview>
                 <GateButton
@@ -355,6 +371,7 @@ export const TenderPreview = ({ appUrl }: TenderPreviewProps) => {
           </div>
         )}
       </Container>
+      {tender && <SimilarTenders key={tender.id} tender={tender} />}
     </main>
   );
 };
