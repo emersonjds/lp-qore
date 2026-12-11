@@ -1,54 +1,65 @@
-import type { Plan, PlaceholderBlock } from "@/types";
+import type { Plan } from "@/types";
+
+export const LAUNCH_DISCOUNT = 0.2;
 
 export const plansContent = {
   eyebrow: "Planos",
-  title: "Um plano para o tamanho da sua operação",
-  description: "Peça a licença de teste de 7 dias e veja a Qore com os dados da sua empresa.",
-  banner: "Exemplo: valores e limites ainda não definidos",
-  priceSuffix: "/mês",
-  cta: "Fale com nosso time",
-  largeCompanies: "Empresa grande ou com necessidades próprias?",
-  note: "A licença de teste de 7 dias é liberada pelo nosso time depois do contato.",
+  title: "Um plano para cada forma de disputar",
+  lead: "Comece com 7 dias grátis. Sem cartão de crédito.",
+  launchCondition:
+    "20% nos primeiros 12 meses para contratos fechados até 30/06/2027. Depois, vale a tabela.",
+  discountBadge: "-20%",
+  units: { month: "/mês", cnpj: "por CNPJ" },
+  labels: {
+    listPrice: "Preço de tabela:",
+    launchPrice: "Preço de lançamento:",
+  },
+  contactPrompt: "Empresa grande ou com necessidades próprias?",
+  contactLabel: "Fale com nosso time",
 } as const;
 
-export const plans: PlaceholderBlock<Plan> = {
-  placeholder: true,
-  items: [
-    {
-      id: "essencial",
-      name: "Essencial",
-      audience: "Para quem está começando a vender ao governo",
-      priceLabel: "R$ 000",
-      features: [
-        "Radar de editais de SP",
-        "Resumo do edital gerado por IA, com a página citada",
-        "Aviso de prazos por e-mail",
-        "Cofre de documentos com aviso de vencimento",
-      ],
-    },
-    {
-      id: "profissional",
-      name: "Profissional",
-      audience: "Para a empresa que disputa editais toda semana",
-      priceLabel: "R$ 000",
-      badge: "Mais escolhido",
-      features: [
-        "Tudo do Essencial",
-        "Checklist de habilitação por edital",
-        "Pasta de proposta com modelos preenchidos",
-        "Equipe com papéis de analista e gestor",
-      ],
-    },
-    {
-      id: "consultoria",
-      name: "Consultoria",
-      audience: "Para quem cuida de vários CNPJs",
-      priceLabel: "R$ 000",
-      features: [
-        "Tudo do Profissional",
-        "Várias empresas em um só acesso",
-        "Visão dos prazos de todos os clientes",
-      ],
-    },
-  ],
-};
+export const plans: readonly Plan[] = [
+  {
+    id: "essencial",
+    name: "Essencial",
+    audience: "Para quem disputa as próprias licitações",
+    listPrice: 199,
+    unit: "month",
+    cta: "Testar o Essencial",
+    features: [
+      "Radar de editais do seu CNPJ",
+      "Aviso diário por e-mail",
+      "Resumo do edital com a página citada",
+      "Prazos e certidões no calendário",
+    ],
+  },
+  {
+    id: "profissional",
+    name: "Profissional",
+    audience: "Para equipes que disputam toda semana",
+    listPrice: 399,
+    unit: "month",
+    cta: "Testar o Profissional",
+    badge: "Mais escolhido",
+    features: [
+      "Tudo do Essencial",
+      "Checklist de habilitação",
+      "Pacote de proposta",
+      "Equipe com papéis e convites",
+    ],
+  },
+  {
+    id: "consultoria",
+    name: "Consultoria",
+    audience: "Para consultores com várias empresas",
+    listPrice: 199,
+    unit: "cnpj",
+    cta: "Testar a Consultoria",
+    features: [
+      "Várias empresas em um só login",
+      "Prazos de todos os clientes numa tela",
+      "Dados de cada cliente separados",
+      "Mínimo de 5 CNPJs",
+    ],
+  },
+];

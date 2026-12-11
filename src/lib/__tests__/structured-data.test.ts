@@ -54,15 +54,28 @@ describe("buildStructuredData", () => {
     });
   });
 
-  it("describes the web app without an offer while prices are not public", () => {
-    const software = buildStructuredData(input)["@graph"][2];
+  it("describes the web app with one BRL offer per plan at its list price", () => {
+    const software = buildStructuredData({
+      ...input,
+      offers: [
+        { name: "Essencial", listPrice: 199 },
+        { name: "Profissional", listPrice: 399 },
+      ],
+    })["@graph"][2];
     expect(software).toMatchObject({
       name: "Qore",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       url: "https://preview.qore.com.br/",
+      offers: [
+        { "@type": "Offer", name: "Essencial", price: "199.00", priceCurrency: "BRL" },
+        { "@type": "Offer", name: "Profissional", price: "399.00", priceCurrency: "BRL" },
+      ],
     });
-    expect(JSON.stringify(software)).not.toMatch(/offers|price/);
+  });
+
+  it("leaves offers out when no plan is given", () => {
+    expect(JSON.stringify(buildStructuredData(input)["@graph"][2])).not.toMatch(/offers|price/);
   });
 
   it("never publishes ratings, reviews or legal fields that are still empty", () => {

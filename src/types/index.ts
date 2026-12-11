@@ -23,11 +23,6 @@ export interface HowItWorksStep {
   description: string;
 }
 
-export interface PlaceholderBlock<T> {
-  placeholder: boolean;
-  items: readonly T[];
-}
-
 export interface CoverageMunicipality {
   slug: string;
   name: string;
@@ -52,7 +47,8 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  company: string;
+  city: string;
+  avatar: string;
   tenureMonths: number;
   rating: 5;
 }
@@ -63,7 +59,9 @@ export interface Plan {
   id: PlanId;
   name: string;
   audience: string;
-  priceLabel: string;
+  listPrice: number;
+  unit: "month" | "cnpj";
+  cta: string;
   badge?: string;
   features: readonly string[];
 }
@@ -71,7 +69,7 @@ export interface Plan {
 export interface TeamMember {
   name: string;
   role: string;
-  bio: string;
+  avatar: string;
 }
 
 export type FeatureScreenId = "radar" | "resumo" | "checklist" | "prazos" | "proposta" | "equipe";

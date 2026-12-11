@@ -7,6 +7,7 @@ interface StructuredDataInput {
   description: string;
   faqItems: readonly FAQItem[];
   legal: LegalIdentity;
+  offers?: readonly { name: string; listPrice: number }[];
 }
 
 interface BreadcrumbsInput {
@@ -47,6 +48,7 @@ export const buildStructuredData = ({
   description,
   faqItems,
   legal,
+  offers = [],
 }: StructuredDataInput) => {
   const homeUrl = absoluteUrl(siteUrl, "/");
   return {
@@ -82,6 +84,14 @@ export const buildStructuredData = ({
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         inLanguage: "pt-BR",
+        ...(offers.length > 0 && {
+          offers: offers.map((offer) => ({
+            "@type": "Offer",
+            name: offer.name,
+            price: offer.listPrice.toFixed(2),
+            priceCurrency: "BRL",
+          })),
+        }),
       },
       {
         "@type": "FAQPage",
