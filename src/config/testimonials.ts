@@ -10,15 +10,17 @@ export const testimonialsContent = {
   labels: {
     list: "Depoimentos de clientes",
     rating: (stars: number) => `Nota ${stars} de 5`,
+    brand: (company: string) => `Marca ${company}`,
   },
 } as const;
 
 export const testimonials: readonly Testimonial[] = [
   {
     name: "Mariana Duarte",
-    role: "Sócia, distribuidora de material de escritório",
+    role: "Sócia, papelaria e material de escritório",
     city: "Campinas",
     avatar: "/avatars/mariana.svg",
+    company: { name: "Pautaviva Papelaria", monogram: "P", color: "#6d28d9" },
     tenureMonths: 4,
     rating: 5,
     quote:
@@ -26,9 +28,10 @@ export const testimonials: readonly Testimonial[] = [
   },
   {
     name: "Ricardo Almeida",
-    role: "Gerente de licitações, manutenção predial",
+    role: "Gerente de licitações, loja de material de construção",
     city: "Sorocaba",
     avatar: "/avatars/ricardo.svg",
+    company: { name: "Tijolar Materiais de Construção", monogram: "T", color: "#b91c1c" },
     tenureMonths: 6,
     rating: 5,
     quote:
@@ -36,18 +39,20 @@ export const testimonials: readonly Testimonial[] = [
   },
   {
     name: "Patrícia Nogueira",
-    role: "Consultora de licitações",
+    role: "Coordenadora de licitações, grupo de pavimentação",
     city: "São Paulo",
     avatar: "/avatars/patricia.svg",
+    company: { name: "Asfaltrilha Pavimentação", monogram: "A", color: "#3f3f46" },
     tenureMonths: 5,
     rating: 5,
     quote: "Atendo nove empresas. Ver os prazos de todas numa tela só mudou a minha semana.",
   },
   {
     name: "André Matsumoto",
-    role: "Diretor comercial, empresa de TI",
+    role: "Diretor comercial, equipamentos táticos para forças policiais",
     city: "São José dos Campos",
     avatar: "/avatars/andre.svg",
+    company: { name: "Escudal Equipamentos Táticos", monogram: "E", color: "#1e3a8a" },
     tenureMonths: 3,
     rating: 5,
     quote:
@@ -58,6 +63,7 @@ export const testimonials: readonly Testimonial[] = [
     role: "Proprietária, fornecedora de alimentação escolar",
     city: "Ribeirão Preto",
     avatar: "/avatars/luciana.svg",
+    company: { name: "Merendália Alimentação Escolar", monogram: "M", color: "#15803d" },
     tenureMonths: 4,
     rating: 5,
     quote:
@@ -65,9 +71,10 @@ export const testimonials: readonly Testimonial[] = [
   },
   {
     name: "Fernando Costa",
-    role: "Coordenador comercial, fabricante de mobiliário",
+    role: "Coordenador comercial, locação de máquinas",
     city: "Guarulhos",
     avatar: "/avatars/fernando.svg",
+    company: { name: "Movetra Locação de Máquinas", monogram: "M", color: "#92400e" },
     tenureMonths: 2,
     rating: 5,
     quote:

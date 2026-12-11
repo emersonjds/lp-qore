@@ -39,6 +39,27 @@ describe("Testimonials", () => {
     expect(testimonials).toHaveLength(6);
   });
 
+  it("signs each testimonial with its company's brand, one per sector", () => {
+    render(<Testimonials />);
+    const cards = within(
+      screen.getByRole("list", { name: "Depoimentos de clientes" })
+    ).getAllByRole("listitem");
+    cards.forEach((card, index) => {
+      const { company } = testimonials[index];
+      const brand = within(card).getByRole("img", { name: `Marca ${company.name}` });
+      expect(brand.tagName.toLowerCase()).toBe("svg");
+      expect(within(card).getByText(company.name)).toBeInTheDocument();
+    });
+    expect(testimonials.map((testimonial) => testimonial.company.name)).toEqual([
+      "Pautaviva Papelaria",
+      "Tijolar Materiais de Construção",
+      "Asfaltrilha Pavimentação",
+      "Escudal Equipamentos Táticos",
+      "Merendália Alimentação Escolar",
+      "Movetra Locação de Máquinas",
+    ]);
+  });
+
   it("discloses the testimonials once, without carousel controls", () => {
     render(<Testimonials />);
     expect(screen.getAllByText("Depoimentos ilustrativos")).toHaveLength(1);
