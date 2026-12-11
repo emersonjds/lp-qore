@@ -1,6 +1,23 @@
 import { describe, expect, it } from "vitest";
+import { GET as getLlmsFullTxt } from "../llms-full.txt/route";
+import { GET as getLlmsTxt } from "../llms.txt/route";
 import robots from "../robots";
 import sitemap from "../sitemap";
+
+const SEARCH_AND_AI_CRAWLERS = [
+  "Googlebot",
+  "Bingbot",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+];
 
 describe("sitemap", () => {
   it("lists the home, contact and privacy pages, never the tender preview", () => {
@@ -10,13 +27,31 @@ describe("sitemap", () => {
       "https://qore.com.br/privacidade/",
     ]);
   });
+
+  it("dates every entry with a valid lastmod", () => {
+    sitemap().forEach((entry) =>
+      expect(Number.isNaN(new Date(entry.lastModified ?? "").getTime())).toBe(false)
+    );
+  });
 });
 
 describe("robots", () => {
-  it("allows crawling and points to the sitemap", () => {
+  it("names every search and AI crawler, keeps the catch-all and points to the sitemap", () => {
     expect(robots()).toEqual({
-      rules: [{ userAgent: "*", allow: "/" }],
+      rules: [
+        { userAgent: SEARCH_AND_AI_CRAWLERS, allow: "/" },
+        { userAgent: "*", allow: "/" },
+      ],
       sitemap: "https://qore.com.br/sitemap.xml",
     });
+  });
+});
+
+describe("llms.txt routes", () => {
+  it("serves both files as UTF-8 plain text", async () => {
+    for (const response of [getLlmsTxt(), getLlmsFullTxt()]) {
+      expect(response.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+      expect(await response.text()).toMatch(/^# Qore\n/);
+    }
   });
 });
