@@ -80,6 +80,6 @@ export const faqItems: readonly FAQItem[] = [
   {
     question: "Existe aplicativo para celular?",
     answer:
-      "O aplicativo para iOS e Android está em desenvolvimento. O painel já funciona no navegador do celular.",
+      "Sim. O aplicativo da Qore para iOS e Android escaneia documentos para PDF, faz a assinatura eletrônica com certificado em nuvem e avisa prazos e sessões por notificação. O painel também funciona no navegador do celular.",
   },
 ];
