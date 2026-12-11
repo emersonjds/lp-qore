@@ -1,6 +1,9 @@
 import { isLegalIdentityComplete } from "../lib/legal";
 import type { LegalIdentity, PlaceholderBlock } from "../types";
+import { team } from "./about";
 import { legalIdentity } from "./legal-identity";
+import { plans } from "./plans";
+import { testimonials } from "./testimonials";
 
 type Environment = Readonly<Record<string, string | undefined>>;
 
@@ -12,7 +15,7 @@ export const placeholderCopy = {
   badgePrefix: "Exemplo:",
 } as const;
 
-export const placeholderBlocks: readonly PlaceholderBlock<unknown>[] = [];
+export const placeholderBlocks: readonly PlaceholderBlock<unknown>[] = [testimonials, plans, team];
 
 export const arePlaceholdersEnabled = (env: Environment = process.env): boolean =>
   env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true";

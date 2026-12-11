@@ -1,8 +1,9 @@
 import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import ContactPage from "../contato/page";
 import TenderPage, { metadata as tenderMetadata } from "../edital/page";
 import HomePage from "../page";
+import { testimonialsContent } from "@/config/testimonials";
 import PrivacyPage from "../privacidade/page";
 
 const MASCULINE_BRAND = /\b(o|ao|do|no|pelo) Qore\b/i;
@@ -17,6 +18,8 @@ describe("HomePage", () => {
       "funcionalidades",
       "como-funciona",
       "mercado",
+      "app",
+      "quem-somos",
       "faq",
       "licenca-de-teste",
     ]);
@@ -31,6 +34,26 @@ describe("HomePage", () => {
     const { container } = render(<HomePage />);
     expect(container.querySelector("[data-placeholder]")).toBeNull();
     expect(container.querySelector("#planos")).toBeNull();
+  });
+
+  it("previews testimonials, plans and team behind the flag, each badged as an example", () => {
+    vi.stubEnv("NEXT_PUBLIC_SHOW_PLACEHOLDERS", "true");
+    const { container } = render(<HomePage />);
+    const ids = [...container.querySelectorAll<HTMLElement>("main section[id]")].map(
+      (section) => section.id
+    );
+    expect(ids.slice(4, 9)).toEqual([
+      "mercado",
+      testimonialsContent.id,
+      "planos",
+      "app",
+      "quem-somos",
+    ]);
+    expect(container.querySelectorAll("[data-placeholder]")).toHaveLength(3);
+    container
+      .querySelectorAll("[data-placeholder]")
+      .forEach((block) => expect(block.textContent).toContain("Exemplo:"));
+    vi.unstubAllEnvs();
   });
 
   it("publishes the ten FAQ answers as structured data", () => {
