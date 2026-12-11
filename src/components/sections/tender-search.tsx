@@ -476,7 +476,7 @@ export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
         </p>
       </form>
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 px-1.5 md:px-0">
         <p className="text-label-md text-muted-foreground">{searchCopy.chipsLabel}</p>
         <ul className="flex flex-wrap gap-2">
           {searchCopy.chips.map((chip) => (
@@ -494,7 +494,7 @@ export const TenderSearch = ({ appUrl = null }: TenderSearchProps) => {
           ))}
         </ul>
       </div>
-      <p className="text-caption text-muted-foreground">{cnpjCopy.helper}</p>
+      <p className="px-1.5 text-caption text-muted-foreground md:px-0">{cnpjCopy.helper}</p>
 
       <p role="status" aria-live="polite" className="sr-only">
         {liveMessage}
