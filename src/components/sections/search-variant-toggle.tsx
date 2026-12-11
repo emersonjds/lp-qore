@@ -38,7 +38,7 @@ export const SearchVariantToggle = () => {
   return (
     <fieldset
       data-tone="dark"
-      className="fixed top-20 left-1/2 z-40 flex -translate-x-1/2 gap-1 rounded-full border border-ink-line bg-ink-900/90 p-1 shadow-elevated backdrop-blur"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-40 flex -translate-x-1/2 gap-1 rounded-full border border-ink-line bg-ink-900/90 p-1 shadow-elevated backdrop-blur md:top-20 md:bottom-auto"
     >
       <legend className="sr-only">{heroContent.searchVariants.legend}</legend>
       {heroContent.searchVariants.options.map((option) => (

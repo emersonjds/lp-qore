@@ -85,6 +85,31 @@ describe("rendered landing page", () => {
     await page.close();
   });
 
+  it.each([
+    [375, 812],
+    [1440, 900],
+  ])("keeps the version selector off the hero text at %ipx", async (width, height) => {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.goto(baseUrl);
+    const selector = await page.getByRole("group", { name: "Versão da busca" }).boundingBox();
+    const heroTexts = await Promise.all([
+      page.getByText("Licitações públicas · dados oficiais do PNCP", { exact: true }).boundingBox(),
+      page.locator("#hero-title").boundingBox(),
+    ]);
+    expect(selector).not.toBeNull();
+    heroTexts.forEach((text) => {
+      expect(text).not.toBeNull();
+      if (!selector || !text) return;
+      const overlaps =
+        selector.x < text.x + text.width &&
+        text.x < selector.x + selector.width &&
+        selector.y < text.y + text.height &&
+        text.y < selector.y + selector.height;
+      expect(overlaps).toBe(false);
+    });
+    await page.close();
+  });
+
   it("opens the trial dialog on demand and keeps the typed search", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
@@ -92,7 +117,7 @@ describe("rendered landing page", () => {
     await page.getByRole("button", { name: "Buscar editais" }).click();
     await page.getByText("Digite pelo menos 3 letras.").waitFor({ timeout: 10_000 });
     await page.getByRole("button", { name: "Testar 7 dias grátis" }).first().click();
-    const dialog = page.getByRole("dialog", { name: "Testar 7 dias grátis" });
+    const dialog = page.getByRole("dialog", { name: "Teste a Qore por 7 dias" });
     await dialog.getByLabel(/^Nome/).waitFor({ state: "visible", timeout: 10_000 });
     await page.keyboard.press("Escape");
     await expect(page.getByRole("searchbox").inputValue()).resolves.toBe("ab");
