@@ -274,6 +274,11 @@ html {
   transition: background-color 300ms ease;
 }
 
+[data-search-variant] .hero-search,
+[data-search-variant] .hero-search :is(input, button):not(#resultados *) {
+  border-radius: 0;
+}
+
 [data-search-variant="a"] .hero-search {
   --color-foreground: var(--color-snow);
   --color-muted-foreground: var(--color-snow-muted);

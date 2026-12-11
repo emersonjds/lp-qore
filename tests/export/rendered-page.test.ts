@@ -110,6 +110,25 @@ describe("rendered landing page", () => {
     await page.close();
   });
 
+  it.each(["a", "b"])("squares the hero search corners in version %s", async (variant) => {
+    const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+    await page.goto(`${baseUrl}?versao=${variant}`);
+    await page.locator(`[data-search-variant="${variant}"]`).waitFor();
+    const radii = await page.evaluate(() => {
+      const panel = document.querySelector(".hero-search");
+      const parts = [
+        panel,
+        panel?.querySelector("input"),
+        panel?.querySelector('button[type="submit"]'),
+        ...(panel?.querySelectorAll("button:not([type='submit'])") ?? []),
+      ];
+      return parts.map((part) => (part ? getComputedStyle(part).borderRadius : "missing"));
+    });
+    expect(radii.length).toBeGreaterThan(3);
+    radii.forEach((radius) => expect(radius).toBe("0px"));
+    await page.close();
+  });
+
   it("opens the trial dialog on demand and keeps the typed search", async () => {
     const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
     await page.goto(baseUrl);
