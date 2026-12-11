@@ -69,7 +69,7 @@ export const faqItems: readonly FAQItem[] = [
       "Não. A Qore mostra os documentos que o edital exige e os riscos que encontra, como uma certidão perto de vencer. Quem decide a habilitação é a comissão de contratação.",
   },
   {
-    question: "O resumo do edital é feito por IA?",
+    question: "O resumo do edital é feito por\u00a0IA?",
     answer:
       "Sim. Todo resumo mostra que foi gerado por IA, a fonte (o edital, com a página) e a data de geração. Confira o edital antes de decidir.",
   },
