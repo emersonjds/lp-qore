@@ -505,6 +505,8 @@ describe("TenderSearch by CNPJ", () => {
     const user = await search(ACME);
     await user.click(await screen.findByRole("button", { name: "Quero acesso e a lista" }));
     expect(await screen.findByRole("dialog")).toHaveTextContent("ACME UNIFORMES");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(window.history.state).toBeNull());
   });
 
   it("strips the owner CPF of an MEI and offers alerts when nothing is open", async () => {
@@ -515,13 +517,9 @@ describe("TenderSearch by CNPJ", () => {
     render(<TenderSearch />);
     await search(MEI);
     expect(
-      await screen.findByRole(
-        "heading",
-        {
-          name: "Nenhum edital aberto em SP combina com a atividade desta empresa agora.",
-        },
-        { timeout: 3000 }
-      )
+      await screen.findByRole("heading", {
+        name: "Nenhum edital aberto em SP combina com a atividade desta empresa agora.",
+      })
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Empresa consultada" })).toHaveTextContent(
       "JOAO PEREIRA"
