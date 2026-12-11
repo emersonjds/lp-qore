@@ -26,7 +26,7 @@ export const aboutContent = {
 export const team: readonly TeamMember[] = [
   {
     name: "Emerson Silva",
-    role: "Cofundador · FDE / AI Applied Engineer",
+    role: "FDE / AI Applied Engineer",
   },
   { name: "Jairo Iglesias", role: "FDE / AI Applied Engineer" },
   { name: "Flávio Márcio de Sousa", role: "Data & Machine Learning" },
