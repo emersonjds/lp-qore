@@ -23,6 +23,11 @@ describe("Hero", () => {
     expect(container.querySelector("canvas")).toBeNull();
     expect(
       screen.getByText(
+        "Encontre os editais certos para a sua empresa, entenda cada um com a página citada e não perca nenhum prazo."
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
         "Começando por São Paulo: os 645 municípios e os órgãos do estado. Digite o CNPJ para ver os editais da sua empresa."
       )
     ).toBeInTheDocument();

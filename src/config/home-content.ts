@@ -15,7 +15,7 @@ export const heroContent = {
   eyebrow: "Licitações públicas · dados oficiais do PNCP",
   titleLines: ["O governo compra todo dia.", "A Qore mostra o que", "a sua empresa pode vender."],
   subtitle:
-    "A Qore lê o PNCP, encontra os editais da sua empresa e resume cada um citando a página. Você só decide onde competir.",
+    "Encontre os editais certos para a sua empresa, entenda cada um com a página citada e não perca nenhum prazo.",
   trialCta: "Testar 7 dias grátis",
   trialChecks: ["Sem cartão de crédito", "Acesso liberado pelo nosso time"],
   notifications: [
@@ -83,8 +83,7 @@ export const endCtaContent = {
 } as const;
 
 export const footerContent = {
-  pitch: "Os editais que combinam com a sua empresa, em um só lugar.",
-  coverage: "Começando por São Paulo.",
+  pitch: "Os editais que combinam com os produtos da sua empresa, em um só lugar.",
   disclaimer:
     "A Qore informa riscos e prazos. A decisão de habilitação é da comissão de contratação.",
 } as const;

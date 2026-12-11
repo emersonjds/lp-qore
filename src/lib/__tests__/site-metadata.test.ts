@@ -27,7 +27,7 @@ describe("buildRootMetadata", () => {
 
   it("describes the platform for search results", () => {
     expect(metadata.description).toBe(
-      "Busque editais abertos em SP publicados no PNCP, sem cadastro. Escolha um e acompanhe prazos e riscos de habilitação na Qore."
+      "Encontre os editais certos para a sua empresa, entenda cada um com a página citada e não perca nenhum prazo. Teste 7 dias grátis."
     );
   });
 

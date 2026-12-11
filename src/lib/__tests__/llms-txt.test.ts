@@ -12,13 +12,17 @@ describe("buildLlmsTxt", () => {
     const [title, blank, quote] = summary.split("\n");
     expect(title).toBe("# Qore");
     expect(blank).toBe("");
-    expect(quote).toMatch(/^> .*PNCP/);
+    expect(quote).toMatch(/^> Encontre os editais certos .*Teste 7 dias grátis\.$/);
   });
 
   it("says who it is for, the SP-only coverage, how it works and the free trial", () => {
     expect(summary).toContain("## Para quem é");
     expect(summary).toContain("Licitar não precisa ser um departamento inteiro");
-    expect(summary).toContain("Começando por São Paulo.");
+    expect(summary).toContain("645 municípios de São Paulo");
+    expect(summary).not.toContain("Começando por São Paulo.");
+    expect(summary).toContain(
+      "Encontre os editais certos para a sua empresa, entenda cada um com a página citada e não perca nenhum prazo."
+    );
     expect(summary).toContain("1. Digite o CNPJ:");
     expect(summary).toContain("7 dias grátis, sem cartão de crédito");
   });

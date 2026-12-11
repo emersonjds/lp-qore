@@ -1,4 +1,3 @@
-import { MapPin } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { AppBadge } from "@/components/ui/app-badge";
 import { Logo } from "@/components/ui/logo";
@@ -40,10 +39,6 @@ export const Footer = ({
       <div className="flex flex-col gap-5 lg:col-span-5">
         <Logo variant="inverse" />
         <p className="max-w-sm text-body-lg text-snow">{footerContent.pitch}</p>
-        <p className="inline-flex items-center gap-2 text-label-md">
-          <MapPin aria-hidden="true" className="size-4 text-luz" />
-          {footerContent.coverage}
-        </p>
         <div className="flex flex-wrap gap-3">
           <AppBadge store="appStore" />
           <AppBadge store="googlePlay" />
