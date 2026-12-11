@@ -82,4 +82,11 @@ describe("Footer", () => {
       )
     ).toBeInTheDocument();
   });
+
+  it("shows both store badges as coming soon on the light-on-dark surface", () => {
+    render(<Footer year={2026} legal={emptyLegal} />);
+    ["App Store, em breve", "Google Play, em breve"].forEach((name) =>
+      expect(screen.getByRole("img", { name })).toHaveClass("bg-white/10")
+    );
+  });
 });

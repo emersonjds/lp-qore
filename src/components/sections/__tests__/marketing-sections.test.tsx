@@ -46,17 +46,16 @@ describe("Plans", () => {
 });
 
 describe("AppTeaser", () => {
-  it("shows inert store badges that say Em breve and never promise a download", () => {
+  it("shows inert store badges on the forest band and never promises a download", () => {
     const { container } = render(<AppTeaser />);
-    expect(container.querySelector("section#app")).toHaveAttribute("aria-labelledby", "app-title");
-    const badges = [...container.querySelectorAll("[data-store-badge]")];
-    expect(badges).toHaveLength(2);
-    badges.forEach((badge) => {
-      expect(badge.tagName).toBe("SPAN");
+    const section = container.querySelector("section#app");
+    expect(section).toHaveAttribute("aria-labelledby", "app-title");
+    expect(section).toHaveClass("bg-mesh-forest");
+    ["App Store, em breve", "Google Play, em breve"].forEach((name) => {
+      const badge = screen.getByRole("img", { name });
       expect(badge.closest("a, button")).toBeNull();
-      expect(badge).toHaveTextContent(/Em breve/);
     });
-    expect(container.textContent).not.toMatch(/baixe|disponível|já está/i);
+    expect(container.textContent).not.toMatch(/baixe|disponível|já está|exemplo/i);
     expect(
       screen.getByRole("img", { name: "Ilustração do aplicativo da Qore em um celular" })
     ).toBeInTheDocument();

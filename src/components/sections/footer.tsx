@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { AppBadge } from "@/components/ui/app-badge";
 import { Logo } from "@/components/ui/logo";
 import { accessibleLabels } from "@/config/accessible-labels";
 import { footerContent } from "@/config/home-content";
@@ -43,6 +44,10 @@ export const Footer = ({
           <MapPin aria-hidden="true" className="size-4 text-luz" />
           {footerContent.coverage}
         </p>
+        <div className="flex flex-wrap gap-3">
+          <AppBadge store="appStore" tone="inverse" />
+          <AppBadge store="googlePlay" tone="inverse" />
+        </div>
       </div>
       <nav
         aria-label={accessibleLabels.footerNavigation}

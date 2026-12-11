@@ -399,6 +399,10 @@ html {
     animation: notify-in 500ms var(--ease-out-expo) 600ms backwards;
   }
 
+  [data-float] {
+    animation: float-y 6s ease-in-out infinite;
+  }
+
   [data-screen-row] {
     animation: card-rise 280ms var(--ease-out-expo) calc(var(--order) * 50ms) backwards;
   }
@@ -487,6 +491,16 @@ html {
     }
     to {
       transform: scaleX(1);
+    }
+  }
+
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
     }
   }
 

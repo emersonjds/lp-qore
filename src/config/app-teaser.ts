@@ -9,7 +9,7 @@ export const appTeaserContent = {
     "Aviso quando um edital novo combina com a empresa",
     "Mesmo acesso do painel",
   ],
-  badges: { appStore: "Em breve na App Store", googlePlay: "Em breve no Google Play" },
+  badges: { soon: "Em breve", appStore: "App Store", googlePlay: "Google Play" },
   mockup: {
     notification: "Prazo amanhã: sessão do Pregão 12/2026, 10h",
     checklistTitle: "Habilitação",
