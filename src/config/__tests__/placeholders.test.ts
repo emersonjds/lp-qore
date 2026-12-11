@@ -111,6 +111,14 @@ describe("placeholder content", () => {
   it("lists the strings of example blocks only", () => {
     expect(placeholderStrings([exampleBlock, realBlock])).toEqual(["Citação de exemplo"]);
   });
+
+  it("skips single words that real copy shares, such as plan ids and roles", () => {
+    const block = {
+      placeholder: true,
+      items: [{ id: "consultoria", role: "Sócio", price: "R$ 000" }],
+    };
+    expect(placeholderStrings([block])).toEqual(["R$ 000"]);
+  });
 });
 
 describe("next.config", () => {

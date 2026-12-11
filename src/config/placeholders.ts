@@ -55,4 +55,7 @@ export const findFakeMarkers = (block: PlaceholderBlock<unknown>): string[] =>
       );
 
 export const placeholderStrings = (blocks: readonly PlaceholderBlock<unknown>[]): string[] =>
-  blocks.filter((block) => block.placeholder).flatMap((block) => collectStrings(block.items));
+  blocks
+    .filter((block) => block.placeholder)
+    .flatMap((block) => collectStrings(block.items))
+    .filter((text) => /\s/.test(text.trim()));
